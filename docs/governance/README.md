@@ -16,7 +16,7 @@ This directory contains the shared normative process definitions maintained by t
 
 ## Local implementation records
 
-- [Repo-Governance branch cleanup configuration](LOCAL-BRANCH-CLEANUP.md): workflow trigger, validation source, permissions, retained branches, safety guards, and evidence location.
+- [Repo-Governance branch cleanup configuration](LOCAL-BRANCH-CLEANUP.md): workflow triggers, validation source, permissions, retained branches, safety guards, and evidence location.
 
 ## Normative status
 
