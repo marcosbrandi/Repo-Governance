@@ -1,6 +1,6 @@
 # Project Roadmap
 
-**Status:** Initial governance baseline proposed; not yet integrated.
+**Status:** Initial shared governance baseline integrated; operational validation and ecosystem adoption remain planned.
 
 This roadmap belongs to Repo-Governance. It tracks only the evolution of this repository and does not represent or prioritize work in other projects.
 
@@ -9,13 +9,13 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 - [x] Create the repository and protect the default branch.
 - [x] Draft the governance scope, principles, and adoption model.
 - [x] Draft the shared roadmap-maintenance procedure.
-- [ ] Review and integrate the initial governance proposal.
-- [ ] Record the accepted baseline commit and adoption instructions.
+- [x] Review and integrate the initial governance proposal.
+- [x] Record the accepted baseline commit and adoption instructions.
 
 ## Phase 2 — Make the process operational
 
 - [ ] Define lightweight validation for governance documentation.
-- [ ] Add an explicit governance decision record for the accepted baseline.
+- [x] Add an explicit governance decision record for the accepted baseline.
 - [ ] Establish a practical process for publishing and communicating version changes.
 
 ## Phase 3 — Support ecosystem adoption
@@ -29,13 +29,14 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 
 - Proposal branch: `governance/initial-roadmap-process`
 - Pull request: [#2 — establish shared roadmap maintenance process](https://github.com/marcosbrandi/Repo-Governance/pull/2)
-- Reviewed head SHA: `5adcfa55a63b966e8a032abc17611a6c51e63213`
-- Integration status: open; not merged.
-- CI/workflow status for the reviewed SHA: no workflow runs or commit status checks are configured/reported.
-- Manual review: documentation structure, relative links, scope boundaries, status semantics, and evidence requirements reviewed. One stale evidence placeholder was corrected in this branch.
+- Reviewed proposal head SHA: `a198c67bf9212f527abfe9a23922037ff9055e36`
+- Integration commit (squash): `63225a874e717edd135d0cddae321b19d49a1ed0`
+- Integration status: merged into `master`.
+- CI/workflow status: no workflow runs or commit status checks were configured/reported for the reviewed proposal SHA; no automated CI pass is claimed.
+- Manual validation: reviewed all 13 changed files, scope boundaries, status semantics, adoption/version pinning, relative links, evidence requirements, and branch ruleset. Corrected the stale evidence placeholder before merge.
 
-Open PR content is proposed, not integrated. Any subsequent commit changes the head SHA and requires validation against that new SHA.
+The normative baseline is the integrated commit above. Adopting projects must reference this exact commit (or a later explicitly approved version) through their own project-level change.
 
 ## Next action
 
-Complete review and integrate the initial proposal only after the repository owner authorizes the merge; then record the resulting baseline commit before asking other repositories to adopt it.
+Define lightweight documentation validation, then prepare project-owned adoption changes. Do not change project roadmaps, priorities, or tracking issues centrally.
