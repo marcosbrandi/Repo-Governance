@@ -31,8 +31,8 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 - Normative baseline commit: `63225a874e717edd135d0cddae321b19d49a1ed0`.
 - Documentation synchronization PR #3: merged; merge commit `650988558c87a43e271421e98f8c1507ee692f15`.
 - Documentation validation PR #4: open; branch `governance/docs-validation-2026-12-23`.
-- PR #4 reviewed head SHA: `3acb4b15fdbfe35095e62cdf3d074342dd027ce0`.
-- PR #4 automated workflow: no workflow runs or commit status checks were returned at the time of this update.
+- Exact current PR #4 head SHA and its workflow result are tracked in [governance issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1) and must be refreshed whenever the branch changes.
+- PR #4 automated workflow: no workflow runs or commit status checks were returned at the time of the last check.
 - Local validation: Python syntax compilation passed; workflow and validator behavior manually reviewed.
 - Earlier baseline validation: reviewed all 13 initial files, scope boundaries, status semantics, adoption/version pinning, relative links, evidence requirements, and branch ruleset.
 
