@@ -103,16 +103,18 @@ jobs:
           fi
 
           if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" >/dev/null 2>&1; then
-            git fetch origin "refs/tags/$VERSION:refs/tags/$VERSION"
-            TAG_COMMIT="$(git rev-parse "$VERSION^{commit}")"
+            git fetch --no-tags origin "refs/tags/$VERSION"
+            TAG_OBJECT="$(git rev-parse FETCH_HEAD)"
+            TAG_COMMIT="$(git rev-parse "$TAG_OBJECT^{commit}")"
             if [[ "$TAG_COMMIT" != "$TARGET_SHA" ]]; then
               echo "::error::Tag $VERSION already exists and points to $TAG_COMMIT, not $TARGET_SHA."
               exit 1
             fi
-            if [[ "$(git cat-file -t "$VERSION")" != "tag" ]]; then
+            if [[ "$(git cat-file -t "$TAG_OBJECT")" != "tag" ]]; then
               echo "::error::Existing $VERSION is not an annotated tag."
               exit 1
             fi
+            git update-ref "refs/tags/$VERSION" "$TAG_OBJECT"
             echo "An annotated tag already exists at the requested SHA; continuing release recovery."
           else
             git config user.name "github-actions[bot]"
