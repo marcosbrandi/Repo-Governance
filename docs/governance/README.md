@@ -7,6 +7,7 @@ This directory contains the shared normative process definitions maintained by t
 - [Principles](PRINCIPLES.md): scope, ownership, and boundaries.
 - [Roadmap maintenance](ROADMAP-MAINTENANCE.md): the common procedure for maintaining project roadmaps, README summaries, and tracking issues.
 - [Documentation synchronization](DOCUMENTATION-SYNC.md): consistency requirements across project documentation.
+- [Documentation validation](DOCUMENTATION-VALIDATION.md): automated local Markdown-link checks and their limits.
 - [Branch strategy](BRANCH-STRATEGY.md): safe branch and integration practices.
 - [Pull requests](PULL-REQUESTS.md): proposal, validation, and integration expectations.
 
