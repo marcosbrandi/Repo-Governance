@@ -33,7 +33,7 @@ This repository does not define product requirements, technical architecture, te
 ## Current progress
 
 - **Phase 1 — Shared process baseline:** integrated in `master`.
-- **Phase 2 — Operational validation:** in progress; [PR #4](https://github.com/marcosbrandi/Repo-Governance/pull/4) proposes the first local Markdown-link check.
+- **Phase 2 — Operational validation:** local Markdown-link validation integrated and passing; version publication practices are next.
 - **Phase 3 — Ecosystem adoption:** pending operational readiness and project-specific adoption PRs.
 
 See the [detailed roadmap](docs/project-roadmap.md) for scope, evidence, and next actions. Progress is status-based; no percentage is published until a consistent calculation method is defined.

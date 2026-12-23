@@ -1,6 +1,6 @@
 # Project Roadmap
 
-**Status:** Initial shared governance baseline integrated; operational validation in progress; ecosystem adoption remains planned.
+**Status:** Initial shared governance baseline integrated; lightweight documentation validation integrated and passing; version publication and ecosystem adoption remain planned.
 
 This roadmap belongs to Repo-Governance. It tracks only the evolution of this repository and does not represent or prioritize work in other projects.
 
@@ -14,7 +14,7 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 
 ## Phase 2 — Make the process operational
 
-- [ ] Define lightweight validation for governance documentation (proposed in [PR #4](https://github.com/marcosbrandi/Repo-Governance/pull/4)).
+- [x] Define lightweight validation for governance documentation.
 - [x] Add an explicit governance decision record for the accepted baseline.
 - [ ] Establish a practical process for publishing and communicating version changes.
 
@@ -27,17 +27,16 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 
 ## Evidence and status
 
-- Initial proposal PR #2: merged.
-- Normative baseline commit: `63225a874e717edd135d0cddae321b19d49a1ed0`.
+- Initial proposal PR #2: merged; normative baseline commit `63225a874e717edd135d0cddae321b19d49a1ed0`.
 - Documentation synchronization PR #3: merged; merge commit `650988558c87a43e271421e98f8c1507ee692f15`.
-- Documentation validation PR #4: open; branch `governance/docs-validation-2026-12-23`.
-- Exact current PR #4 head SHA and its workflow result are tracked in [governance issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1) and must be refreshed whenever the branch changes.
-- PR #4 automated workflow: no workflow runs or commit status checks were returned at the time of the last check.
+- Documentation validation PR #4: merged; merge commit `3282dbb20021b1261fd39c8f25d42905c0ff0477`.
+- Exact-SHA automated validation: [GitHub Actions run #4](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51212746631) completed successfully on merge commit `3282dbb20021b1261fd39c8f25d42905c0ff0477`.
+- PR validation also passed on the final PR head SHA `cf909879ba91c6ccd799378320facb54a247ee81`.
 - Local validation: Python syntax compilation passed; workflow and validator behavior manually reviewed.
 - Earlier baseline validation: reviewed all 13 initial files, scope boundaries, status semantics, adoption/version pinning, relative links, evidence requirements, and branch ruleset.
 
-The normative baseline remains the integrated commit above. PR #4 is proposed and is not yet part of the normative baseline. Adopting projects must reference the exact integrated governance commit through their own project-level change.
+The initial shared process remains normative at its original baseline commit. The local Markdown-link validation is now integrated in `master`; it checks repository-local Markdown paths only and does not validate external destinations, heading anchors, style, spelling, or semantic correctness.
 
 ## Next action
 
-Review and integrate the lightweight documentation validation, confirm its first exact-SHA workflow result, then continue version-publication practices. Prepare project-owned adoption changes only after operational readiness; do not change project roadmaps, priorities, or tracking issues centrally.
+Define a practical, low-maintenance version publication and communication process. Prepare project-owned adoption changes only after operational readiness; do not change project roadmaps, priorities, or tracking issues centrally.
