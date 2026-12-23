@@ -50,7 +50,7 @@ The initial roadmap-maintenance process remains traceable to its original baseli
 
 ## Adoption evidence
 
-The five projects adopted the v1.0.0 SHA through individual PRs. Their adoption, exact merge SHAs, validation, and branch-cleanup evidence is tracked in [issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1). Later shared processes require separate project-owned adoption decisions; no automatic upgrade is implied.
+The five projects first adopted the v1.0.0 SHA through individual PRs, then explicitly upgraded to v1.1.0 through separate project-owned PRs. The current adopted SHA, exact merge SHAs, validation, and branch-cleanup evidence is tracked in [issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1). Future releases still require separate project-owned adoption decisions; no automatic upgrade is implied.
 
 ## Cross-project process-gap assessment — 2026-12-23
 
