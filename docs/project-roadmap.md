@@ -1,6 +1,6 @@
 # Project Roadmap
 
-**Status:** Initial shared governance baseline integrated; lightweight documentation validation integrated and passing; version publication and ecosystem adoption remain planned.
+**Status:** Initial shared governance baseline integrated; lightweight documentation validation integrated and passing; version publication policy in progress; ecosystem adoption remains planned.
 
 This roadmap belongs to Repo-Governance. It tracks only the evolution of this repository and does not represent or prioritize work in other projects.
 
@@ -16,7 +16,7 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 
 - [x] Define lightweight validation for governance documentation.
 - [x] Add an explicit governance decision record for the accepted baseline.
-- [ ] Establish a practical process for publishing and communicating version changes.
+- [ ] Establish a practical process for publishing and communicating version changes (proposed in the versioning-policy PR).
 
 ## Phase 3 — Support ecosystem adoption
 
@@ -31,12 +31,12 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 - Documentation synchronization PR #3: merged; merge commit `650988558c87a43e271421e98f8c1507ee692f15`.
 - Documentation validation PR #4: merged; merge commit `3282dbb20021b1261fd39c8f25d42905c0ff0477`.
 - Exact-SHA automated validation: [GitHub Actions run #4](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51212746631) completed successfully on merge commit `3282dbb20021b1261fd39c8f25d42905c0ff0477`.
-- PR validation also passed on the final PR head SHA `cf909879ba91c6ccd799378320facb54a247ee81`.
-- Local validation: Python syntax compilation passed; workflow and validator behavior manually reviewed.
-- Earlier baseline validation: reviewed all 13 initial files, scope boundaries, status semantics, adoption/version pinning, relative links, evidence requirements, and branch ruleset.
+- README/roadmap synchronization PR #5: merged; merge commit `49bd24c9365788ad782c45de3edd9bd51b6e325d`.
+- GitHub Actions run #5: [success on PR head SHA](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51212851382).
+- Versioning policy and adoption-reference changes: proposed in the dedicated versioning-policy PR; exact head SHA and validation result are tracked in [governance issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
 
-The initial shared process remains normative at its original baseline commit. The local Markdown-link validation is now integrated in `master`; it checks repository-local Markdown paths only and does not validate external destinations, heading anchors, style, spelling, or semantic correctness.
+The initial shared process remains normative at its original baseline commit. The local Markdown-link validation is integrated in `master`; it checks repository-local Markdown paths only and does not validate external destinations, heading anchors, style, spelling, or semantic correctness.
 
 ## Next action
 
-Define a practical, low-maintenance version publication and communication process. Prepare project-owned adoption changes only after operational readiness; do not change project roadmaps, priorities, or tracking issues centrally.
+Integrate the versioning and publication policy, then publish a formal release tag only after verifying the target commit. Prepare project-owned adoption changes only after operational readiness; do not change project roadmaps, priorities, or tracking issues centrally.
