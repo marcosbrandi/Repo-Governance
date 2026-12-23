@@ -22,6 +22,7 @@ This repository does not define product requirements, technical architecture, te
 - [Governance principles](docs/governance/PRINCIPLES.md)
 - [Normative process verification](docs/governance/PROCESS-VERIFICATION.md)
 - [Roadmap maintenance process](docs/governance/ROADMAP-MAINTENANCE.md)
+- [Roadmap-to-codebase reconciliation](docs/governance/ROADMAP-CODEBASE-RECONCILIATION.md)
 - [Documentation synchronization](docs/governance/DOCUMENTATION-SYNC.md)
 - [Documentation validation](docs/governance/DOCUMENTATION-VALIDATION.md)
 - [Governance versioning and publication](docs/governance/VERSIONING.md)
