@@ -1,6 +1,6 @@
 # Project Roadmap
 
-**Status:** v1.1.0 published and adopted by all five active projects. The shared branch-lifecycle and normative-process-verification processes are part of the published baseline; local cleanup automation and documentation synchronization remain repository-local implementations.
+**Status:** v1.2.0 published on 2026-12-23 and available for explicit adoption by all five active projects, which remain individually pinned to v1.1.0. The normative baseline includes roadmap-to-codebase reconciliation, alongside branch lifecycle, normative process verification, documentation synchronization and versioned release publication. Adoption remains project-owned.
 
 This roadmap belongs to Repo-Governance. It tracks only the evolution of this repository and does not represent or prioritize work in other projects.
 
@@ -18,14 +18,15 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 - [x] Add an explicit governance decision record for the accepted baseline.
 - [x] Establish a practical process for publishing and communicating version changes.
 - [x] Publish the first immutable governance tag and GitHub Release after verifying the target commit.
-- [ ] Add controlled GitHub Actions release publication with exact-SHA validation and a ChatGPT-compatible issue-comment trigger (in progress; PR pending).
+- [x] Add controlled GitHub Actions release publication with exact-SHA validation and an owner-restricted issue-comment trigger (PR #16; merge SHA `8267fda3330ac0ca6ffdeaf1cebee45a1f76d676`; workflow run #51396132014 succeeded).
 
 ## Phase 3 — Support ecosystem adoption
 
 - [x] Inventory active repositories and their current roadmap artifacts.
 - [x] Prepare project-specific adoption PRs without changing project priorities or roadmaps.
 - [x] Record each project's adopted governance commit and local artifact mapping.
-- [ ] Identify and resolve only demonstrated cross-project process gaps (in progress; PR #14 proposes mandatory roadmap-to-codebase reconciliation after the ecosystem review).
+- [x] Publish the ecosystem adoption-status registry with exact adopted SHAs and project-owned adoption PR links (PR #17; merge SHA `8b5aa755c2e7288018b87f87223c19aa9174a7c5`).
+- [x] Identify and address the demonstrated roadmap/codebase synchronization gap through the normative reconciliation process (PR #14; published in v1.2.0 at `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71`).
 
 ## Evidence and status
 
@@ -75,9 +76,9 @@ A read-only review examined `.github/workflows/cleanup-merged-branches.yml` and 
 - All five active projects adopted that exact SHA through individual PRs: Rockpedia #117, AI-Gateway #106, Auth-Gateway #72, MusicHub #18 and Sentinel #16.
 - All five PRs were squash-merged; post-merge validation and eligible source-branch cleanup succeeded. Exact merge SHAs, workflow runs and branch-absence evidence are recorded in [issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
 
-## Proposed shared process improvement — 2026-12-23
+## Roadmap-to-codebase reconciliation — v1.2.0 publication record (2026-12-23)
 
-- **Status:** Proposed in `governance/roadmap-codebase-reconciliation-2026-12-23`; not normative until merged and published.
+- **Status:** Published and normative in v1.2.0, exact baseline SHA `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71`. The original proposal was merged by PR #14 and included in the immutable release.
 - Require every adopting repository to verify roadmap claims against its authoritative implementation branch/ref and exact SHA, including source, tests, migrations, endpoints, UI, configuration, CI and runtime evidence where applicable.
 - Require the README phase/progress summary to be derived from and agree with the detailed roadmap, with documented percentage calculation or no percentage.
 - Apply the same reconciliation to Repo-Governance itself, using its normative documents, scripts, workflows, releases and adoption evidence as its codebase.
@@ -94,7 +95,7 @@ Complete review and approval of the proposed roadmap-to-codebase reconciliation 
 - Add a manually controlled GitHub Actions workflow for annotated SemVer tags and GitHub Releases, with strict version/SHA validation, master ancestry checks, immutable-tag handling, release recovery, and least-privilege token permissions.
 - Provide an issue-comment trigger on [release-control issue #15](https://github.com/marcosbrandi/Repo-Governance/issues/15), restricted to the repository owner, so ChatGPT can initiate the workflow through the existing GitHub comment operation even though the connector does not expose workflow dispatch or release creation.
 - Keep the normal GitHub Actions manual-dispatch option for direct repository operation.
-- The proposed v1.2.0 candidate remains unpublished. This automation must be merged and validated before using it to publish v1.2.0.
+- The v1.2.0 publication workflow was exercised successfully in run #51396132014 against the approved exact target SHA.
 
 
 ## Current baseline and adoption registry — 2026-12-23
