@@ -24,7 +24,7 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 - [x] Inventory active repositories and their current roadmap artifacts.
 - [x] Prepare project-specific adoption PRs without changing project priorities or roadmaps.
 - [x] Record each project's adopted governance commit and local artifact mapping.
-- [ ] Identify and resolve only demonstrated cross-project process gaps.
+- [ ] Identify and resolve only demonstrated cross-project process gaps (in progress; PR #14 proposes mandatory roadmap-to-codebase reconciliation after the ecosystem review).
 
 ## Evidence and status
 
@@ -46,6 +46,8 @@ The initial roadmap-maintenance process remains traceable to its original baseli
 - PR #9: normative process verification; merge SHA `1d903d66de7b92a14f5279e35cb306dbca934f38`; [post-merge validation](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51224849458) succeeded.
 - PR #10: local validated branch cleanup automation; merge SHA `c06b1c74f6f813af1d25844718a17ad720119221`; [post-merge validation](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51225428854) succeeded.
 - PR #11: README and roadmap synchronization; merge SHA `a12d64ae8c4da6398c62dc48151957c3404f9a9f`; [post-merge documentation validation](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51355834072) succeeded.
+- PR #12: versioning and process audit; merge SHA `3dcc570dfa5246ad89012a9c9aef9328044b0fbe`; PR validation, post-merge documentation validation and branch cleanup succeeded (runs #51357241311, #51358165533 and #51358225606).
+- PR #13: README/roadmap reconciliation with the published v1.1.0 baseline; merge SHA `f74d220d76b88e48277b0fc885e8737fadd69531`; [post-merge documentation validation](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51386140006) succeeded.
 - [Scheduled cleanup](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51342652331) succeeded; the previously pending PR #9 source branch is absent.
 
 ## Adoption evidence
@@ -82,4 +84,4 @@ A read-only review examined `.github/workflows/cleanup-merged-branches.yml` and 
 
 ## Next action
 
-Continue evidence-based gap identification during real use. Do not create additional shared processes or change adopted baselines speculatively. Any future normative change must follow the versioning and publication process, and each project upgrade remains an explicit project-owned PR. Keep project roadmaps, priorities, and implementation decisions with each project.
+Complete review and approval of the proposed roadmap-to-codebase reconciliation process. If published as v1.2.0, each active project must decide adoption through its own PR and reconcile its local README, detailed roadmap and implementation evidence. Do not change project priorities or implementation decisions centrally; keep each project's roadmap, estimates, acceptance criteria and delivery history project-owned.
