@@ -1,0 +1,140 @@
+name: Publish governance release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (vMAJOR.MINOR.PATCH)"
+        required: true
+        type: string
+      target_sha:
+        description: "Exact 40-character commit SHA on master"
+        required: true
+        type: string
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: governance-release-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Validate and publish immutable release
+    if: >-
+      github.actor == 'marcosbrandi' &&
+      (
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event_name == 'issue_comment' &&
+          github.event.issue.number == 15 &&
+          github.event.comment.user.login == 'marcosbrandi'
+        )
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out complete repository history
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Parse and validate release request
+        id: request
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_TARGET_SHA: ${{ inputs.target_sha }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+
+          if os.environ["EVENT_NAME"] == "issue_comment":
+              with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+                  event = json.load(event_file)
+              body = event["comment"]["body"].strip()
+              match = re.fullmatch(
+                  r"/publish (v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)) ([0-9a-f]{40})",
+                  body,
+              )
+              if not match:
+                  raise SystemExit(
+                      "Expected one exact command: /publish vMAJOR.MINOR.PATCH FULL_40_CHARACTER_COMMIT_SHA"
+                  )
+              version, target_sha = match.groups()
+          else:
+              version = os.environ["INPUT_VERSION"].strip()
+              target_sha = os.environ["INPUT_TARGET_SHA"].strip()
+
+          if not re.fullmatch(
+              r"v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)",
+              version,
+          ):
+              raise SystemExit("Version must use vMAJOR.MINOR.PATCH without leading zeroes or suffixes.")
+          if not re.fullmatch(r"[0-9a-f]{40}", target_sha):
+              raise SystemExit("Target SHA must be a full lowercase 40-character Git commit SHA.")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"version={version}\n")
+              output.write(f"target_sha={target_sha}\n")
+          PY
+
+      - name: Verify target commit and immutable tag state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.request.outputs.version }}
+          TARGET_SHA: ${{ steps.request.outputs.target_sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin master
+          git cat-file -e "${TARGET_SHA}^{commit}"
+          git merge-base --is-ancestor "$TARGET_SHA" origin/master || {
+            echo "::error::Target commit is not reachable from origin/master."
+            exit 1
+          }
+
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::A GitHub Release for $VERSION already exists."
+            exit 1
+          fi
+
+          if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" >/dev/null 2>&1; then
+            git fetch --no-tags origin "refs/tags/$VERSION"
+            TAG_OBJECT="$(git rev-parse FETCH_HEAD)"
+            TAG_COMMIT="$(git rev-parse "$TAG_OBJECT^{commit}")"
+            if [[ "$TAG_COMMIT" != "$TARGET_SHA" ]]; then
+              echo "::error::Tag $VERSION already exists and points to $TAG_COMMIT, not $TARGET_SHA."
+              exit 1
+            fi
+            if [[ "$(git cat-file -t "$TAG_OBJECT")" != "tag" ]]; then
+              echo "::error::Existing $VERSION is not an annotated tag."
+              exit 1
+            fi
+            git update-ref "refs/tags/$VERSION" "$TAG_OBJECT"
+            echo "An annotated tag already exists at the requested SHA; continuing release recovery."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$VERSION" "$TARGET_SHA" -m "Repo-Governance $VERSION"
+            git push origin "refs/tags/$VERSION"
+          fi
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.request.outputs.version }}
+          TARGET_SHA: ${{ steps.request.outputs.target_sha }}
+        run: |
+          set -euo pipefail
+          gh release create "$VERSION" \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "Repo-Governance $VERSION" \
+            --generate-notes
+          gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" --json tagName,targetCommitish,url
+          test "$(git rev-parse "$VERSION^{commit}")" = "$TARGET_SHA"
