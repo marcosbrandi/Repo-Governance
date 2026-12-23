@@ -27,8 +27,15 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 
 ## Evidence and status
 
-The initial proposal is on branch `governance/initial-roadmap-process`. Its exact current head SHA and PR/CI evidence will be recorded after the proposal is opened and validation is available. Open PR content is proposed, not integrated.
+- Proposal branch: `governance/initial-roadmap-process`
+- Pull request: [#2 — establish shared roadmap maintenance process](https://github.com/marcosbrandi/Repo-Governance/pull/2)
+- Reviewed head SHA: `5adcfa55a63b966e8a032abc17611a6c51e63213`
+- Integration status: open; not merged.
+- CI/workflow status for the reviewed SHA: no workflow runs or commit status checks are configured/reported.
+- Manual review: documentation structure, relative links, scope boundaries, status semantics, and evidence requirements reviewed. One stale evidence placeholder was corrected in this branch.
+
+Open PR content is proposed, not integrated. Any subsequent commit changes the head SHA and requires validation against that new SHA.
 
 ## Next action
 
-Review the initial proposal, then establish the first merged normative baseline before asking other repositories to adopt it.
+Complete review and integrate the initial proposal only after the repository owner authorizes the merge; then record the resulting baseline commit before asking other repositories to adopt it.
