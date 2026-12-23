@@ -18,6 +18,7 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 - [x] Add an explicit governance decision record for the accepted baseline.
 - [x] Establish a practical process for publishing and communicating version changes.
 - [x] Publish the first immutable governance tag and GitHub Release after verifying the target commit.
+- [ ] Add controlled GitHub Actions release publication with exact-SHA validation and a ChatGPT-compatible issue-comment trigger (in progress; PR pending).
 
 ## Phase 3 — Support ecosystem adoption
 
@@ -85,3 +86,12 @@ A read-only review examined `.github/workflows/cleanup-merged-branches.yml` and 
 ## Next action
 
 Complete review and approval of the proposed roadmap-to-codebase reconciliation process. If published as v1.2.0, each active project must decide adoption through its own PR and reconcile its local README, detailed roadmap and implementation evidence. Do not change project priorities or implementation decisions centrally; keep each project's roadmap, estimates, acceptance criteria and delivery history project-owned.
+
+
+## Release publication automation — 2026-12-23
+
+- **Status:** In progress on `feat/automated-release-publication-2026-12-23`; not normative or available from `master` until merged.
+- Add a manually controlled GitHub Actions workflow for annotated SemVer tags and GitHub Releases, with strict version/SHA validation, master ancestry checks, immutable-tag handling, release recovery, and least-privilege token permissions.
+- Provide an issue-comment trigger on [release-control issue #15](https://github.com/marcosbrandi/Repo-Governance/issues/15), restricted to the repository owner, so ChatGPT can initiate the workflow through the existing GitHub comment operation even though the connector does not expose workflow dispatch or release creation.
+- Keep the normal GitHub Actions manual-dispatch option for direct repository operation.
+- The proposed v1.2.0 candidate remains unpublished. This automation must be merged and validated before using it to publish v1.2.0.
