@@ -1,6 +1,6 @@
 # Repository Governance
 
-Shared, process-only governance for the active repositories in the RockPedia ecosystem.
+Shared, process-only governance for the active repositories in the Rockpedia ecosystem.
 
 ## Purpose
 
@@ -37,14 +37,16 @@ This repository does not define product requirements, technical architecture, te
 ## Current progress
 
 - **Phase 1 — Shared process baseline:** integrated in `master`.
-- **Phase 2 — Operational validation:** documentation validation and versioning policy integrated; v1.0.0 published.
-- **Phase 3 — Ecosystem adoption:** five project adoption PRs integrated and validated. Branch lifecycle, normative process verification, and local cleanup automation are also integrated.
+- **Phase 2 — Operational validation:** documentation validation, versioning policy and immutable release publication integrated; v1.1.0 published.
+- **Phase 3 — Ecosystem adoption:** all five active projects have adopted the v1.1.0 baseline through individual PRs, with post-merge validation and eligible source-branch cleanup verified. Branch lifecycle, normative process verification, and local cleanup automation are integrated.
 
 See the [detailed roadmap](docs/project-roadmap.md) for evidence and next actions. Progress is status-based; no percentage is published until a consistent calculation method is defined.
 
 ## Status
 
-The immutable [v1.0.0 release](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0) identifies normative baseline `e12aed26b352e46977479e3fa96b1832076bc7b1`. Subsequent governance changes are integrated in `master` but are not automatically adopted by other repositories. Each project records its exact adopted SHA and controls its own upgrades.
+The latest published normative baseline is [v1.1.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0), identifying exact commit `3dcc570dfa5246ad89012a9c9aef9328044b0fbe`. The annotated tag and GitHub Release were verified against that commit. The five active projects — Rockpedia, AI-Gateway, Auth-Gateway, MusicHub and Sentinel — have each adopted this exact baseline through an individual pull request, with post-merge validation completed. Adoption evidence is maintained in the [tracking issue](https://github.com/marcosbrandi/Repo-Governance/issues/1).
+
+New changes merged into this repository do not automatically change an adopting project's baseline. Each project remains pinned to its recorded exact SHA until it approves a separate upgrade PR.
 
 ## Change control
 
