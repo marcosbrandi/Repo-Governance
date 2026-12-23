@@ -5,11 +5,13 @@ This directory contains the shared normative process definitions maintained by t
 ## Documents
 
 - [Principles](PRINCIPLES.md): scope, ownership, and boundaries.
+- [Normative process verification](PROCESS-VERIFICATION.md): verify existing shared and project-specific rules before claiming absence, proposing overlap, or taking governed action.
 - [Roadmap maintenance](ROADMAP-MAINTENANCE.md): the common procedure for maintaining project roadmaps, README summaries, and tracking issues.
 - [Documentation synchronization](DOCUMENTATION-SYNC.md): consistency requirements across project documentation.
 - [Documentation validation](DOCUMENTATION-VALIDATION.md): automated local Markdown-link checks and their limits.
 - [Versioning and publication](VERSIONING.md): immutable version aliases, exact-SHA adoption, and upgrade communication.
 - [Branch strategy](BRANCH-STRATEGY.md): safe branch and integration practices.
+- [Branch lifecycle](BRANCH-LIFECYCLE.md): merge, exact-SHA validation, cleanup eligibility, authorization, and evidence.
 - [Pull requests](PULL-REQUESTS.md): proposal, validation, and integration expectations.
 
 ## Normative status
