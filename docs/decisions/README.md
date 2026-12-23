@@ -18,6 +18,6 @@ Use a focused Markdown file with a stable identifier, for example `0001-process-
 
 - [Decision 0001 — Shared roadmap maintenance process](0001-shared-roadmap-maintenance.md): accepted in the initial normative baseline.
 - [Decision 0002 — Governance versioning and publication](0002-versioning-and-publication.md): accepted with the versioning policy.
-- [Decision 0003 — Normative process verification](0003-normative-process-verification.md): verify existing rules and evidence before reporting absence, overlap, or operational status.
-- [Decision 0004 — Roadmap-to-codebase reconciliation](0004-roadmap-codebase-reconciliation.md): roadmap completion and progress claims must be verified against the actual project codebase and reflected accurately in the README.
-- [Decision 0005 — Shared Project Documentation Standard](0005-project-documentation-standard.md): proposed common document responsibilities and equal-weight roadmap progress calculation.
+- [Decision 0003 — Normative process verification](0003-normative-process-verification.md): accepted; verify existing rules and evidence before reporting absence, overlap, or operational status.
+- [Decision 0004 — Roadmap-to-codebase reconciliation](0004-roadmap-codebase-reconciliation.md): accepted; roadmap completion and progress claims must be verified against the actual project codebase and reflected accurately in the README.
+- [Decision 0005 — Shared Project Documentation Standard](0005-project-documentation-standard.md): accepted; establishes common document responsibilities and equal-weight roadmap progress calculation. Publication and project adoption remain separate steps.
