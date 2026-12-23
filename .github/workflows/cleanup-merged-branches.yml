@@ -90,7 +90,7 @@ jobs:
                   validationRun.head_branch !== defaultBranch ||
                   validationRun.head_repository?.full_name !== fullName ||
                   !validationRun.head_sha ||
-                  validationRun.path !== ".github/workflows/docs-validation.yml") {
+                  validationRun.workflow_id !== validationWorkflow.data.id) {
                 core.info(`Skipping run ${validationRun.id}: it is not successful validation of a push to the default branch.`);
                 return;
               }
