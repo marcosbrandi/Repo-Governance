@@ -1,6 +1,6 @@
 # Roadmap Maintenance Process
 
-**Status:** Proposed in the initial governance pull request. This document becomes normative only when merged into `master`.
+**Status:** Normative. Accepted in [baseline commit `63225a874e717edd135d0cddae321b19d49a1ed0`](https://github.com/marcosbrandi/Repo-Governance/commit/63225a874e717edd135d0cddae321b19d49a1ed0).
 
 ## 1. Purpose
 
