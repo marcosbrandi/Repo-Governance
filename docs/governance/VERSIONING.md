@@ -30,7 +30,7 @@ When a change could reasonably be interpreted as breaking, prefer the higher ver
 4. After merge, identify the exact merge commit on `master`.
 5. Create an immutable annotated Git tag using the `vMAJOR.MINOR.PATCH` format on that exact commit.
 6. Publish a GitHub Release for the tag with a concise summary, affected documents, compatibility notes, and any migration/adoption action.
-7. Update the governance README/version index and tracking issue with the tag, exact commit SHA, release URL, and validation evidence.
+7. Update the governance README, roadmap, project history, adoption registry, and tracking issue with the tag, exact commit SHA, release URL, and validation evidence.
 
 Do not announce a version as published until the tag and release have been verified. If tag/release publication is unavailable, communicate the exact commit SHA and explicitly state that no release tag has been published.
 
@@ -40,7 +40,6 @@ The repository provides a controlled GitHub Actions workflow for creating annota
 
 The workflow can be started by an exact command comment on the dedicated [release-control issue](https://github.com/marcosbrandi/Repo-Governance/issues/15), or through the GitHub Actions manual-dispatch interface. Both paths are restricted to the repository owner account. The workflow validates the requested version and exact commit, requires the commit to be reachable from `master`, prevents tag reuse or movement, and verifies the resulting Release. A command comment is only a request; publication is complete only after successful workflow execution and independent verification of the tag, peeled commit SHA, and Release.
 
-
 ## Adoption and upgrades
 
 - New adopters record the exact commit SHA and, when available, its release tag.
@@ -49,27 +48,15 @@ The workflow can be started by an exact command comment on the dedicated [releas
 - Each upgrade is a project-owned PR that records the previous and new SHA/tag, reviews compatibility notes, maps local changes, and validates the resulting project documentation.
 - Projects may defer or reject an upgrade while documenting the reason and any relevant risk.
 
-## Published baseline
+## Published baselines
 
-- Initial roadmap-maintenance process: `63225a874e717edd135d0cddae321b19d49a1ed0`.
 - Initial published release: [`v1.0.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0), commit `e12aed26b352e46977479e3fa96b1832076bc7b1`.
-- Latest published release: [`v1.1.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0), exact commit `3dcc570dfa5246ad89012a9c9aef9328044b0fbe`.
-- The annotated `v1.1.0` tag and GitHub Release were verified on 2026-12-23 against the exact commit above. All five active projects have adopted this SHA through individual PRs; see [tracking issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
+- [`v1.1.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0), exact commit `3dcc570dfa5246ad89012a9c9aef9328044b0fbe`; all five active projects explicitly adopted this SHA.
+- Latest published release: [`v1.2.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.2.0), exact commit `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71`. The release is verified; adopter repositories remain on v1.1.0 until they independently approve an upgrade.
 
-## Proposed next baseline
+## Next compatible increment
 
-The open proposal to require [roadmap-to-codebase reconciliation](ROADMAP-CODEBASE-RECONCILIATION.md) adds a compatible obligation to the existing roadmap-maintenance process. Its intended publication increment is **MINOR (`v1.2.0`)** because it adds a reusable verification requirement without invalidating existing adoption mappings. It is not normative or published until the proposal is merged, validated, tagged and released. Each project must then decide on adoption through its own PR.
-
-## Integrated changes after v1.0.0
-
-The following changes are integrated in `master` but are not part of the `v1.0.0` baseline:
-
-- PR #8 added the shared [Branch Lifecycle](BRANCH-LIFECYCLE.md) process; merge commit `37ff251361133bcb3343503d58dbd6e3fcb31a02`.
-- PR #9 added the shared [Normative Process Verification](PROCESS-VERIFICATION.md) process and Decision 0003; merge commit `1d903d66de7b92a14f5279e35cb306dbca934f38`.
-- PR #10 added this repository's local validated branch-cleanup automation; merge commit `c06b1c74f6f813af1d25844718a17ad720119221`.
-- PR #11 synchronized the README and roadmap with the release, adoption, and subsequent governance work; merge commit `a12d64ae8c4da6398c62dc48151957c3404f9a9f`.
-
-The `v1.1.0` release includes the compatible shared processes introduced by PRs #8 and #9. The local cleanup automation from PR #10 and README/roadmap synchronization from PR #11 are repository-level implementation/documentation changes, not additional shared normative processes. PR #12 reconciled the version baseline and process audit before publication. All five projects have explicitly upgraded to `v1.1.0`; subsequent releases will still require separate project-owned adoption PRs.
+Decision 0005 and the [Shared Project Documentation Standard](PROJECT-DOCUMENTATION-STANDARD.md) add compatible shared documentation responsibilities and a common progress calculation. The intended increment is **MINOR (`v1.3.0`)**. The standard is integrated in `master`, but v1.3.0 is not published until the repository's documentation alignment is merged, validated, and the exact publication command is authorized and successfully executed.
 
 ## Scope boundary
 
