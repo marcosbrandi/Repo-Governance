@@ -44,7 +44,9 @@ Do not announce a version as published until the tag and release have been verif
 
 ## Current baseline
 
-The initial shared process baseline is integrated at commit `63225a874e717edd135d0cddae321b19d49a1ed0`. It is currently identified by this exact SHA; no release tag is claimed by this document.
+- Initial roadmap-maintenance process: `63225a874e717edd135d0cddae321b19d49a1ed0`.
+- Current integrated governance revision, including this versioning policy: `e12aed26b352e46977479e3fa96b1832076bc7b1`.
+- No release tag or GitHub Release has been published yet; the exact commit SHA remains authoritative.
 
 ## Scope boundary
 

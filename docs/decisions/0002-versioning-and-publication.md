@@ -1,9 +1,10 @@
 # Decision 0002 — Governance Versioning and Publication
 
 - **Date:** 2026-12-23
-- **Status:** Accepted when this record is merged into `master`
+- **Status:** Accepted and integrated
 - **Decision owner:** Repo-Governance repository owner
-- **Origin:** Governance versioning proposal PR (see repository history)
+- **Origin:** [Governance versioning proposal PR #6](https://github.com/marcosbrandi/Repo-Governance/pull/6)
+- **Integrated commit:** `e12aed26b352e46977479e3fa96b1832076bc7b1`
 
 ## Context
 
