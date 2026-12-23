@@ -7,9 +7,10 @@ This document records how this repository implements the shared [Branch Lifecycl
 - **Workflow:** `.github/workflows/cleanup-merged-branches.yml`
 - **Name:** `Cleanup merged source branches`
 - **Required validation workflow:** `Documentation validation` at `.github/workflows/docs-validation.yml`
-- **Automatic trigger:** `workflow_run`, after the required validation workflow completes.
+- **Automatic triggers:** `workflow_run`, immediately after the required validation workflow completes, plus an hourly scheduled backfill for recent successful validation runs.
 - **Automatic eligibility:** successful validation, triggered by a `push` to the `master` default branch, with the run's repository and exact commit SHA verified.
 - **Controlled manual trigger:** `workflow_dispatch` with a `validation_run_id`; the workflow retrieves that run from GitHub and applies the same evidence checks. Manual dispatch does not bypass validation or PR verification.
+- **Backfill scope:** the scheduled run inspects up to the 100 most recent successful `push` runs of the required validation workflow on `master`, so eligible branches merged before this automation was installed can still be cleaned.
 - **Evidence location:** GitHub Actions run logs for the cleanup workflow, linked to the validation run, merged pull request, merge SHA, and source branch.
 
 ## Permissions
