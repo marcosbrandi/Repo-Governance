@@ -11,7 +11,8 @@ Provide a minimal shared baseline for safe, traceable changes. Project-specific 
 - Use a focused branch for each coherent change.
 - Keep pull requests scoped and explain their target branch.
 - Preserve exact commit SHAs used for validation and status reporting.
-- Delete obsolete working branches only after the associated change is integrated or explicitly abandoned, and only when deletion is authorized by the repository owner or established local automation.
+- Manage working-branch deletion according to the shared [Branch Lifecycle](BRANCH-LIFECYCLE.md) process.
+- Delete obsolete working branches only after the applicable lifecycle conditions are satisfied and deletion is authorized by the repository owner or adopted automation.
 
 ## Project-specific models
 
@@ -19,7 +20,7 @@ Projects may have multiple long-lived branches or integration branches. The shar
 
 ## Historical branches
 
-A branch is historical only when its work has been integrated or explicitly superseded. Verify its commits and references before deletion. Do not delete branches solely because they are old or because a similarly named pull request exists.
+A branch is historical only when its work has been integrated or explicitly superseded. Verify its commits and references before deletion. Do not delete branches solely because they are old or because a similarly named pull request exists. The exact eligibility checks, authorization, evidence, and cleanup sequence are defined in [Branch Lifecycle](BRANCH-LIFECYCLE.md).
 
 ## Governance repository
 

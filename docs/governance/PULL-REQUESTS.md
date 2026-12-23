@@ -28,4 +28,6 @@ Projects may use different review capabilities and approval requirements. The sh
 
 ## After integration
 
-Record the merge commit or resulting target-branch SHA where roadmap or decision evidence requires it. Update affected documentation and adoption references as needed. Delete the working branch only in accordance with the repository's branch policy and authorization.
+Record the merge commit or resulting target-branch SHA where roadmap or decision evidence requires it. A merged pull request remains in the **Integrated, pending validation** state until the required post-merge validation succeeds on that exact SHA. Only then may its source branch become eligible for cleanup under the [Branch Lifecycle](BRANCH-LIFECYCLE.md) process.
+
+Delete the working branch only after all lifecycle eligibility checks pass and the repository's authorization requirements are met. Closing a pull request without merging follows a separate abandoned-branch assessment; it must not enter the automatic post-merge cleanup path.
