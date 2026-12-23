@@ -45,9 +45,9 @@ jobs:
       - name: Parse and validate release request
         id: request
         env:
-          EVENT_NAME: ${{ github.event_name }}
-          INPUT_VERSION: ${{ inputs.version }}
-          INPUT_TARGET_SHA: ${{ inputs.target_sha }}
+          EVENT_NAME: \${{ github.event_name }}
+          INPUT_VERSION: \${{ inputs.version }}
+          INPUT_TARGET_SHA: \${{ inputs.target_sha }}
         run: |
           python3 - <<'PY'
           import json
@@ -59,7 +59,7 @@ jobs:
                   event = json.load(event_file)
               body = event["comment"]["body"].strip()
               match = re.fullmatch(
-                  r"/publish (v(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)) ([0-9a-f]{40})",
+                  r"/publish (v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)) ([0-9a-f]{40})",
                   body,
               )
               if not match:
@@ -72,7 +72,7 @@ jobs:
               target_sha = os.environ["INPUT_TARGET_SHA"].strip()
 
           if not re.fullmatch(
-              r"v(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)",
+              r"v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)",
               version,
           ):
               raise SystemExit("Version must use vMAJOR.MINOR.PATCH without leading zeroes or suffixes.")
@@ -80,18 +80,18 @@ jobs:
               raise SystemExit("Target SHA must be a full lowercase 40-character Git commit SHA.")
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"version={version}\\n")
-              output.write(f"target_sha={target_sha}\\n")
+              output.write(f"version={version}\n")
+              output.write(f"target_sha={target_sha}\n")
           PY
 
       - name: Verify target commit and immutable tag state
         env:
-          VERSION: ${{ steps.request.outputs.version }}
-          TARGET_SHA: ${{ steps.request.outputs.target_sha }}
+          VERSION: \${{ steps.request.outputs.version }}
+          TARGET_SHA: \${{ steps.request.outputs.target_sha }}
         run: |
           set -euo pipefail
           git fetch --no-tags origin master
-          git cat-file -e "${TARGET_SHA}^{commit}"
+          git cat-file -e "\${TARGET_SHA}^{commit}"
           git merge-base --is-ancestor "$TARGET_SHA" origin/master || {
             echo "::error::Target commit is not reachable from origin/master."
             exit 1
@@ -123,9 +123,9 @@ jobs:
 
       - name: Publish GitHub Release
         env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.request.outputs.version }}
-          TARGET_SHA: ${{ steps.request.outputs.target_sha }}
+          GH_TOKEN: \${{ github.token }}
+          VERSION: \${{ steps.request.outputs.version }}
+          TARGET_SHA: \${{ steps.request.outputs.target_sha }}
         run: |
           set -euo pipefail
           gh release create "$VERSION" \
