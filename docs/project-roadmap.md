@@ -1,6 +1,6 @@
 # Project Roadmap
 
-**Status:** v1.0.0 published; initial adoption validated in five active projects. Additional shared processes and local cleanup automation are integrated in master. A v1.1.0 minor release is the next publication candidate for the post-v1.0.0 shared processes.
+**Status:** v1.1.0 published and adopted by all five active projects. The shared branch-lifecycle and normative-process-verification processes are part of the published baseline; local cleanup automation and documentation synchronization remain repository-local implementations.
 
 This roadmap belongs to Repo-Governance. It tracks only the evolution of this repository and does not represent or prioritize work in other projects.
 
@@ -38,7 +38,7 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 - Exact-SHA automated validation: [GitHub Actions run #8](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51213195018) completed successfully on merge commit `e12aed26b352e46977479e3fa96b1832076bc7b1`.
 - [v1.0.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0) was published against exact normative SHA `e12aed26b352e46977479e3fa96b1832076bc7b1`. Later changes do not automatically update adopters.
 
-The initial roadmap-maintenance process remains traceable to its original baseline. The v1.0.0 release adds the mandatory exact-SHA adoption rule and the optional immutable-tag publication scheme. Project adoption remains explicit and project-owned.
+The initial roadmap-maintenance process remains traceable to its original baseline. The v1.1.0 release adds compatible shared branch-lifecycle and normative-process-verification requirements. Project adoption remains explicit and project-owned.
 
 ## Subsequent governance work
 
@@ -64,6 +64,14 @@ A read-only review examined `.github/workflows/cleanup-merged-branches.yml` and 
 
 **Assessment:** no additional shared process or cross-project workflow change is justified by this branch-cleanup review. Keep the broader gap-identification item open and revisit it only when recurring project evidence demonstrates a real gap.
 
+
+
+## v1.1.0 publication and adoption — 2026-12-23
+
+- Published annotated tag [v1.1.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0) and GitHub Release against exact commit `3dcc570dfa5246ad89012a9c9aef9328044b0fbe`.
+- All five active projects adopted that exact SHA through individual PRs: Rockpedia #117, AI-Gateway #106, Auth-Gateway #72, MusicHub #18 and Sentinel #16.
+- All five PRs were squash-merged; post-merge validation and eligible source-branch cleanup succeeded. Exact merge SHAs, workflow runs and branch-absence evidence are recorded in [issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
+
 ## Next action
 
-Prepare the `v1.1.0` MINOR release candidate for the additive Branch Lifecycle and Normative Process Verification processes. Review the compatibility and adoption impact, publish only after the exact target commit and validation are verified, and then invite project-owned upgrade PRs. Keep project roadmaps, priorities, and implementation decisions with each project.
+Continue evidence-based gap identification during real use. Do not create additional shared processes or change adopted baselines speculatively. Any future normative change must follow the versioning and publication process, and each project upgrade remains an explicit project-owned PR. Keep project roadmaps, priorities, and implementation decisions with each project.
