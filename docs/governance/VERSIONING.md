@@ -45,9 +45,9 @@ Do not announce a version as published until the tag and release have been verif
 ## Published baseline
 
 - Initial roadmap-maintenance process: `63225a874e717edd135d0cddae321b19d49a1ed0`.
-- Latest published release: [`v1.0.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0).
-- Authoritative `v1.0.0` commit: `e12aed26b352e46977479e3fa96b1832076bc7b1`.
-- The tag and GitHub Release were verified on 2026-12-23. The tag is immutable and remains the baseline recorded by the five adopting projects.
+- Initial published release: [`v1.0.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0), commit `e12aed26b352e46977479e3fa96b1832076bc7b1`.
+- Latest published release: [`v1.1.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0), exact commit `3dcc570dfa5246ad89012a9c9aef9328044b0fbe`.
+- The annotated `v1.1.0` tag and GitHub Release were verified on 2026-12-23 against the exact commit above. All five active projects have adopted this SHA through individual PRs; see [tracking issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
 
 ## Integrated changes after v1.0.0
 
@@ -58,7 +58,7 @@ The following changes are integrated in `master` but are not part of the `v1.0.0
 - PR #10 added this repository's local validated branch-cleanup automation; merge commit `c06b1c74f6f813af1d25844718a17ad720119221`.
 - PR #11 synchronized the README and roadmap with the release, adoption, and subsequent governance work; merge commit `a12d64ae8c4da6398c62dc48151957c3404f9a9f`.
 
-The latest published release remains `v1.0.0`; no `v1.1.0` tag or GitHub Release has been published. PRs #8 and #9 add compatible shared processes and therefore call for a **MINOR** version increment when they are next published together (expected version: `v1.1.0`). Until that release is published and each project explicitly upgrades, existing adopters remain pinned to `v1.0.0`.
+The `v1.1.0` release includes the compatible shared processes introduced by PRs #8 and #9. The local cleanup automation from PR #10 and README/roadmap synchronization from PR #11 are repository-level implementation/documentation changes, not additional shared normative processes. PR #12 reconciled the version baseline and process audit before publication. All five projects have explicitly upgraded to `v1.1.0`; subsequent releases will still require separate project-owned adoption PRs.
 
 ## Scope boundary
 
