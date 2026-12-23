@@ -23,6 +23,7 @@ This repository does not define product requirements, technical architecture, te
 - [Roadmap maintenance process](docs/governance/ROADMAP-MAINTENANCE.md)
 - [Documentation synchronization](docs/governance/DOCUMENTATION-SYNC.md)
 - [Documentation validation](docs/governance/DOCUMENTATION-VALIDATION.md)
+- [Governance versioning and publication](docs/governance/VERSIONING.md)
 - [Branch strategy](docs/governance/BRANCH-STRATEGY.md)
 - [Pull request process](docs/governance/PULL-REQUESTS.md)
 - [Repository adoption](docs/adoption/REPOSITORY-ADOPTION.md)
@@ -33,15 +34,15 @@ This repository does not define product requirements, technical architecture, te
 ## Current progress
 
 - **Phase 1 — Shared process baseline:** integrated in `master`.
-- **Phase 2 — Operational validation:** local Markdown-link validation integrated and passing; version publication practices are next.
-- **Phase 3 — Ecosystem adoption:** pending operational readiness and project-specific adoption PRs.
+- **Phase 2 — Operational validation:** local Markdown-link validation integrated and passing; version publication policy is in progress.
+- **Phase 3 — Ecosystem adoption:** pending the shared baseline's operational readiness and project-specific adoption PRs.
 
 See the [detailed roadmap](docs/project-roadmap.md) for scope, evidence, and next actions. Progress is status-based; no percentage is published until a consistent calculation method is defined.
 
 ## Status
 
-The initial shared governance baseline is normative at commit `63225a874e717edd135d0cddae321b19d49a1ed0`. Other repositories are not automatically enrolled; each project records adoption through its own controlled change.
+The initial shared governance baseline is normative at commit `63225a874e717edd135d0cddae321b19d49a1ed0`. Other repositories are not automatically enrolled; each project records the exact commit SHA it adopts. A release tag, when published, is an additional alias.
 
 ## Change control
 
-All changes are proposed on branches and reviewed through pull requests. A governance rule becomes normative only after its pull request is merged into the default branch. Each adopting project records the exact governance version or commit it has adopted.
+All changes are proposed on branches and reviewed through pull requests. A governance rule becomes normative only after its pull request is merged into the default branch. Each adopting project records the exact governance commit it has adopted.
