@@ -72,6 +72,14 @@ A read-only review examined `.github/workflows/cleanup-merged-branches.yml` and 
 - All five active projects adopted that exact SHA through individual PRs: Rockpedia #117, AI-Gateway #106, Auth-Gateway #72, MusicHub #18 and Sentinel #16.
 - All five PRs were squash-merged; post-merge validation and eligible source-branch cleanup succeeded. Exact merge SHAs, workflow runs and branch-absence evidence are recorded in [issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
 
+## Proposed shared process improvement — 2026-12-23
+
+- **Status:** Proposed in `governance/roadmap-codebase-reconciliation-2026-12-23`; not normative until merged and published.
+- Require every adopting repository to verify roadmap claims against its authoritative implementation branch/ref and exact SHA, including source, tests, migrations, endpoints, UI, configuration, CI and runtime evidence where applicable.
+- Require the README phase/progress summary to be derived from and agree with the detailed roadmap, with documented percentage calculation or no percentage.
+- Apply the same reconciliation to Repo-Governance itself, using its normative documents, scripts, workflows, releases and adoption evidence as its codebase.
+- After publication, each active project must explicitly adopt the new baseline and reconcile its own README/roadmap through a separate project-owned PR.
+
 ## Next action
 
 Continue evidence-based gap identification during real use. Do not create additional shared processes or change adopted baselines speculatively. Any future normative change must follow the versioning and publication process, and each project upgrade remains an explicit project-owned PR. Keep project roadmaps, priorities, and implementation decisions with each project.
