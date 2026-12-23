@@ -1,6 +1,6 @@
 # Roadmap-to-Codebase Reconciliation
 
-**Status:** Proposed; this document becomes normative only when merged into `master` and included in a published governance baseline.
+**Status:** Normative. Published in v1.2.0 on 2026-12-23; authoritative governance commit `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71` (PR #14).
 
 ## Purpose
 
