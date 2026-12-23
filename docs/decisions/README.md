@@ -16,4 +16,4 @@ Use a focused Markdown file with a stable identifier, for example `0001-process-
 
 ## Current baseline
 
-The initial governance principles are documented in [Principles](../governance/PRINCIPLES.md). A numbered decision record will be added when the initial proposal is accepted.
+The initial shared roadmap-maintenance baseline was accepted and integrated on 2026-12-23. See [Decision 0001 — Shared roadmap maintenance process](0001-shared-roadmap-maintenance.md) and the [normative baseline commit](https://github.com/marcosbrandi/Repo-Governance/commit/63225a874e717edd135d0cddae321b19d49a1ed0).
