@@ -34,6 +34,13 @@ When a change could reasonably be interpreted as breaking, prefer the higher ver
 
 Do not announce a version as published until the tag and release have been verified. If tag/release publication is unavailable, communicate the exact commit SHA and explicitly state that no release tag has been published.
 
+## Automated publication
+
+The repository provides a controlled GitHub Actions workflow for creating annotated tags and GitHub Releases. See [Automated Governance Release Publication](RELEASE-PUBLICATION-AUTOMATION.md) for its validation, authorization, execution, and recovery rules.
+
+The workflow can be started by an exact command comment on the dedicated [release-control issue](https://github.com/marcosbrandi/Repo-Governance/issues/15), or through the GitHub Actions manual-dispatch interface. Both paths are restricted to the repository owner account. The workflow validates the requested version and exact commit, requires the commit to be reachable from `master`, prevents tag reuse or movement, and verifies the resulting Release. A command comment is only a request; publication is complete only after successful workflow execution and independent verification of the tag, peeled commit SHA, and Release.
+
+
 ## Adoption and upgrades
 
 - New adopters record the exact commit SHA and, when available, its release tag.
