@@ -38,7 +38,7 @@ Do not announce a version as published until the tag and release have been verif
 
 The repository provides a controlled GitHub Actions workflow for creating annotated tags and GitHub Releases. See [Automated Governance Release Publication](RELEASE-PUBLICATION-AUTOMATION.md) for its validation, authorization, execution, and recovery rules.
 
-The workflow can be started by an exact command comment on the dedicated [release-control issue](https://github.com/marcosbrandi/Repo-Governance/issues/15), or through the GitHub Actions manual-dispatch interface. Both paths are restricted to the repository owner account. The workflow validates the requested version and exact commit, requires the commit to be reachable from `master`, prevents tag reuse or movement, and verifies the resulting Release. A command comment is only a request; publication is complete only after successful workflow execution and independent verification of the tag, peeled commit SHA, and Release.
+The workflow can be started by an exact command comment on the dedicated [release-control issue](https://github.com/marcosbrandi/Repo-Governance/issues/15), or through the GitHub Actions manual-dispatch interface. Both paths are restricted to the repository owner account. The workflow validates the requested version and exact commit, requires the commit to be reachable from `master`, prevents tag reuse or movement, and verifies the resulting Release. A command comment is only a request; publication is complete only after successful workflow execution and verification of the tag, peeled commit SHA, and Release.
 
 ## Adoption and upgrades
 
@@ -51,12 +51,9 @@ The workflow can be started by an exact command comment on the dedicated [releas
 ## Published baselines
 
 - Initial published release: [`v1.0.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0), commit `e12aed26b352e46977479e3fa96b1832076bc7b1`.
-- [`v1.1.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0), exact commit `3dcc570dfa5246ad89012a9c9aef9328044b0fbe`; all five active projects explicitly adopted this SHA.
-- Latest published release: [`v1.2.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.2.0), exact commit `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71`. The release is verified; adopter repositories remain on v1.1.0 until they independently approve an upgrade.
-
-## Next compatible increment
-
-Decision 0005 and the [Shared Project Documentation Standard](PROJECT-DOCUMENTATION-STANDARD.md) add compatible shared documentation responsibilities and a common progress calculation. The intended increment is **MINOR (`v1.3.0`)**. The standard is integrated in `master`, but v1.3.0 is not published until the repository's documentation alignment is merged, validated, and the exact publication command is authorized and successfully executed.
+- [`v1.1.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0), exact commit `3dcc570dfa5246ad89012a9c9aef9328044b0fbe`; all five active projects explicitly adopted this SHA before upgrading to v1.3.0.
+- [`v1.2.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.2.0), exact commit `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71`; published and verified, then superseded by v1.3.0.
+- Latest published release: [`v1.3.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.3.0), exact commit `6658389af2e8bab1068c8750d64e3de2bc73277e`. Publication workflow run #51426568574 succeeded. All five active adopter projects have explicitly adopted this exact SHA through separate PRs, with successful post-merge validation.
 
 ## Scope boundary
 
