@@ -49,6 +49,10 @@ Do not announce a version as published until the tag and release have been verif
 - Latest published release: [`v1.1.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0), exact commit `3dcc570dfa5246ad89012a9c9aef9328044b0fbe`.
 - The annotated `v1.1.0` tag and GitHub Release were verified on 2026-12-23 against the exact commit above. All five active projects have adopted this SHA through individual PRs; see [tracking issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
 
+## Proposed next baseline
+
+The open proposal to require [roadmap-to-codebase reconciliation](ROADMAP-CODEBASE-RECONCILIATION.md) adds a compatible obligation to the existing roadmap-maintenance process. Its intended publication increment is **MINOR (`v1.2.0`)** because it adds a reusable verification requirement without invalidating existing adoption mappings. It is not normative or published until the proposal is merged, validated, tagged and released. Each project must then decide on adoption through its own PR.
+
 ## Integrated changes after v1.0.0
 
 The following changes are integrated in `master` but are not part of the `v1.0.0` baseline:
