@@ -1,71 +1,86 @@
-# Repository Governance
+# Repo-Governance
 
 Shared, process-only governance for the active repositories in the Rockpedia ecosystem.
 
 ## Purpose
 
-This repository identifies, defines, versions, and maintains processes that are genuinely reusable across projects. It provides a common reference; it does not manage project backlogs or replace project-level decisions.
+Repo-Governance identifies, defines, versions, and maintains processes that are genuinely reusable across ecosystem projects. It provides common process references without centralizing project management or replacing project-level decisions.
 
-## Scope
+## Scope and ownership
 
-- Define shared ways of working where consistency reduces ambiguity or duplicated effort.
-- Publish adoption guidance and versioned normative references.
-- Maintain the history and rationale of shared governance decisions.
-- Improve the governance process through the same controlled workflow required of adopting repositories.
+This repository owns shared governance processes, their rationale, versioned publication, and adoption tracking.
 
-## Out of scope
+Each project retains ownership of its product and technical scope, architecture, priorities, implementation, acceptance criteria, roadmap, and release decisions. Repo-Governance does not define project technology stacks or manage project backlogs.
 
-This repository does not define product requirements, technical architecture, technology stacks, coding standards, project priorities, release plans, or project-specific acceptance criteria. Those remain owned by each project. Forge is currently outside this governance initiative.
+Active ecosystem repositories are Repo-Governance, Rockpedia, Auth-Gateway, AI-Gateway, MusicHub, and Sentinel. Historical reference repositories and Forge are outside the active adoption registry.
 
-## Start here
+## Current capabilities
 
-- [Governance principles](docs/governance/PRINCIPLES.md)
-- [Normative process verification](docs/governance/PROCESS-VERIFICATION.md)
-- [Roadmap maintenance process](docs/governance/ROADMAP-MAINTENANCE.md)
-- [Roadmap-to-codebase reconciliation](docs/governance/ROADMAP-CODEBASE-RECONCILIATION.md)
+- Defines shared roadmap maintenance and roadmap-to-codebase reconciliation.
+- Defines normative-process verification and validated branch lifecycle practices.
+- Provides documentation validation and controlled, exact-SHA governance release publication.
+- Tracks the governance baseline explicitly adopted by each active project.
+- Defines a common documentation structure and equal-weight roadmap progress calculation. Project adoption remains independent.
+
+## Planned direction
+
+- Align Repo-Governance's own README, roadmap, history, and decision index with the shared documentation standard.
+- Publish the documentation standard as a versioned governance baseline after the required documentation alignment and validation.
+- Let each active project independently assess and adopt the published baseline through its own pull request.
+- Continue identifying shared process gaps only when evidence shows a recurring cross-project need.
+
+These items are planned; publication does not automatically update adopter repositories.
+
+## Architecture and integrations
+
+This is a documentation- and GitHub-workflow-based governance repository. GitHub pull requests are the change-control mechanism; GitHub Actions validates documentation and performs controlled release publication. Projects consume governance by recording an exact commit SHA and optional release tag in their own adoption records.
+
+## Project progress
+
+| Phase | Progress |
+|---|---:|
+| Shared governance foundation | 100.0% (4 / 4) |
+| Operational governance lifecycle | 100.0% (5 / 5) |
+| Baseline publication and ecosystem adoption | 50.0% (3 / 6) |
+| **Overall** | **80.0% (12 / 15)** |
+
+Progress uses equal-weight active acceptance criteria: Completed = 1, Partial = 0.5, Pending = 0. Parked, deferred, cancelled, and exploratory work is excluded. See the [detailed roadmap](docs/project-roadmap.md) and [shared documentation standard](docs/governance/PROJECT-DOCUMENTATION-STANDARD.md) for the calculation rules.
+
+## Getting started
+
+Start with [Governance Principles](docs/governance/PRINCIPLES.md), then consult the process documents relevant to the change. Contributors should use the [pull request process](docs/governance/PULL-REQUESTS.md) and verify the exact branch/SHA before proposing a normative change.
+
+## Documentation
+
+- [Detailed roadmap](docs/project-roadmap.md)
+- [Project history](docs/project-history.md)
+- [Decision index](docs/decisions/README.md)
+- [Governance process index](docs/governance/README.md)
 - [Shared project documentation standard](docs/governance/PROJECT-DOCUMENTATION-STANDARD.md)
-- [Documentation synchronization](docs/governance/DOCUMENTATION-SYNC.md)
-- [Documentation validation](docs/governance/DOCUMENTATION-VALIDATION.md)
-- [Governance versioning and publication](docs/governance/VERSIONING.md)
-- [Automated governance release publication](docs/governance/RELEASE-PUBLICATION-AUTOMATION.md)
-- [Branch strategy](docs/governance/BRANCH-STRATEGY.md)
-- [Branch lifecycle and validated cleanup](docs/governance/BRANCH-LIFECYCLE.md)
-- [Repo-Governance branch cleanup implementation](docs/governance/LOCAL-BRANCH-CLEANUP.md)
-- [Pull request process](docs/governance/PULL-REQUESTS.md)
-- [Repository adoption](docs/adoption/REPOSITORY-ADOPTION.md)
-- [Decision records](docs/decisions/README.md)
-- [This repository's roadmap](docs/project-roadmap.md)
-- [Governance tracking issue](https://github.com/marcosbrandi/Repo-Governance/issues/1)
-- [Release-control issue](https://github.com/marcosbrandi/Repo-Governance/issues/15)
+- [Versioning and publication](docs/governance/VERSIONING.md)
+- [Automated release publication](docs/governance/RELEASE-PUBLICATION-AUTOMATION.md)
+- [Ecosystem adoption registry](#ecosystem-adoption-status)
+- [Tracking issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1)
+- [Release-control issue #15](https://github.com/marcosbrandi/Repo-Governance/issues/15)
 
-## Current progress
+## Current published baseline
 
-- **Phase 1 — Shared process baseline:** integrated in `master`.
-- **Phase 2 — Operational validation:** documentation validation, versioning policy, immutable release publication, and controlled release automation are integrated.
-- **Phase 3 — Ecosystem adoption:** all five active projects have adopted v1.1.0 through individual PRs. The v1.2.0 baseline is published; project-owned adoption PRs remain pending.
+The latest published normative baseline is [v1.2.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.2.0), targeting exact commit `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71`. The annotated tag and GitHub Release were verified against that commit.
 
-See the [detailed roadmap](docs/project-roadmap.md) for evidence and next actions. Progress is status-based; no percentage is published until a consistent calculation method is defined.
+### Ecosystem adoption status
 
-## Status
-
-The latest published normative baseline is [v1.2.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.2.0), identifying exact commit `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71`. The annotated tag and GitHub Release were verified against that commit.
-
-### Ecosystem Adoption Status
-
-The registry below records the latest baseline explicitly adopted by each active ecosystem project. The exact commit SHA is authoritative; the version is its human-readable release alias. A published governance release does not imply adoption by any project.
+The registry records the latest governance baseline explicitly adopted by each active project. The exact SHA is authoritative; the version is its human-readable release alias.
 
 | Repository | Adopted baseline | Exact governance SHA | Status | Adoption PR |
 |---|---|---|---|---|
-| [Rockpedia](https://github.com/marcosbrandi/Rockpedia) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | Update available: v1.2.0 | [#117](https://github.com/marcosbrandi/Rockpedia/pull/117) |
-| [AI-Gateway](https://github.com/marcosbrandi/AI-Gateway) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | Update available: v1.2.0 | [#106](https://github.com/marcosbrandi/AI-Gateway/pull/106) |
-| [Auth-Gateway](https://github.com/marcosbrandi/Auth-Gateway) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | Update available: v1.2.0 | [#72](https://github.com/marcosbrandi/Auth-Gateway/pull/72) |
-| [MusicHub](https://github.com/marcosbrandi/MusicHub) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | Update available: v1.2.0 | [#18](https://github.com/marcosbrandi/MusicHub/pull/18) |
-| [Sentinel](https://github.com/marcosbrandi/Sentinel) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | Update available: v1.2.0 | [#16](https://github.com/marcosbrandi/Sentinel/pull/16) |
+| [Rockpedia](https://github.com/marcosbrandi/Rockpedia) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | v1.2.0 available | [#117](https://github.com/marcosbrandi/Rockpedia/pull/117) |
+| [AI-Gateway](https://github.com/marcosbrandi/AI-Gateway) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | v1.2.0 available | [#106](https://github.com/marcosbrandi/AI-Gateway/pull/106) |
+| [Auth-Gateway](https://github.com/marcosbrandi/Auth-Gateway) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | v1.2.0 available | [#72](https://github.com/marcosbrandi/Auth-Gateway/pull/72) |
+| [MusicHub](https://github.com/marcosbrandi/MusicHub) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | v1.2.0 available | [#18](https://github.com/marcosbrandi/MusicHub/pull/18) |
+| [Sentinel](https://github.com/marcosbrandi/Sentinel) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | v1.2.0 available | [#16](https://github.com/marcosbrandi/Sentinel/pull/16) |
 
-**Registry maintenance:** update a project's row only after its adoption PR has been merged and the required post-merge validation has succeeded. Record the exact adopted governance SHA and link the adoption PR. Until then, keep the previous baseline and show the newer release as available. Repo-Governance is the publisher of these baselines, not an adopter of its own releases. Historical reference repositories and Forge are not listed as active adopters.
-
-Each project remains pinned to its recorded exact SHA until it approves a separate upgrade PR. Use this registry after each governance release to identify precisely which project repositories need an adoption PR; do not create or merge those PRs automatically.
+Update a row only after the project's adoption PR is merged and its required post-merge validation succeeds. Record the exact adopted SHA and PR. A published release never implies automatic adoption. Repo-Governance publishes baselines and does not adopt its own releases.
 
 ## Change control
 
-All changes are proposed on branches and reviewed through pull requests. A governance rule becomes normative only after its pull request is merged into the default branch. Each adopting project records the exact governance commit it has adopted.
+All normative changes are proposed on branches and reviewed through pull requests. A shared rule becomes normative when its change is merged into `master`; a versioned baseline is published only after exact-SHA validation and the controlled release process. Each adopter explicitly chooses its own upgrade through a separate PR.
