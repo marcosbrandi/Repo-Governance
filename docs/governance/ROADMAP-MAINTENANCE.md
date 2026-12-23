@@ -29,8 +29,9 @@ Do not update progress merely because work was proposed or a pull request was op
 3. **Update the detailed roadmap.** Record the outcome, status, evidence, remaining work, and any changed dependency or priority.
 4. **Update the tracking issue.** Refresh the completed item, next actionable work, blockers, and links to the relevant branch, commit, pull request, and validation.
 5. **Synchronize the README.** Update the concise phase/progress summary and ensure its roadmap link and status agree with the detailed roadmap.
-6. **Validate consistency.** Check that the three records do not contradict one another and that all referenced evidence is reachable.
-7. **Submit through the project's normal change process.** Include the documentation updates with the completed work when practical; otherwise submit a focused documentation follow-up promptly.
+6. **Reconcile with the codebase.** Verify every implementation claim and completed activity against the authoritative codebase ref using [Roadmap-to-Codebase Reconciliation](ROADMAP-CODEBASE-RECONCILIATION.md). Documentation agreement alone is insufficient.
+7. **Validate consistency.** Check that the codebase, detailed roadmap, README summary and tracking issue do not contradict one another and that all referenced evidence is reachable.
+8. **Submit through the project's normal change process.** Include the documentation updates with the completed work when practical; otherwise submit a focused documentation follow-up promptly.
 
 ## 5. Minimum evidence
 
