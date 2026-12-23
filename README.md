@@ -25,6 +25,7 @@ This repository does not define product requirements, technical architecture, te
 - [Documentation validation](docs/governance/DOCUMENTATION-VALIDATION.md)
 - [Governance versioning and publication](docs/governance/VERSIONING.md)
 - [Branch strategy](docs/governance/BRANCH-STRATEGY.md)
+- [Branch lifecycle and validated cleanup](docs/governance/BRANCH-LIFECYCLE.md)
 - [Pull request process](docs/governance/PULL-REQUESTS.md)
 - [Repository adoption](docs/adoption/REPOSITORY-ADOPTION.md)
 - [Decision records](docs/decisions/README.md)
