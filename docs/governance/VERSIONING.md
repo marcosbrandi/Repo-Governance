@@ -42,11 +42,23 @@ Do not announce a version as published until the tag and release have been verif
 - Each upgrade is a project-owned PR that records the previous and new SHA/tag, reviews compatibility notes, maps local changes, and validates the resulting project documentation.
 - Projects may defer or reject an upgrade while documenting the reason and any relevant risk.
 
-## Current baseline
+## Published baseline
 
 - Initial roadmap-maintenance process: `63225a874e717edd135d0cddae321b19d49a1ed0`.
-- Current integrated governance revision, including this versioning policy: `e12aed26b352e46977479e3fa96b1832076bc7b1`.
-- No release tag or GitHub Release has been published yet; the exact commit SHA remains authoritative.
+- Latest published release: [`v1.0.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0).
+- Authoritative `v1.0.0` commit: `e12aed26b352e46977479e3fa96b1832076bc7b1`.
+- The tag and GitHub Release were verified on 2026-12-23. The tag is immutable and remains the baseline recorded by the five adopting projects.
+
+## Integrated changes after v1.0.0
+
+The following changes are integrated in `master` but are not part of the `v1.0.0` baseline:
+
+- PR #8 added the shared [Branch Lifecycle](BRANCH-LIFECYCLE.md) process; merge commit `37ff251361133bcb3343503d58dbd6e3fcb31a02`.
+- PR #9 added the shared [Normative Process Verification](PROCESS-VERIFICATION.md) process and Decision 0003; merge commit `1d903d66de7b92a14f5279e35cb306dbca934f38`.
+- PR #10 added this repository's local validated branch-cleanup automation; merge commit `c06b1c74f6f813af1d25844718a17ad720119221`.
+- PR #11 synchronized the README and roadmap with the release, adoption, and subsequent governance work; merge commit `a12d64ae8c4da6398c62dc48151957c3404f9a9f`.
+
+The latest published release remains `v1.0.0`; no `v1.1.0` tag or GitHub Release has been published. PRs #8 and #9 add compatible shared processes and therefore call for a **MINOR** version increment when they are next published together (expected version: `v1.1.0`). Until that release is published and each project explicitly upgrades, existing adopters remain pinned to `v1.0.0`.
 
 ## Scope boundary
 
