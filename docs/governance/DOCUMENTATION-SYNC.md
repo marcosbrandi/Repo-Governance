@@ -37,3 +37,16 @@ For roadmap-related updates, follow [Roadmap Maintenance](ROADMAP-MAINTENANCE.md
 - Record local deviations explicitly with rationale and scope.
 - Revisit a local deviation when adopting a newer shared version.
 - Do not automatically assume that a new shared version is adopted by every project.
+
+
+## Canonical document roles
+
+Follow the [Shared Project Documentation Standard](PROJECT-DOCUMENTATION-STANDARD.md) for the common responsibilities of the README, detailed roadmap, project history, decision records and optional current project-status snapshot. In particular:
+
+- The README describes current reality and approved future direction; it is not an activity log.
+- The roadmap contains active/planned acceptance criteria and reproducible progress; it is not a chronological history.
+- The project-history document records significant completed actions and milestones.
+- Decision records preserve durable decisions and clearly identify superseded records.
+- A project-status document, when needed, is a replaceable current snapshot, not an unbounded transcript.
+
+The roadmap and README use the standard equal-weight progress calculation. Keep historical action details out of both; retain concise completion status and evidence references in the roadmap.
