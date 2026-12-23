@@ -2,7 +2,7 @@
 
 ## Mission
 
-Maintain a small, versioned set of shared governance processes that can be adopted consistently by active RockPedia ecosystem repositories without centralizing project management or technical direction.
+Maintain a small, versioned set of shared governance processes that can be adopted consistently by active Rockpedia ecosystem repositories without centralizing project management or technical direction.
 
 ## Scope boundaries
 
@@ -34,15 +34,17 @@ Projects adopt a merged governance rule by recording the full exact commit SHA i
 - Initial roadmap-maintenance baseline PR #2: [merge commit](https://github.com/marcosbrandi/Repo-Governance/commit/63225a874e717edd135d0cddae321b19d49a1ed0).
 - Decision 0001 and documentation synchronization PR #3: merge commit `650988558c87a43e271421e98f8c1507ee692f15`.
 - Documentation validation PR #4: merge commit `3282dbb20021b1261fd39c8f25d42905c0ff0477`.
-- Governance versioning policy and Decision 0002 PR #6: current integrated governance revision `e12aed26b352e46977479e3fa96b1832076bc7b1`.
-- No release tag or GitHub Release has been published yet; exact SHA is authoritative.
+- Governance versioning policy and Decision 0002 PR #6: initial normative revision `e12aed26b352e46977479e3fa96b1832076bc7b1`.
+- Shared project documentation standard PR #19: merge commit `74a85896a914acd49432f5b464713025f9e139f5`; accepted as Decision 0005 and published in v1.3.0.
+- Repo-Governance documentation alignment PR #20: merge commit `6658389af2e8bab1068c8750d64e3de2bc73277e`; exact-SHA post-merge documentation validation succeeded (run #51407120122).
 
 ## Current state
 
-- Repository created with public visibility and `master` as the default branch.
-- Shared roadmap-maintenance process, documentation validation, and governance versioning policy are integrated.
-- No project adoption has been recorded yet.
-- Next repository-level work: publish the first immutable tag/release when release-management capability is available, then begin controlled project-by-project adoption.
+- Repository uses `master` as its default branch.
+- Shared roadmap maintenance, documentation validation, exact-SHA versioning, normative-process verification, roadmap-to-codebase reconciliation, validated branch lifecycle, and the shared project documentation standard are integrated.
+- Latest published normative baseline: v1.3.0, exact SHA `6658389af2e8bab1068c8750d64e3de2bc73277e`.
+- All five active adopter projects explicitly adopted v1.3.0 through project-owned PRs; post-merge validation and cleanup workflows succeeded, and all five adoption branches are absent.
+- No active cross-project governance change is currently justified; future additions require evidence of a recurring, genuinely shareable need.
 
 ## Durable decisions
 
