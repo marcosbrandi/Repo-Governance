@@ -22,6 +22,7 @@ This repository does not define product requirements, technical architecture, te
 - [Governance principles](docs/governance/PRINCIPLES.md)
 - [Roadmap maintenance process](docs/governance/ROADMAP-MAINTENANCE.md)
 - [Documentation synchronization](docs/governance/DOCUMENTATION-SYNC.md)
+- [Documentation validation](docs/governance/DOCUMENTATION-VALIDATION.md)
 - [Branch strategy](docs/governance/BRANCH-STRATEGY.md)
 - [Pull request process](docs/governance/PULL-REQUESTS.md)
 - [Repository adoption](docs/adoption/REPOSITORY-ADOPTION.md)
@@ -32,7 +33,7 @@ This repository does not define product requirements, technical architecture, te
 ## Current progress
 
 - **Phase 1 — Shared process baseline:** integrated in `master`.
-- **Phase 2 — Operational validation:** next; lightweight documentation validation and version publication practices.
+- **Phase 2 — Operational validation:** in progress; [PR #4](https://github.com/marcosbrandi/Repo-Governance/pull/4) proposes the first local Markdown-link check.
 - **Phase 3 — Ecosystem adoption:** pending operational readiness and project-specific adoption PRs.
 
 See the [detailed roadmap](docs/project-roadmap.md) for scope, evidence, and next actions. Progress is status-based; no percentage is published until a consistent calculation method is defined.
