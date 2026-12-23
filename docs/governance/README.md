@@ -1,6 +1,6 @@
 # Governance Documentation
 
-This directory contains the shared normative process definitions maintained by this repository.
+This directory contains the shared normative process definitions maintained by this repository, plus clearly identified local implementation records where useful.
 
 ## Documents
 
@@ -13,6 +13,10 @@ This directory contains the shared normative process definitions maintained by t
 - [Branch strategy](BRANCH-STRATEGY.md): safe branch and integration practices.
 - [Branch lifecycle](BRANCH-LIFECYCLE.md): merge, exact-SHA validation, cleanup eligibility, authorization, and evidence.
 - [Pull requests](PULL-REQUESTS.md): proposal, validation, and integration expectations.
+
+## Local implementation records
+
+- [Repo-Governance branch cleanup configuration](LOCAL-BRANCH-CLEANUP.md): workflow trigger, validation source, permissions, retained branches, safety guards, and evidence location.
 
 ## Normative status
 
