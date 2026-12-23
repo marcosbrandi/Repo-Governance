@@ -1,6 +1,6 @@
 # Project Roadmap
 
-**Status:** Shared roadmap-maintenance process, documentation validation, and versioning policy integrated; first formal tag/release and ecosystem adoption remain planned.
+**Status:** v1.0.0 published; initial adoption validated in five active projects. Additional shared processes and local cleanup automation are integrated in master.
 
 This roadmap belongs to Repo-Governance. It tracks only the evolution of this repository and does not represent or prioritize work in other projects.
 
@@ -17,13 +17,13 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 - [x] Define lightweight validation for governance documentation.
 - [x] Add an explicit governance decision record for the accepted baseline.
 - [x] Establish a practical process for publishing and communicating version changes.
-- [ ] Publish the first immutable governance tag and GitHub Release after verifying the target commit.
+- [x] Publish the first immutable governance tag and GitHub Release after verifying the target commit.
 
 ## Phase 3 — Support ecosystem adoption
 
-- [ ] Inventory active repositories and their current roadmap artifacts.
-- [ ] Prepare project-specific adoption PRs without changing project priorities or roadmaps.
-- [ ] Record each project's adopted governance commit and local artifact mapping.
+- [x] Inventory active repositories and their current roadmap artifacts.
+- [x] Prepare project-specific adoption PRs without changing project priorities or roadmaps.
+- [x] Record each project's adopted governance commit and local artifact mapping.
 - [ ] Identify and resolve only demonstrated cross-project process gaps.
 
 ## Evidence and status
@@ -36,10 +36,21 @@ This roadmap belongs to Repo-Governance. It tracks only the evolution of this re
 - GitHub Actions run #5: [success on PR head SHA](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51212851382).
 - Governance versioning policy and Decision 0002 PR #6: merged; current governance revision `e12aed26b352e46977479e3fa96b1832076bc7b1`.
 - Exact-SHA automated validation: [GitHub Actions run #8](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51213195018) completed successfully on merge commit `e12aed26b352e46977479e3fa96b1832076bc7b1`.
-- No release tag or GitHub Release has been published yet; the exact commit SHA remains authoritative.
+- [v1.0.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0) was published against exact normative SHA `e12aed26b352e46977479e3fa96b1832076bc7b1`. Later changes do not automatically update adopters.
 
 The initial roadmap-maintenance process remains traceable to its original baseline. The current integrated governance revision adds the mandatory exact-SHA adoption rule and the optional immutable-tag publication scheme. Project adoption remains explicit and project-owned.
 
+## Subsequent governance work
+
+- PR #8: branch lifecycle and validated cleanup; merge SHA `37ff251361133bcb3343503d58dbd6e3fcb31a02`; [post-merge validation](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51224024283) succeeded.
+- PR #9: normative process verification; merge SHA `1d903d66de7b92a14f5279e35cb306dbca934f38`; [post-merge validation](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51224849458) succeeded.
+- PR #10: local validated branch cleanup automation; merge SHA `c06b1c74f6f813af1d25844718a17ad720119221`; [post-merge validation](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51225428854) succeeded.
+- [Scheduled cleanup](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51342652331) succeeded; the previously pending PR #9 source branch is absent.
+
+## Adoption evidence
+
+The five projects adopted the v1.0.0 SHA through individual PRs. Their adoption and validation evidence is tracked in [issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1). Later shared processes require separate project-owned adoption decisions; no automatic upgrade is implied.
+
 ## Next action
 
-Publish the first immutable governance tag and GitHub Release against the verified current revision, then begin a project-by-project inventory and adoption sequence. Do not change project roadmaps, priorities, or tracking issues centrally.
+Evaluate demonstrated cross-project process gaps against the normative process verification procedure. Keep project roadmaps, priorities and implementation decisions with each project.
