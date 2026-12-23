@@ -26,6 +26,7 @@ This repository does not define product requirements, technical architecture, te
 - [Documentation synchronization](docs/governance/DOCUMENTATION-SYNC.md)
 - [Documentation validation](docs/governance/DOCUMENTATION-VALIDATION.md)
 - [Governance versioning and publication](docs/governance/VERSIONING.md)
+- [Automated governance release publication](docs/governance/RELEASE-PUBLICATION-AUTOMATION.md)
 - [Branch strategy](docs/governance/BRANCH-STRATEGY.md)
 - [Branch lifecycle and validated cleanup](docs/governance/BRANCH-LIFECYCLE.md)
 - [Repo-Governance branch cleanup implementation](docs/governance/LOCAL-BRANCH-CLEANUP.md)
@@ -34,11 +35,12 @@ This repository does not define product requirements, technical architecture, te
 - [Decision records](docs/decisions/README.md)
 - [This repository's roadmap](docs/project-roadmap.md)
 - [Governance tracking issue](https://github.com/marcosbrandi/Repo-Governance/issues/1)
+- [Release-control issue](https://github.com/marcosbrandi/Repo-Governance/issues/15)
 
 ## Current progress
 
 - **Phase 1 — Shared process baseline:** integrated in `master`.
-- **Phase 2 — Operational validation:** documentation validation, versioning policy and immutable release publication integrated; v1.1.0 published.
+- **Phase 2 — Operational validation:** documentation validation, versioning policy and immutable release publication integrated; v1.1.0 published. Controlled release automation is proposed in an open PR.
 - **Phase 3 — Ecosystem adoption:** all five active projects have adopted the v1.1.0 baseline through individual PRs, with post-merge validation and eligible source-branch cleanup verified. Branch lifecycle, normative process verification, and local cleanup automation are integrated.
 
 See the [detailed roadmap](docs/project-roadmap.md) for evidence and next actions. Progress is status-based; no percentage is published until a consistent calculation method is defined.
