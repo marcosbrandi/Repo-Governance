@@ -4,14 +4,33 @@ Significant completed milestones and one-off actions for Repo-Governance. Routin
 
 ## 2026-12-23
 
-### Shared project documentation standard integrated
+### v1.3.0 publication and ecosystem adoption
+
+- **Governance baseline:** [v1.3.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.3.0), exact target commit `6658389af2e8bab1068c8750d64e3de2bc73277e`.
+- **Publication:** controlled release workflow [run #51426568574](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51426568574) completed successfully, including target validation and GitHub Release publication.
+- **Adoption outcome:** all five active adopter projects explicitly adopted the exact v1.3.0 SHA through separate project-owned PRs. Each PR was merged into `master`; its exact merge-SHA post-merge validation and cleanup workflow succeeded. Subsequent branch lookups confirmed that all five source branches are absent.
+- **Rockpedia:** [PR #123](https://github.com/marcosbrandi/Rockpedia/pull/123), merge `42ba4cef0248fdd322583f187ad417a5c9960d55`; validation [run #51427949526](https://github.com/marcosbrandi/Rockpedia/actions/runs/51427949526); cleanup [run #51428357984](https://github.com/marcosbrandi/Rockpedia/actions/runs/51428357984).
+- **AI-Gateway:** [PR #108](https://github.com/marcosbrandi/AI-Gateway/pull/108), merge `c7a679a506eb78fd438c91d009632b22b94ceaf7`; validation [run #51427974280](https://github.com/marcosbrandi/AI-Gateway/actions/runs/51427974280); cleanup [run #51428100497](https://github.com/marcosbrandi/AI-Gateway/actions/runs/51428100497).
+- **Auth-Gateway:** [PR #74](https://github.com/marcosbrandi/Auth-Gateway/pull/74), merge `fa011d32b4abd60791da25848913cfadc6cb6250`; validation [run #51427962196](https://github.com/marcosbrandi/Auth-Gateway/actions/runs/51427962196); cleanup [run #51428344671](https://github.com/marcosbrandi/Auth-Gateway/actions/runs/51428344671).
+- **MusicHub:** [PR #20](https://github.com/marcosbrandi/MusicHub/pull/20), merge `7cf13e32b21326cb6a4e6ee517c3d6883d767f85`; validation [run #51427985482](https://github.com/marcosbrandi/MusicHub/actions/runs/51427985482); cleanup [run #51428161488](https://github.com/marcosbrandi/MusicHub/actions/runs/51428161488).
+- **Sentinel:** [PR #18](https://github.com/marcosbrandi/Sentinel/pull/18), merge `34fe53519d8b350a3433b96739365fd6894e12fa`; validation [run #51427997099](https://github.com/marcosbrandi/Sentinel/actions/runs/51427997099); cleanup [run #51428224297](https://github.com/marcosbrandi/Sentinel/actions/runs/51428224297).
+
+### Shared project documentation standard integrated and published
 
 - **Outcome:** PR [#19](https://github.com/marcosbrandi/Repo-Governance/pull/19) introduced the common README, roadmap, history, decision-index, optional status-snapshot, and equal-weight progress-calculation standard.
 - **Merge commit:** `74a85896a914acd49432f5b464713025f9e139f5`.
 - **PR validation:** [run #51400987786](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51400987786) succeeded on PR head `4b217b09d82e7cc7a4f3a0b20ebabe19411bdfa5`.
 - **Post-merge validation:** [run #51406414623](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51406414623) succeeded on the exact merge commit.
 - **Decision:** [Decision 0005](decisions/0005-project-documentation-standard.md) records the accepted standard.
-- **Publication:** intended compatible increment v1.3.0; not yet published at this history entry.
+- **Publication:** included in v1.3.0, published against the later documentation-alignment commit `6658389af2e8bab1068c8750d64e3de2bc73277e`.
+
+### Governance repository documentation alignment
+
+- **Outcome:** PR [#20](https://github.com/marcosbrandi/Repo-Governance/pull/20) aligned the governance README, roadmap, project history, decision index, and versioning records with the shared documentation standard.
+- **Merge commit:** `6658389af2e8bab1068c8750d64e3de2bc73277e`.
+- **PR validation:** [run #51406841162](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51406841162) succeeded on PR head `2f687ea7b49f1d6eea406349cb84e34137fe9c30`.
+- **Post-merge validation:** [run #51407120122](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51407120122) succeeded on the exact merge commit.
+- **Branch cleanup:** [run #51407170458](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51407170458) succeeded; the PR source branch is absent.
 
 ### Automated governance release publication
 
@@ -33,7 +52,7 @@ Significant completed milestones and one-off actions for Repo-Governance. Routin
 - **Merge commit:** `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71`.
 - **Post-merge validation:** [run #51393695473](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51393695473) succeeded.
 - **Release:** annotated tag and GitHub Release [v1.2.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.2.0) were verified against the exact merge commit.
-- **Adoption:** all five active projects remain recorded at v1.1.0; v1.2.0 adoption is project-owned and pending explicit decisions.
+- **Adoption:** all five active projects subsequently upgraded to v1.3.0; v1.2.0 remains a historical baseline.
 
 ### Earlier shared governance milestones
 
@@ -47,7 +66,7 @@ Significant completed milestones and one-off actions for Repo-Governance. Routin
 ### Initial baseline and adoption
 
 - The initial governance baseline was published as [v1.0.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0) at `e12aed26b352e46977479e3fa96b1832076bc7b1`.
-- The compatible v1.1.0 baseline was published at `3dcc570dfa5246ad89012a9c9aef9328044b0fbe) and adopted through individual PRs: Rockpedia #117, AI-Gateway #106, Auth-Gateway #72, MusicHub #18, and Sentinel #16.
+- The compatible v1.1.0 baseline was published as [v1.1.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0) at `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` and adopted through individual PRs: Rockpedia #117, AI-Gateway #106, Auth-Gateway #72, MusicHub #18, and Sentinel #16.
 - Exact adoption merge SHAs, validation runs, and branch-cleanup evidence are retained in [tracking issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
 
 ## Maintenance
