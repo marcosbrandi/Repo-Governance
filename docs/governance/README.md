@@ -8,6 +8,7 @@ This directory contains the shared normative process definitions maintained by t
 - [Normative process verification](PROCESS-VERIFICATION.md): verify existing shared and project-specific rules before claiming absence, proposing overlap, or taking governed action.
 - [Roadmap maintenance](ROADMAP-MAINTENANCE.md): the common procedure for maintaining project roadmaps, README summaries, and tracking issues.
 - [Roadmap-to-codebase reconciliation](ROADMAP-CODEBASE-RECONCILIATION.md): required evidence-based verification of roadmap claims against the authoritative source code, tests, configuration and workflows.
+- [Shared project documentation standard](PROJECT-DOCUMENTATION-STANDARD.md): common README, roadmap, project history, decision index and progress-calculation structure.
 - [Documentation synchronization](DOCUMENTATION-SYNC.md): consistency requirements across project documentation.
 - [Documentation validation](DOCUMENTATION-VALIDATION.md): automated local Markdown-link checks and their limits.
 - [Versioning and publication](VERSIONING.md): immutable version aliases, exact-SHA adoption, and upgrade communication.

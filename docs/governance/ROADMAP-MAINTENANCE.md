@@ -8,13 +8,9 @@ Provide one repeatable process for keeping a project's detailed roadmap, README 
 
 ## 2. Project-owned records
 
-Each adopting project maintains, in its own repository:
+Each adopting project maintains the canonical records and responsibilities defined in [Shared Project Documentation Standard](PROJECT-DOCUMENTATION-STANDARD.md): README, detailed roadmap, project history, decision index/records, and a current project-status snapshot when justified. The project also maintains a tracking issue for its execution queue, next actions and blockers.
 
-- A detailed roadmap containing phases or workstreams, status, completed outcomes, remaining work, dependencies, and relevant evidence.
-- A concise README summary that reflects the roadmap's current high-level progress and links to the detailed roadmap.
-- A tracking issue that provides the current execution queue, next actions, blockers, and references to the roadmap and relevant pull requests.
-
-Projects may choose filenames and issue organization appropriate to their existing structure. They must identify the canonical locations in their local adoption note.
+The standard defines shared document responsibilities and progress arithmetic. Each project owns its document content, phase structure, acceptance criteria, priorities and technical detail. Projects record the canonical locations in their local adoption note.
 
 ## 3. When an update is required
 
@@ -62,7 +58,7 @@ A merged change is not automatically validated. A passing check on an unmerged P
 The README is a navigation and orientation summary, not a second detailed roadmap. It should:
 
 - Show current high-level phases or workstreams and their truthful status.
-- Include a progress percentage only when the project has a documented, consistent calculation method; otherwise omit it.
+- Include phase and overall progress percentages using the equal-weight Completed (1), Partial (0.5), Pending (0) calculation in [Shared Project Documentation Standard](PROJECT-DOCUMENTATION-STANDARD.md). Omit percentages until criteria and evidence support a reproducible calculation.
 - Link to the canonical detailed roadmap.
 - Avoid implying that proposed, open, draft, or unvalidated work is complete.
 - Be updated in the same change as the roadmap whenever practical.
@@ -86,4 +82,4 @@ A roadmap-maintenance activity is complete when:
 
 ## 11. Project-specific application
 
-This process does not prescribe a project's phases, priorities, percentage weights, roadmap format, issue number, release strategy, or acceptance criteria. Those remain project decisions. Each project records its local artifact locations and its adopted governance version.
+This process does not prescribe a project's phases, priorities, product scope, technical content, issue number, release strategy or acceptance criteria. Those remain project decisions. Shared document responsibilities and progress arithmetic are defined in [Shared Project Documentation Standard](PROJECT-DOCUMENTATION-STANDARD.md). Each project records its local artifact locations and adopted governance version.
