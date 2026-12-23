@@ -34,14 +34,14 @@ This repository does not define product requirements, technical architecture, te
 ## Current progress
 
 - **Phase 1 — Shared process baseline:** integrated in `master`.
-- **Phase 2 — Operational validation:** local Markdown-link validation integrated and passing; version publication policy is in progress.
-- **Phase 3 — Ecosystem adoption:** pending the shared baseline's operational readiness and project-specific adoption PRs.
+- **Phase 2 — Operational validation:** local Markdown-link validation and versioning/publication policy integrated; first formal tag/release remains pending.
+- **Phase 3 — Ecosystem adoption:** pending the first formal publication and project-specific adoption PRs.
 
 See the [detailed roadmap](docs/project-roadmap.md) for scope, evidence, and next actions. Progress is status-based; no percentage is published until a consistent calculation method is defined.
 
 ## Status
 
-The initial shared governance baseline is normative at commit `63225a874e717edd135d0cddae321b19d49a1ed0`. Other repositories are not automatically enrolled; each project records the exact commit SHA it adopts. A release tag, when published, is an additional alias.
+The initial roadmap-maintenance baseline is commit `63225a874e717edd135d0cddae321b19d49a1ed0`. The current integrated governance revision, including the versioning policy, is `e12aed26b352e46977479e3fa96b1832076bc7b1`. No release tag or GitHub Release has been published yet. Other repositories are not automatically enrolled; each project records the exact commit SHA it adopts.
 
 ## Change control
 
