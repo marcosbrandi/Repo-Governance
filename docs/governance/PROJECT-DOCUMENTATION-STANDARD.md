@@ -1,6 +1,6 @@
 # Shared Project Documentation Standard
 
-**Status:** Proposed. This standard becomes normative only after merge into `master`, publication in a versioned governance baseline, and explicit adoption by each project.
+**Status:** Published in [v1.3.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.3.0), exact baseline SHA `6658389af2e8bab1068c8750d64e3de2bc73277e`. The standard is normative for projects that explicitly adopt this baseline; publication does not automatically upgrade projects pinned to an earlier version.
 
 ## 1. Purpose and ownership
 
