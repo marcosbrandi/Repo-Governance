@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 LINK_RE = re.compile(r"!?(?:\[[^\]]*\])\((<[^>]+>|[^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)")
 FENCE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+INLINE_CODE_RE = re.compile(r"`+.*?`+")
 
 
 def markdown_files() -> list[Path]:
@@ -20,7 +21,7 @@ def markdown_files() -> list[Path]:
     )
 
 
-def strip_fenced_code(text: str) -> str:
+def strip_code(text: str) -> str:
     kept: list[str] = []
     fence_char: str | None = None
     fence_size = 0
@@ -37,7 +38,7 @@ def strip_fenced_code(text: str) -> str:
                 fence_size = 0
             continue
         if fence_char is None:
-            kept.append(line)
+            kept.append(INLINE_CODE_RE.sub("", line))
 
     return "\n".join(kept)
 
@@ -65,7 +66,7 @@ def main() -> int:
     files = markdown_files()
 
     for source in files:
-        text = strip_fenced_code(source.read_text(encoding="utf-8"))
+        text = strip_code(source.read_text(encoding="utf-8"))
         for match in LINK_RE.finditer(text):
             target = resolve_target(source, match.group(1))
             if target is None:
@@ -79,7 +80,7 @@ def main() -> int:
 
             if target.exists():
                 continue
-            if target.with_suffix(".md").is_file():
+            if not target.suffix and target.with_suffix(".md").is_file():
                 continue
 
             errors.append(f"{source.relative_to(ROOT)}: missing local target: {match.group(1)}")
