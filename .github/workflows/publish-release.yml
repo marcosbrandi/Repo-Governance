@@ -86,6 +86,7 @@ jobs:
 
       - name: Verify target commit and immutable tag state
         env:
+          GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.request.outputs.version }}
           TARGET_SHA: ${{ steps.request.outputs.target_sha }}
         run: |
