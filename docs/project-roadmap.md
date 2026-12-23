@@ -95,3 +95,16 @@ Complete review and approval of the proposed roadmap-to-codebase reconciliation 
 - Provide an issue-comment trigger on [release-control issue #15](https://github.com/marcosbrandi/Repo-Governance/issues/15), restricted to the repository owner, so ChatGPT can initiate the workflow through the existing GitHub comment operation even though the connector does not expose workflow dispatch or release creation.
 - Keep the normal GitHub Actions manual-dispatch option for direct repository operation.
 - The proposed v1.2.0 candidate remains unpublished. This automation must be merged and validated before using it to publish v1.2.0.
+
+
+## Current baseline and adoption registry — 2026-12-23
+
+- **Latest published normative baseline:** [v1.2.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.2.0), exact target SHA `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71`; annotated tag and GitHub Release verified.
+- **Automated release publication:** PR #16 merged at `8267fda3330ac0ca6ffdeaf1cebee45a1f76d676`. Pre-merge validation #51395518312, post-merge validation #51396061086, and branch cleanup #51396108451 succeeded. The v1.2.0 publication workflow run #51396132014 succeeded.
+- **Adopter baseline:** all five active projects remain on v1.1.0, exact SHA `3dcc570dfa5246ad89012a9c9aef9328044b0fbe`. Their adoption PRs were Rockpedia #117, AI-Gateway #106, Auth-Gateway #72, MusicHub #18, and Sentinel #16.
+- **v1.2.0 adoption:** pending explicit project-owned PRs in all five repositories. Publication does not automatically upgrade adopters. No v1.2.0 adoption PRs are recorded as open at this snapshot.
+- The [README Ecosystem Adoption Status registry](../README.md#ecosystem-adoption-status) is the operational index for identifying which repositories need an adoption PR after a new governance release. Update it only after merge and successful post-merge validation in the adopter repository.
+
+## Next action
+
+The next ecosystem adoption work is project-owned: each of the five active repositories must independently assess v1.2.0 and decide whether to open an adoption PR. Repo-Governance must not create those project PRs or change project priorities on their behalf. Keep the registry synchronized with verified adoption evidence.
