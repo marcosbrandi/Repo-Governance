@@ -20,6 +20,7 @@ This repository does not define product requirements, technical architecture, te
 ## Start here
 
 - [Governance principles](docs/governance/PRINCIPLES.md)
+- [Normative process verification](docs/governance/PROCESS-VERIFICATION.md)
 - [Roadmap maintenance process](docs/governance/ROADMAP-MAINTENANCE.md)
 - [Documentation synchronization](docs/governance/DOCUMENTATION-SYNC.md)
 - [Documentation validation](docs/governance/DOCUMENTATION-VALIDATION.md)
