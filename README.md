@@ -20,20 +20,15 @@ Active ecosystem repositories are Repo-Governance, Rockpedia, Auth-Gateway, AI-G
 - Defines normative-process verification and validated branch lifecycle practices.
 - Provides documentation validation and controlled, exact-SHA governance release publication.
 - Tracks the governance baseline explicitly adopted by each active project.
-- Defines a common documentation structure and equal-weight roadmap progress calculation. Project adoption remains independent.
+- Defines a common documentation structure and equal-weight roadmap progress calculation.
 
 ## Planned direction
 
-- Align Repo-Governance's own README, roadmap, history, and decision index with the shared documentation standard.
-- Publish the documentation standard as a versioned governance baseline after the required documentation alignment and validation.
-- Let each active project independently assess and adopt the published baseline through its own pull request.
-- Continue identifying shared process gaps only when evidence shows a recurring cross-project need.
-
-These items are planned; publication does not automatically update adopter repositories.
+No additional shared process is currently active. Future governance work will be admitted only when real work demonstrates a recurring cross-project need that is genuinely shareable. Each project remains responsible for its own implementation, priorities, roadmap, and future adoption decisions.
 
 ## Architecture and integrations
 
-This is a documentation- and GitHub-workflow-based governance repository. GitHub pull requests are the change-control mechanism; GitHub Actions validates documentation and performs controlled release publication. Projects consume governance by recording an exact commit SHA and optional release tag in their own adoption records.
+This is a documentation- and GitHub-workflow-based governance repository. GitHub pull requests are the change-control mechanism; GitHub Actions validates documentation, performs controlled release publication, and runs the repository's validated branch-cleanup process. Projects consume governance by recording an exact commit SHA and optional release tag in their own adoption records.
 
 ## Project progress
 
@@ -41,8 +36,8 @@ This is a documentation- and GitHub-workflow-based governance repository. GitHub
 |---|---:|
 | Shared governance foundation | 100.0% (4 / 4) |
 | Operational governance lifecycle | 100.0% (5 / 5) |
-| Baseline publication and ecosystem adoption | 50.0% (3 / 6) |
-| **Overall** | **80.0% (12 / 15)** |
+| Baseline publication and ecosystem adoption | 100.0% (6 / 6) |
+| **Overall** | **100.0% (15 / 15)** |
 
 Progress uses equal-weight active acceptance criteria: Completed = 1, Partial = 0.5, Pending = 0. Parked, deferred, cancelled, and exploratory work is excluded. See the [detailed roadmap](docs/project-roadmap.md) and [shared documentation standard](docs/governance/PROJECT-DOCUMENTATION-STANDARD.md) for the calculation rules.
 
@@ -65,7 +60,7 @@ Start with [Governance Principles](docs/governance/PRINCIPLES.md), then consult 
 
 ## Current published baseline
 
-The latest published normative baseline is [v1.2.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.2.0), targeting exact commit `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71`. The annotated tag and GitHub Release were verified against that commit.
+The latest published normative baseline is [v1.3.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.3.0), targeting exact commit `6658389af2e8bab1068c8750d64e3de2bc73277e`. The controlled publication workflow [run #51426568574](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51426568574) completed successfully.
 
 ### Ecosystem adoption status
 
@@ -73,13 +68,15 @@ The registry records the latest governance baseline explicitly adopted by each a
 
 | Repository | Adopted baseline | Exact governance SHA | Status | Adoption PR |
 |---|---|---|---|---|
-| [Rockpedia](https://github.com/marcosbrandi/Rockpedia) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | v1.2.0 available | [#117](https://github.com/marcosbrandi/Rockpedia/pull/117) |
-| [AI-Gateway](https://github.com/marcosbrandi/AI-Gateway) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | v1.2.0 available | [#106](https://github.com/marcosbrandi/AI-Gateway/pull/106) |
-| [Auth-Gateway](https://github.com/marcosbrandi/Auth-Gateway) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | v1.2.0 available | [#72](https://github.com/marcosbrandi/Auth-Gateway/pull/72) |
-| [MusicHub](https://github.com/marcosbrandi/MusicHub) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | v1.2.0 available | [#18](https://github.com/marcosbrandi/MusicHub/pull/18) |
-| [Sentinel](https://github.com/marcosbrandi/Sentinel) | v1.1.0 | `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` | v1.2.0 available | [#16](https://github.com/marcosbrandi/Sentinel/pull/16) |
+| [Rockpedia](https://github.com/marcosbrandi/Rockpedia) | v1.3.0 | `6658389af2e8bab1068c8750d64e3de2bc73277e` | Adopted; validated | [#123](https://github.com/marcosbrandi/Rockpedia/pull/123) |
+| [AI-Gateway](https://github.com/marcosbrandi/AI-Gateway) | v1.3.0 | `6658389af2e8bab1068c8750d64e3de2bc73277e` | Adopted; validated | [#108](https://github.com/marcosbrandi/AI-Gateway/pull/108) |
+| [Auth-Gateway](https://github.com/marcosbrandi/Auth-Gateway) | v1.3.0 | `6658389af2e8bab1068c8750d64e3de2bc73277e` | Adopted; validated | [#74](https://github.com/marcosbrandi/Auth-Gateway/pull/74) |
+| [MusicHub](https://github.com/marcosbrandi/MusicHub) | v1.3.0 | `6658389af2e8bab1068c8750d64e3de2bc73277e` | Adopted; validated | [#20](https://github.com/marcosbrandi/MusicHub/pull/20) |
+| [Sentinel](https://github.com/marcosbrandi/Sentinel) | v1.3.0 | `6658389af2e8bab1068c8750d64e3de2bc73277e` | Adopted; validated | [#18](https://github.com/marcosbrandi/Sentinel/pull/18) |
 
-Update a row only after the project's adoption PR is merged and its required post-merge validation succeeds. Record the exact adopted SHA and PR. A published release never implies automatic adoption. Repo-Governance publishes baselines and does not adopt its own releases.
+All five adoption PRs were merged into their respective `master` branches. Post-merge validation succeeded on each exact merge SHA, the configured cleanup workflows succeeded, and subsequent branch lookups confirmed that all five adoption source branches are absent. Detailed evidence is recorded in [project history](docs/project-history.md) and [tracking issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
+
+Update a row only after the project's adoption PR is merged and its required post-merge validation succeeds. A published release never implies automatic adoption. Repo-Governance publishes baselines and does not adopt its own releases.
 
 ## Change control
 
