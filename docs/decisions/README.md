@@ -16,4 +16,5 @@ Use a focused Markdown file with a stable identifier, for example `0001-process-
 
 ## Current baseline
 
-The initial shared roadmap-maintenance baseline was accepted and integrated on 2026-12-23. See [Decision 0001 — Shared roadmap maintenance process](0001-shared-roadmap-maintenance.md) and the [normative baseline commit](https://github.com/marcosbrandi/Repo-Governance/commit/63225a874e717edd135d0cddae321b19d49a1ed0).
+- [Decision 0001 — Shared roadmap maintenance process](0001-shared-roadmap-maintenance.md): accepted in the initial normative baseline.
+- [Decision 0002 — Governance versioning and publication](0002-versioning-and-publication.md): accepted with the versioning policy.
