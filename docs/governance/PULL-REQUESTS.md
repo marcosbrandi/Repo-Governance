@@ -14,6 +14,8 @@ Each pull request should state:
 - Validation performed, including exact commit SHA where relevant.
 - Known gaps, risks, and follow-up work.
 
+Before proposing a new or revised shared rule, verify that the concern is not already covered by an existing normative process or accepted decision. Follow [Normative Process Verification](PROCESS-VERIFICATION.md) and identify any existing rule that is being extended, clarified, or superseded.
+
 ## Validation
 
 Run the checks available in the repository and report their actual result. A check is valid evidence only for the commit SHA it tested. If a workflow is unavailable or not applicable, record that fact rather than implying success.
