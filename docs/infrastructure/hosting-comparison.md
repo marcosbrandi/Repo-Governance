@@ -34,6 +34,52 @@ This section is the current decision-oriented view. The dated material below rem
 
 For foreign-currency illustrations in the current update, use Banco Central do Brasil PTAX selling rates from 2026-12-24: **US$1 = R$5.6779** and **€1 = R$6.0765**. These conversions are reference arithmetic only, not the amount charged by a card or payment processor; they exclude FX spread, IOF, taxes not already included by the provider, and any regional surcharge. Native currency and billing term remain the contractual facts.
 
+### Proposed lowest-complexity deployment topology — benchmark candidate
+
+The most economical architecture to validate first is **one Linux VPS for the entire ecosystem**, rather than one PaaS/database/storage product per application. This is a topology proposal, not a provider selection or production authorization.
+
+Proposed request and service flow:
+
+1. Internet traffic reaches one Caddy reverse proxy, which terminates HTTPS and routes by application hostname.
+2. Caddy forwards traffic to independent application Web/API entry points:
+   - Rockpedia Web, API and its required worker.
+   - Auth-Gateway issuer and administration portal.
+   - AI-Gateway Admin, API and its required workers.
+   - MusicHub Web and API.
+   - Sentinel Web, API and Worker.
+3. All application containers connect to one PostgreSQL server through private Docker networking.
+4. PostgreSQL contains a separate database and least-privilege role for each application: Rockpedia, Auth-Gateway, AI-Gateway, MusicHub and Sentinel.
+
+#### Operating model
+
+- One Linux VPS runs Docker Engine/Compose, Caddy, PostgreSQL and the application containers. Each repository keeps its own source, image, release lifecycle and Compose deployment; this does not create a monorepo or merge service ownership.
+- Each application keeps its own database and least-privilege database role on the shared PostgreSQL server. No application may read or write another application's schema.
+- Blazor WebAssembly assets remain static files served by the corresponding Web container. The per-application reverse-proxy path keeps browser API/SSE traffic same-origin; Caddy routes the public hostname to that application's Web/API entry point.
+- Background workers run as separate containers only where the project already requires them. Keep each API to one replica initially; this matches the current in-process SSE prototype and avoids introducing distributed coordination before it is needed.
+- Persist PostgreSQL data, uploaded files, and ASP.NET Core Data Protection key rings on named host volumes. Back them up off-host and perform a restore test before production.
+- Use GitHub Actions hosted runners for build, test and image validation. Publish versioned images to a registry and deploy with Compose only after the relevant project release/approval. Codespaces remains an occasional interactive development/runtime-validation tool, not an always-on environment.
+- Aspire remains the developer orchestration experience. Production does not need Aspire, Kubernetes, a service mesh, Redis, a message broker or a separate managed database unless measured requirements justify them.
+- Keep image files on a durable volume for the first deployment. An object-storage adapter such as R2 can be evaluated later if off-host storage, CDN delivery or host migration makes it worthwhile; it is not a prerequisite for the first topology.
+
+#### Why this is the first option to benchmark
+
+This topology minimizes the number of paid services, network boundaries, credentials, billing meters and deployment systems. It also avoids splitting an application across a static frontend host, serverless API, managed PostgreSQL and object storage before there is measured demand. SSE still uses long-lived HTTP requests, so a single VPS avoids per-request serverless billing uncertainty and keeps the reverse-proxy behavior under our control.
+
+The trade-off is a single failure domain: host failure takes all applications and the database offline until recovery. Off-host backups, tested restoration, host monitoring, firewalling, resource limits and a documented recovery procedure are mandatory. The architecture must preserve logical database isolation and independent application deployment despite the shared machine.
+
+#### Capacity and provider gate
+
+Do not assume the smallest published VPS can host the combined workload. Benchmark at least:
+- a 4-vCPU / 8-GB budget floor;
+- a 4–6-vCPU / 16-GB combined-stack target hypothesis; and
+- the Contabo Cloud VPS 8 Core candidate (8 shared vCPU / 24 GB) as a price/capacity comparison.
+
+Measure idle and peak memory per container, PostgreSQL memory and I/O, CPU contention/steal, disk latency, network latency from Brazil, concurrent SSE connections, worker load and restore duration. Start with the cheapest tested size that preserves agreed headroom. Contabo remains a strong published-price lead in this study, not a selected or production-approved provider. SmarterASP.NET shared Windows hosting and its separate Linux VPS must not be conflated; the shared plan is not a substitute for this containerized multi-service topology.
+
+No account, server, DNS, image registry, paid resource or production deployment is created by this proposal.
+
+---
+
 ### What would change the recommendation
 
 A provider should only become the production preference after all of the following are known: a combined service/database resource profile; a dated checkout quote with renewal and taxes; actual data-center region; CPU allocation/virtualization policy; sustained CPU, memory, disk and network measurements; backup retention and a successful restore; operational access and firewall controls; and a tested GitHub Actions deployment/rollback. A low advertised price alone is not sufficient.
