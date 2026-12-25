@@ -4,6 +4,41 @@
 > **Scope:** shared infrastructure for the active Rockpedia ecosystem: Rockpedia, Auth-Gateway, AI-Gateway, MusicHub and Sentinel.  
 > **Last research update:** 2026-12-25.
 
+## Current executive summary — 2026-12-25
+
+This section is the current decision-oriented view. The dated material below remains historical evidence and must not be read as a current quote or a final provider selection.
+
+### Main findings
+
+- **Do not compare all hosting products in one ranking.** A root VPS/cloud VM, shared ASP.NET hosting, managed application platform, CI runner and interactive cloud IDE solve different problems.
+- **The previous Contabo price is stale.** Its current public pricing page advertises Cloud VPS 4 at €5.76/month on a 24-month term, not the October 2026 R$34.37 one-month checkout previously recorded. These are different billing bases and must not be conflated.
+- **Best current low-cost international leads:** Contabo Cloud VPS 4 and OVHcloud VPS-2. Both appear attractive on published headline price, but the displayed terms, region availability, taxes, renewal and support must be confirmed in checkout.
+- **Best current Brazil-located leads:** Nuvem Virtual BR-04 (hourly with a monthly ceiling) and FTX VPS Start (monthly with local support). Nuvits São Paulo offers a 4-vCPU/8-GB configuration but at a material premium over its Germany location.
+- **SmarterASP.NET is a legitimate Linux VPS candidate, not equivalent to its shared Windows ASP.NET hosting.** Its V61A Linux VPS is advertised at US$49.95/month with 4 cores and 8 GB RAM. Public product pages disagree on the storage quantity/type, so this must be resolved in writing before comparing it.
+- **GitHub Actions and Codespaces are complementary, not VPS substitutes.** Actions is the default for repeatable automated CI; Codespaces is useful for interactive, temporary homologation. Neither provides an always-on shared staging endpoint.
+- **Managed PaaS is operationally simpler but substantially more expensive at the resource level needed for this ecosystem.** Render and Fly.io are useful reference points, especially if managed PostgreSQL and reduced server administration become priorities.
+- **No production winner can be named yet.** There is no measured combined workload profile, repeatable performance benchmark, complete checkout/renewal quote, or recovery test for the current finalists.
+
+### Current shortlist by role
+
+| Role | Candidates to keep | Why they remain relevant | Main unresolved gate |
+|---|---|---|---|
+| Low-cost shared Linux VPS | Contabo Cloud VPS 4; OVHcloud VPS-2; netcup VPS 1000 G12.5 | Published 4-vCore/8-GB class configurations at competitive international prices | Checkout term, tax, region, CPU contention, storage and backup details |
+| Brazil-located VPS | Nuvem Virtual BR-04; FTX VPS Start; Nuvits VPS 8 GB São Paulo | Local region, BRL pricing and/or local support | Total monthly cost, disk capacity, backup, performance and managed scope |
+| Higher-cost Linux VPS | SmarterASP.NET V61A | Root access, Docker advertised, multiple regions and 4-core/8-GB baseline | Conflicting storage details; US$49.95 price; renewal and CPU policy |
+| Managed application platform | Render; Fly.io; Railway | Less host administration; managed app/database building blocks | Full-stack monthly bill, regional latency, persistent storage and lock-in |
+| Homologation / CI | GitHub Actions; GitHub Codespaces; Oracle Cloud Always Free | Can reduce or eliminate an always-on test VM for intermittent work | Runtime quotas, ARM64 compatibility, reclaim/availability and repeatability |
+
+### Pricing normalization
+
+For foreign-currency illustrations in the current update, use Banco Central do Brasil PTAX selling rates from 2026-12-24: **US$1 = R$5.6779** and **€1 = R$6.0765**. These conversions are reference arithmetic only, not the amount charged by a card or payment processor; they exclude FX spread, IOF, taxes not already included by the provider, and any regional surcharge. Native currency and billing term remain the contractual facts.
+
+### What would change the recommendation
+
+A provider should only become the production preference after all of the following are known: a combined service/database resource profile; a dated checkout quote with renewal and taxes; actual data-center region; CPU allocation/virtualization policy; sustained CPU, memory, disk and network measurements; backup retention and a successful restore; operational access and firewall controls; and a tested GitHub Actions deployment/rollback. A low advertised price alone is not sufficient.
+
+---
+
 ## Purpose and ownership
 
 This is the common reference for comparing hosting options for the ecosystem's shared infrastructure. It is a research artifact, not a normative governance rule, a mandated technology stack, or authorization to purchase. Each project retains its own architecture and acceptance criteria. A shared deployment decision requires explicit owner approval and validation of the combined workloads.
@@ -863,3 +898,203 @@ A small pilot should validate the complete .NET 11 / Docker Compose / PostgreSQL
 - [Automatic deletion and retention](https://docs.github.com/en/codespaces/setting-your-user-preferences/configuring-automatic-deletion-of-your-codespaces)
 - [Port forwarding and visibility](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace)
 - [Private network connectivity](https://docs.github.com/en/codespaces/developing-in-a-codespace/connecting-to-a-private-network)
+
+
+---
+
+# Current market and architecture review — 2026-12-25
+
+**Research type:** public-source review; no provider account creation, paid provisioning, API-key creation, benchmark execution or purchase.  
+**Currency reference:** BCB PTAX selling rates on 2026-12-24 (USD/BRL 5.6779; EUR/BRL 6.0765).  
+**Important:** provider marketing pages can change without notice. The values below are published observations, not binding quotes. Tax treatment, renewal, billing minimums and location selection must be confirmed in the order flow.
+
+## 1. Updated VPS comparison
+
+The following table compares products that are closest to a self-managed Linux host for Docker Compose, .NET services and PostgreSQL. It deliberately keeps location and storage caveats visible rather than producing a misleading universal rank.
+
+| Provider / plan | Published resources | Published price | Approx. BRL reference | Billing / location | Key qualification |
+|---|---|---:|---:|---|---|
+| **Contabo Cloud VPS 4** | 4 vCPU, 8 GB RAM, 100 GB SSD, 200 Mbit/s | €5.76/month | R$35.02 | 24-month term; region selected at checkout | Attractive headline price, but not a month-to-month quote. Confirm renewal, setup, VAT and outbound traffic conditions. |
+| **OVHcloud VPS-2 (2027 range)** | 4 vCore, 8 GB RAM, 75 GB NVMe, 1 Gbit/s, weekly backup | US$8.50/month before tax | R$48.26 before tax | 2027 offer; currently listed locations vary by availability | Strong feature bundle; current listing does not establish a São Paulo location for this tier. Confirm exact region and tax-inclusive checkout. |
+| **netcup VPS 1000 G12.5** | 4 vCore x86, 8 GB RAM, 128 GB SSD, traffic flat rate, snapshots | €16.68/month incl. 19% VAT | R$101.37 | 12-month contract shown | More expensive than the low-cost leaders, but a substantial disk allocation and snapshots. Confirm data-center region, renewal and snapshot limits. |
+| **Nuvits VPS 8 GB — Germany** | 4 vCPU, 8 GB RAM, 100 GB SSD, 3 TB traffic, IPv4, DDoS | R$49.90/month | R$49.90 | 30-day billing, no commitment | No native backup; provider states Germany. The lowest displayed Nuvits price is not the São Paulo configuration. |
+| **Nuvits VPS 8 GB — São Paulo** | 4 vCPU, 8 GB RAM, 100 GB SSD, 4 TB traffic, IPv4, DDoS | R$99.90/month | R$99.90 | Monthly, no commitment | Brazil location and lower expected latency; no native backup. Confirm whether snapshots are included on this exact product and how restore works. |
+| **Nuvem Virtual BR-04** | KVM, 4 vCPU, 8 GB RAM, 60 GB NVMe, IPv4, up to 500 Mbps | R$0.175/hour, capped at R$104.99/month | R$104.99 maximum | São Paulo; hourly prepaid balance | Useful for temporary environments. Disk is smaller; balance depletion suspends service. Confirm termination grace period and snapshot/backup cost. |
+| **FTX VPS Start** | 4 vCPU, 8 GB RAM, 100 GB NVMe, dedicated IP, root and panel | R$79.90/month; R$799/year | R$79.90 monthly | Brazil support; annual option gives two months free | Provider advertises managed setup and Portuguese support; backup is optional. Define exactly what “managed” includes and price backup separately. |
+| **SmarterASP.NET Linux V61A** | 4 cores, 8 GB RAM; storage advertised inconsistently as 200 GB SSD on product page vs 150 GB NVMe / 300 GB SSD in support article | US$49.95/month | R$283.61 | Multiple regions; free setup advertised | Linux VPS has root and Docker advertised. Do not compare storage until SmarterASP confirms the exact disk type/capacity on the selected order. |
+| **Amazon Lightsail Large** | 2 vCPU, 8 GB RAM, 160 GB SSD, 5 TB transfer | US$44/month | R$249.83 | São Paulo region available | Predictable bundled pricing and AWS API/ecosystem; only 2 vCPU at this memory tier, so weaker CPU/$ than 4-vCPU VPS candidates. Snapshots and managed database are additional cost items. |
+
+### Interpretation
+
+1. **Contabo remains a price leader only when accepting the 24-month term.** The current €5.76 headline price converts to about R$35.02 at the stated reference rate, but it is not a fair comparison against monthly BRL plans without showing the full prepaid commitment, renewal and cancellation terms.
+2. **OVHcloud VPS-2 deserves promotion into the leading shortlist.** The current 4-vCore/8-GB/75-GB-NVMe bundle and weekly backup at US$8.50 before tax is compelling. Its location availability is the key limitation; do not assume the Brazil region is available for this plan.
+3. **Nuvits offers a useful location premium comparison.** Its 8-GB plan is R$49.90 in Germany and R$99.90 in São Paulo. This creates a clear testable question: is the local latency benefit worth roughly R$50/month for our actual users and service-to-service traffic? Measure from Brazil rather than infer from the country label.
+4. **Nuvem Virtual is attractive for ephemeral environments, not automatically for a permanent host.** Hourly billing is useful when stopped/deleted after tests, but at continuous use the monthly cap is R$104.99 and the 60-GB disk is relatively small for multiple containers plus PostgreSQL and image caches.
+5. **FTX is a service/support alternative, not the cheapest raw compute.** Its value proposition depends on the actual managed scope, response time, backup add-on and ability to assist with Docker/PostgreSQL incidents.
+6. **SmarterASP's Linux VPS is a distinct candidate from its shared Windows ASP.NET plans.** Its advertised V61A price is much higher than the low-cost VPS shortlist at the current PTAX reference. The apparent storage conflict (product page vs support article) is material and must be resolved. The shared Windows hosting product should not be treated as a root VM or Docker host.
+7. **Lightsail is the predictable-cloud option, not the price winner.** Its São Paulo region is useful, but the 8-GB bundle has 2 vCPUs and costs around R$250/month before exchange/payment costs. It may be justified by AWS operational integration, not by raw resource cost.
+
+## 2. Managed platforms: compare the complete bill, not the entry price
+
+A managed application platform can reduce server administration, but the ecosystem requires more than one small web process: .NET services, PostgreSQL, background tasks, persistent storage, networking and deployment. Compare the application and database resources together.
+
+| Platform | Published reference configuration | Published monthly compute/database cost | Practical conclusion |
+|---|---|---:|---|
+| **Render** | Web service 4 CPU / 8 GB + managed PostgreSQL 2 CPU / 8 GB | US$175 + US$100 = **US$275** (about R$1,563), before storage/egress and any applicable workspace plan | Good managed Postgres, TLS, private services and deployment workflow; much more expensive than a self-managed 4-vCPU/8-GB VPS. |
+| **Fly.io** | Performance Machine 4x / 8 GB + Managed Postgres Launch / 8 GB | US$132 + US$282 = **US$414** (about R$2,350), before database storage and regional egress | Flexible container platform with managed database and high-availability claims; cost is not competitive for a small shared ecosystem at this resource level. |
+| **Railway** | Usage-based CPU, RAM, volume and egress; Hobby subscription starts at US$5 and counts toward usage | No single safe total without measuring service uptime and memory | Easy deploy experience, but persistent always-on services and PostgreSQL require a workload-based estimate. Do not compare its US$5 subscription to a VPS price. |
+
+### Managed-platform findings
+
+- Render's free web services are limited and free Postgres expires after 30 days; they are for testing, not a permanent database. A paid service plus a suitably sized paid database rapidly exceeds the current VPS budget.
+- Render supports custom Docker containers, private services, workers, persistent disks and managed PostgreSQL. This is operationally attractive if the project values managed operations over cost.
+- Fly.io bills machines by the second, storage by provisioned volume, egress by region and Managed Postgres separately. Its low-cost Developer Postgres tier is only 256 MB; a production-like 8-GB database tier is substantially more expensive.
+- Railway's usage model is transparent but must be estimated from actual CPU, memory, volume and egress. The subscription fee is a minimum/credit, not the cost of a 4-vCPU/8-GB always-on workload.
+
+**Conclusion:** keep Render, Fly.io and Railway in a separate managed-PaaS category. They are not direct replacements for a single Docker Compose VPS in a price ranking. Revisit them if reducing database administration, adding managed HA, or scaling individual services becomes more valuable than minimizing the monthly bill.
+
+## 3. Shared ASP.NET hosting versus Linux VPS
+
+SmarterASP.NET must be evaluated as two different products:
+
+### Shared Windows ASP.NET hosting
+
+Potentially interesting if the deployment is redesigned around provider-managed ASP.NET hosting and a separately supported database. It is not equivalent to a Linux VM with root access. The published shared-hosting plan limits, application-pool behavior, background-process policy, database version/size/connections, deployment model, outbound networking and custom-service restrictions must be obtained for the exact plan.
+
+Until these limits are documented and tested, do not assume it can host:
+- Docker or Docker Compose;
+- multiple independent long-running .NET services;
+- PostgreSQL as a self-managed container;
+- Aspire orchestration or arbitrary background workers;
+- custom reverse proxy, firewall or host-level monitoring.
+
+A shared hosting plan may still be suitable for a conventional web application, but it is not the default architecture being compared in the VPS shortlist.
+
+### Linux VPS
+
+The separate V61A Linux VPS is advertised with root access and Docker support, making it structurally comparable to other self-managed VPS products. However, the public product page reports 200 GB SSD for V61A, while a support article reports 150 GB NVMe / 300 GB SSD. Record the discrepancy and request written confirmation of the exact selected storage before treating the offer as comparable.
+
+## 4. Homologation and CI: avoid paying for an always-on server unnecessarily
+
+### GitHub Actions — default automated validation path
+
+For repeatable builds, migrations, integration tests and smoke tests, GitHub Actions should remain the first choice. Standard GitHub-hosted runners are free for public repositories; private-repository usage draws from the plan's included compute allowance. GitHub Free currently lists US$12/month of included compute usage, shared between eligible hosted-runner and cloud-sandbox usage. The included allowance is monetary, not a fixed number of minutes.
+
+A workflow can provision PostgreSQL as a service container, build each repository on a hosted runner, run migration/integration suites, and publish logs/test reports as artifacts. This is more reproducible than an interactive cloud IDE and does not require a persistent VM. For a multi-repository end-to-end environment, pin every repository to an explicit SHA and keep the orchestration workflow/configuration version-controlled.
+
+### GitHub Codespaces — interactive, temporary homologation
+
+For a personal GitHub Free account, the published allowance is 120 core-hours and 15 GB-month of storage. A 4-core Codespace consumes four core-hours per wall-clock hour, so the full compute allowance would represent about 30 hours on a 4-core machine before considering any other Codespaces use. A stopped Codespace still consumes storage while retained; the maximum running lifetime is 12 hours.
+
+Use Codespaces when a human needs to inspect a candidate build, exercise a browser UI, or debug a multi-repository integration. Do not use it as a persistent shared staging URL or production database host. A dedicated integration workspace must pin each repo SHA, use synthetic data, keep forwarded ports private, and export durable evidence to CI artifacts.
+
+### Oracle Cloud Always Free — possible test VM, with important caveats
+
+The current Always Free allowance for Ampere A1 is 1,500 OCPU-hours and 9,000 GB-hours per month, equivalent to 2 OCPUs and 12 GB RAM for a full month, plus 200 GB total block-volume storage and five volume backups. This is an ARM64 environment, not an x86 VPS.
+
+Oracle may reclaim idle Always Free compute instances when, over a seven-day period, CPU utilization at the 95th percentile and network utilization are both below 20%; for A1, memory utilization below 20% is also part of the idle test. Capacity availability can vary by home region. Therefore:
+- validate every .NET container image and native dependency for ARM64;
+- do not depend on an Always Free VM as the only production host;
+- keep independent PostgreSQL backups and a tested restore path;
+- treat it as a useful zero-cost development/homologation candidate, not guaranteed permanent capacity.
+
+## 5. Workload sizing and deployment architecture
+
+The current 4-vCPU/8-GB/80–140-GB target is a **shortlist filter**, not a proven capacity requirement. No consolidated load test or production telemetry has yet established how much CPU, memory, storage or network the five projects will consume when deployed together.
+
+Before sizing, build an inventory per project and per environment:
+
+| Workload dimension | Evidence to collect |
+|---|---|
+| .NET services | Number of simultaneously running processes, idle/peak RSS, CPU during startup and steady-state requests |
+| PostgreSQL | Database size, peak connections, shared buffers, cache hit ratio, write rate, backup size and restore time |
+| Background work | Concurrent jobs, CPU/memory peaks, retry behavior and queue depth |
+| Blazor / reverse proxy | Concurrent users, request rate, response size, TLS and static asset traffic |
+| Docker | Image sizes, build cache, log growth, container restart policy and disk usage |
+| Observability | Metrics/log retention, scrape interval, alerting and disk consumption |
+| Recovery | RPO/RTO targets, off-server backup capacity, restore throughput and rollback time |
+
+### Recommended logical layout for a first shared VPS pilot
+
+- Reverse proxy and TLS ingress at the edge.
+- Separate containers and resource limits for each independently deployable service.
+- PostgreSQL isolated on a private Docker network, with a separate database and least-privilege role per project.
+- No public database port; administrative access through a restricted tunnel or equivalent.
+- Secrets injected at runtime from the deployment environment, not committed to Compose files or images.
+- Off-server encrypted PostgreSQL backups, independent of provider snapshots.
+- Centralized health checks, disk/CPU/memory alerts and bounded log retention.
+- Immutable image tags tied to repository commit SHAs; deployment rollback to the previous known-good image set.
+- A documented restore drill before production use.
+
+One VPS remains a single failure domain. Container separation and per-project database roles improve isolation but do not provide host-level high availability. If the combined system becomes business-critical, split database and application compute or add a second failure domain rather than assuming that more containers create resilience.
+
+## 6. Updated evaluation gates
+
+No provider should be promoted to “selected” until the following evidence exists:
+
+1. **Commercial:** live checkout screenshot/record, native currency, taxes, setup fee, initial term, upfront total, renewal price, cancellation/refund and payment methods.
+2. **Location:** exact data center and measured latency from Brazil to the server and between the server and any managed database.
+3. **Compute:** virtualization type, CPU model, vCPU sharing/steal policy, sustained benchmark and throttling policy.
+4. **Storage:** SSD/NVMe type, usable capacity, IOPS/throughput evidence, snapshot schedule and restore cost.
+5. **Network:** included outbound transfer, port speed, fair-use rules, DDoS scope, IPv4 cost and firewall capabilities.
+6. **Operations:** root access, rescue console, API/automation, support hours, incident response and upgrade/downgrade process.
+7. **Security:** patch responsibility, access controls, private networking, backup encryption and provider data-processing terms.
+8. **Recovery:** independent backup, restore test, documented RPO/RTO and a successful rollback rehearsal.
+9. **Workload fit:** run the same containerized benchmark and application test suite on every finalist using the same image SHAs, database seed, load profile and duration.
+10. **Portability:** demonstrate that the deployment can move to another provider using Docker images, Compose/configuration, secrets re-provisioning and database backup/restore without application-code changes.
+
+## 7. Revised research shortlist and next priorities
+
+Do not publish a single winner yet. Prioritize evidence collection in this order:
+
+1. **OVHcloud VPS-2** — obtain a live tax-inclusive quote and confirm whether a suitable region is available; its published 4-vCore/8-GB/NVMe/weekly-backup bundle is compelling.
+2. **Contabo Cloud VPS 4** — obtain a fresh monthly and 24-month checkout quote, distinguish VAT and setup, and confirm traffic terms for the chosen location.
+3. **Nuvem Virtual BR-04** — verify hourly charging, monthly cap, balance suspension/termination, snapshots and disk performance; useful Brazil-based option.
+4. **FTX VPS Start** — obtain written scope for managed setup/support and quote optional backups; compare total cost with unmanaged alternatives.
+5. **Nuvits VPS 8 GB São Paulo versus Germany** — benchmark latency and price premium from Brazil; verify backup/snapshot availability on the exact plan.
+6. **netcup VPS 1000 G12.5** — compare its 12-month commitment and renewal with the more flexible options.
+7. **SmarterASP.NET V61A Linux VPS** — resolve the 150-GB NVMe versus 200-GB SSD discrepancy and verify renewal/CPU allocation; do not confuse it with shared hosting.
+8. **Oracle Cloud Always Free A1** — test ARM64 container compatibility and availability for non-production homologation.
+9. **GitHub Actions + Codespaces** — implement a minimal multi-repo homologation workflow and compare the real monthly usage against a temporary VPS.
+10. **Render / Fly.io / Railway** — keep as managed alternatives only if the operational value justifies their higher full-stack bill.
+
+### Provisional architectural direction
+
+- **Automated CI:** GitHub Actions with hosted runners and disposable PostgreSQL service containers.
+- **Interactive homologation:** Codespaces on demand; Oracle A1 as an optional longer-lived ARM64 test VM after compatibility checks.
+- **Persistent shared hosting:** self-managed Linux VPS remains the cost-oriented baseline for comparison; no final provider selected.
+- **Database recovery:** independent off-server PostgreSQL backups and restore tests regardless of provider.
+- **Production decision:** deferred until the combined workload is measured and the finalist providers pass the commercial, performance, security and recovery gates.
+
+## 8. Sources for the 2026-12-25 market update
+
+### Provider pricing and specifications
+- [Contabo pricing](https://contabo.com/pt/pricing/)
+- [OVHcloud VPS configurator](https://www.ovhcloud.com/en/vps/configurator/)
+- [netcup VPS pricing](https://www.netcup.com/en/server/vps)
+- [Nuvits VPS 8 GB — Germany](https://nuvits.net/vps/vps-8-gb)
+- [Nuvits VPS 8 GB — São Paulo](https://nuvits.net/vps/vps-8-gb-sao-paulo)
+- [Nuvits Brazil VPS overview](https://nuvits.net/vps-brasil)
+- [Nuvem Virtual plans](https://nuvemvirtual.com.br/planos)
+- [FTX Cloud VPS](https://cloud.ftxbrasil.com/)
+- [SmarterASP.NET Linux VPS product page](https://www.smarterasp.net/vps_linux)
+- [SmarterASP.NET Linux VPS storage and feature article](https://www.smarterasp.net/support/kb/a2323/why-choose-linux-vps-over-nextcloud-hosting.aspx)
+- [Amazon Lightsail bundles](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html)
+- [Amazon Lightsail regions](https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-regions-and-availability-zones-in-amazon-lightsail.html)
+
+### Managed platforms and test infrastructure
+- [Render pricing](https://render.com/pricing)
+- [Render free service limitations](https://render.com/docs/free)
+- [Fly.io pricing](https://fly.io/pricing/)
+- [Railway pricing](https://docs.railway.com/pricing)
+- [GitHub product usage included by plan](https://docs.github.com/en/billing/reference/product-usage-included)
+- [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+- [GitHub Codespaces billing](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)
+- [GitHub Codespaces lifecycle](https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle)
+- [Oracle Always Free resources](https://docs.oracle.com/pt-br/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+
+### Currency reference
+- [Banco Central do Brasil — PTAX and currency conversion](https://www.bcb.gov.br/estabilidadefinanceira/cotacoesmoedas) — selling rates for 2026-12-24.
+
+**Review date:** 2026-12-25  
+**Status:** research only; no provider selected, no account created, no infrastructure provisioned and no purchase authorized.
