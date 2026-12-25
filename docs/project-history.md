@@ -2,6 +2,17 @@
 
 Significant completed milestones and one-off actions for Repo-Governance. Routine commits and minor maintenance remain in Git history.
 
+## 2026-12-25
+
+### Alternative execution environment process integrated
+
+- **Outcome:** PR [#22](https://github.com/marcosbrandi/Repo-Governance/pull/22) integrated Decision 0006 and the local-environment/tool-availability requirement into Normative Process Verification.
+- **Merge commit:** `cd82a1dd5c59710e1372134f4fff8245e5abf301`.
+- **Post-merge validation:** [run #51713346634](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51713346634) succeeded on the exact merge commit.
+- **Source-branch cleanup:** [run #51713368792](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51713368792) succeeded; the merged source branch was removed by the repository automation.
+- **Publication:** not yet published. The change is normative in `master`; v1.4.0 is the intended next MINOR baseline, pending documentation reconciliation, exact-SHA validation, and owner-authorized release publication.
+- **Adoption:** all five active adopter projects remain pinned to v1.3.0 until each independently approves and validates its own upgrade PR.
+
 ## 2026-12-23
 
 ### v1.3.0 publication and ecosystem adoption
@@ -65,7 +76,7 @@ Significant completed milestones and one-off actions for Repo-Governance. Routin
 
 ### Initial baseline and adoption
 
-- The initial governance baseline was published as [v1.0.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0) at `e12aed26b352e46977479e3fa96b1832076bc7b1`.
+- The initial published baseline was published as [v1.0.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0) at `e12aed26b352e46977479e3fa96b1832076bc7b1`.
 - The compatible v1.1.0 baseline was published as [v1.1.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0) at `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` and adopted through individual PRs: Rockpedia #117, AI-Gateway #106, Auth-Gateway #72, MusicHub #18, and Sentinel #16.
 - Exact adoption merge SHAs, validation runs, and branch-cleanup evidence are retained in [tracking issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
 
