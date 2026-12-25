@@ -1165,13 +1165,16 @@ Do not publish a single winner yet. Prioritize evidence collection in this order
 
 ### Provider pricing and specifications
 - [Contabo pricing](https://contabo.com/pt/pricing/)
+- [Contabo contract terms and net prices](https://help.contabo.com/en/support/solutions/articles/103000428079-contabo-cloud-server-pricing-overview)
+- [Hetzner Cloud Cost-Optimized](https://www.hetzner.com/cloud/cost-optimized/) — cloud VPS only; current CX43 availability must be reconfirmed
 - [OVHcloud VPS configurator](https://www.ovhcloud.com/en/vps/configurator/)
 - [netcup VPS pricing](https://www.netcup.com/en/server/vps)
 - [Nuvits VPS 8 GB — Germany](https://nuvits.net/vps/vps-8-gb)
 - [Nuvits VPS 8 GB — São Paulo](https://nuvits.net/vps/vps-8-gb-sao-paulo)
+- [Nuvits VPS 16 GB — São Paulo](https://nuvits.net/vps/vps-16-gb-sao-paulo)
 - [Nuvits Brazil VPS overview](https://nuvits.net/vps-brasil)
-- [Nuvem Virtual plans](https://nuvemvirtual.com.br/planos)
-- [FTX Cloud VPS](https://cloud.ftxbrasil.com/)
+- [Nuvem Virtual plans](https://nuvemvirtual.com.br/planos) — includes BR-05 16-GB option
+- [FTX Cloud VPS](https://cloud.ftxbrasil.com/) — includes VPS Pro 24-GB option
 - [SmarterASP.NET Linux VPS product page](https://www.smarterasp.net/vps_linux)
 - [SmarterASP.NET Linux VPS storage and feature article](https://www.smarterasp.net/support/kb/a2323/why-choose-linux-vps-over-nextcloud-hosting.aspx)
 - [Amazon Lightsail bundles](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html)
