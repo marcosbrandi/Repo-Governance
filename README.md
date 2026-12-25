@@ -24,7 +24,7 @@ Active ecosystem repositories are Repo-Governance, Rockpedia, Auth-Gateway, AI-G
 
 ## Planned direction
 
-A proposed extension to normative-process verification would require assessing and attempting authorized alternative execution environments before declaring work blocked solely because local tools or dependencies are unavailable. It is under review in a pull request and is not yet normative. Each project remains responsible for its own implementation, priorities, roadmap, and future adoption decisions.
+A proposed extension to normative-process verification would require assessing and attempting authorized alternative execution environments before declaring work blocked solely because local tools or dependencies are unavailable. It is under review in [PR #22](https://github.com/marcosbrandi/Repo-Governance/pull/22) and is not yet normative. Each project remains responsible for its own implementation, priorities, roadmap, and future adoption decisions.
 
 ## Architecture and integrations
 
