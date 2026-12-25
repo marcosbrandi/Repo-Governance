@@ -58,7 +58,7 @@ Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked
 
 **Goal:** Ensure missing local tools or dependencies do not prematurely stop otherwise feasible work, while preserving authorization and validation requirements.
 
-- [ ] Define a reusable process for assessing, provisioning, and validating work through authorized alternative execution environments when local capabilities are unavailable (proposed in this PR; pending merge and validation).
+- [ ] Define a reusable process for assessing, provisioning, and validating work through authorized alternative execution environments when local capabilities are unavailable (proposed in [PR #22](https://github.com/marcosbrandi/Repo-Governance/pull/22); pending merge and validation).
 
 **Progress:** 0 / 1 = 0.0%.
 
