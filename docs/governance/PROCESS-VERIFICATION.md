@@ -44,6 +44,22 @@ Do not collapse these separate states:
 
 A process can be defined even when it is not adopted by a particular project. It can be adopted without complete automation. A tool limitation does not invalidate a process or prove that no alternative execution path exists.
 
+## Local environment and tool availability
+
+The absence of a required tool, SDK, runtime, service, dependency, or capability in the local environment must not, by itself, be treated as a blocker or reason to stop the work.
+
+Before declaring work blocked by a local environment limitation, the executor must:
+
+1. **Identify the required capability.** Describe what the task and its acceptance criteria actually require, independently of the local tool normally used to provide it.
+2. **Investigate alternatives.** Check available, authorized execution paths, which may include hosted CI runners, temporary managed services, containers, remote development environments, provisioned virtual machines, or other suitable infrastructure.
+3. **Provision when feasible.** Set up the required tools, dependencies, services, credentials, and test data through an appropriate alternative, respecting access controls and cost/approval boundaries.
+4. **Execute and validate.** Perform the work and its required checks using that environment. Preserve the project's acceptance criteria, validation depth, and evidence requirements; a weaker substitute check must not be represented as equivalent.
+5. **Report residual blockers precisely.** Only report the work as blocked after viable alternatives have been evaluated or attempted. Identify the alternatives considered, the attempts and outcomes, the concrete remaining limitation, and any authorization or external dependency still required.
+
+The executor should prefer a practical, reproducible, and proportionate alternative. This requirement does not mandate a particular provider, technology, paid service, or permanent environment. It does not authorize bypassing repository protections, permissions, approvals, safety requirements, or project-specific acceptance criteria.
+
+If no suitable alternative is available or authorized, report the work as **blocked after alternatives were assessed**, not simply as impossible because a local tool is absent.
+
 ## Source and conflict handling
 
 Use the following evidence in context:
