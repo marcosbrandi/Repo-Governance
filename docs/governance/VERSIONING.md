@@ -53,7 +53,8 @@ The workflow can be started by an exact command comment on the dedicated [releas
 - Initial published release: [`v1.0.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0), commit `e12aed26b352e46977479e3fa96b1832076bc7b1`.
 - [`v1.1.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0), exact commit `3dcc570dfa5246ad89012a9c9aef9328044b0fbe`; all five active projects explicitly adopted this SHA before upgrading to v1.3.0.
 - [`v1.2.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.2.0), exact commit `bbb47b78612fa9fe9e26dd7f9bf7203b80f84a71`; published and verified, then superseded by v1.3.0.
-- Latest published release: [`v1.3.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.3.0), exact commit `6658389af2e8bab1068c8750d64e3de2bc73277e`. Publication workflow run #51426568574 succeeded. All five active adopter projects have explicitly adopted this exact SHA through separate PRs, with successful post-merge validation.
+- [`v1.3.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.3.0), exact commit `6658389af2e8bab1068c8750d64e3de2bc73277e`. Publication workflow run #51426568574 succeeded. All five active adopter projects explicitly adopted this baseline through separate PRs.
+- Latest published release: [`v1.4.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.4.0), exact commit `b928c4eeaee2aed1f0d4cf04510d7bfd9f1d945d`. Publication workflow run #51714245117 succeeded and verified the release. It includes Decision 0006; Decision 0007 was merged afterward and is not yet part of a published baseline.
 
 ## Scope boundary
 
