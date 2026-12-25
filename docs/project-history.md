@@ -10,7 +10,7 @@ Significant completed milestones and one-off actions for Repo-Governance. Routin
 - **Merge commit:** `5791f09b7364327d3183648449b7a39eee4993df`.
 - **Normative status:** Decision 0007 and its corresponding section in Normative Process Verification are present in `master`.
 - **Validation:** Post-merge documentation validation [run #51715374482](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51715374482) succeeded on this exact merge SHA. The run completed the local Markdown-link validation step successfully.
-- **Branch cleanup:** not yet verified; cleanup remains governed by the validated branch lifecycle and is not claimed.
+- **Source-branch cleanup:** automated cleanup [run #51715409573](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51715409573) succeeded, and a subsequent branch search confirmed that `governance/verify-github-workflow-identity` is absent.
 - **Publication:** not yet published; Decision 0007 is planned for v1.5.0 after exact-SHA validation and owner-authorized publication.
 - **Adoption:** each active adopter remains responsible for an independent PR after v1.5.0 is published.
 
