@@ -1028,6 +1028,64 @@ Before sizing, build an inventory per project and per environment:
 
 One VPS remains a single failure domain. Container separation and per-project database roles improve isolation but do not provide host-level high availability. If the combined system becomes business-critical, split database and application compute or add a second failure domain rather than assuming that more containers create resilience.
 
+
+### 5.1 Repository-derived workload inventory — 2026-12-25
+
+This inventory was checked against the live implementation branches on 2026-12-25. It describes the current repository topology, not a production deployment plan. The exact branch heads below are the evidence anchors; where a project's own status document records an older implementation-validated SHA, that distinction is intentional.
+
+| Project | Authoritative implementation reference | Current application workloads in its development topology | Database topology | Maturity / production gate |
+|---|---|---|---|---|
+| Rockpedia | `master` at [`4ae2a340`](https://github.com/marcosbrandi/Rockpedia/commit/4ae2a3403ceac3bc20a8997f87971069914ebd0b) | API + static Blazor Web (Nginx); Aspire builds both from Dockerfiles | One PostgreSQL server, two logical databases (`rockpedia`, `rockpedia-db`) | Product scope is substantial, but AppHost explicitly forces Development and documents unauthenticated mutation access in that mode. HML/PRD topology and browser/runtime validation remain separate gates. The old `dev/docker-compose.yml` only defines Adminer and is not a full deployment topology. |
+| Auth-Gateway | `master` at [`979ea8ac`](https://github.com/marcosbrandi/Auth-Gateway/commit/979ea8ace769198ea5ef0eb4dd43a1aa72824cd7) | OIDC Issuer; BFF is a reusable library embedded by consumers, not a separate always-on service | One PostgreSQL database in its Development AppHost; a separate sample Compose database is for BFF sample/tests | Issuer and BFF are integrated, but the AppHost is explicitly localhost/Development-only. Package publication, consumer adoption, production key management, retention/telemetry, restore drills and issuer-side durable Back-Channel Logout delivery remain gates. |
+| AI-Gateway | `integration/consolidated` at [`710d2d2e`](https://github.com/marcosbrandi/AI-Gateway/commit/710d2d2ed60320cc00cc3b0974ba1252c0e67c12); do not substitute `master` | API + static Admin UI (Nginx); a one-shot catalog-bootstrap container runs during deployment | One PostgreSQL database; production Compose topology exists for API, Admin, PostgreSQL and bootstrap | The implementation branch is distinct from `master`. Real credentialed upstream inference, Auth-Gateway browser-session cutover, integrated shared topology, migrations, backups/restore, HTTPS/DNS and production deployment remain open. |
+| MusicHub | `master` at [`3782b643`](https://github.com/marcosbrandi/MusicHub/commit/3782b643de0628f1326ef2e9d52c25244577ca42) | API + Web under Aspire | One PostgreSQL server/database in Development AppHost | Roadmap is 4/27 criteria (14.8%); discovery contracts, provider adapters and runtime acceptance are not yet delivered. No production Docker image/topology was found in the current tree. |
+| Sentinel | `master` at [`a71460b4`](https://github.com/marcosbrandi/Sentinel/commit/a71460b4b57eedcbce89c3f3dd05332fc9dbf0c7) | API + static Web (Nginx); separate Worker is planned but not yet in the current solution tree | One PostgreSQL server/database in Development AppHost | Roadmap estimates 10%; product use cases, marketplace scanning, Worker, adapters and production operations remain future work. AppHost forces Development and bypasses Auth-Gateway for scaffold validation; do not deploy it as-is. |
+
+#### What the inventory means
+
+- The current individual development topologies describe **nine application containers/processes** across the five projects: Rockpedia API/Web (2), Auth-Gateway Issuer (1), AI-Gateway API/Admin (2), MusicHub API/Web (2), and Sentinel API/Web (2). AI-Gateway's catalog bootstrap is a one-shot deployment task, not a permanently running service. Sentinel's Worker is planned and must be added to the future capacity model when implemented.
+- Running each project's development database independently would create **five PostgreSQL server processes**. Rockpedia currently has two logical databases on its one server. A shared production PostgreSQL instance could instead host separate databases and least-privilege roles for each project (six logical databases if both Rockpedia databases are retained), but this consolidation has not yet been designed or validated. It also creates a shared database failure domain.
+- The nine-application count is a topology count, not a resource measurement. Static Nginx-served Blazor assets are not equivalent to a continuously running server-side Blazor process. Likewise, Auth-Gateway's BFF library must not be counted as an independent service.
+- Do not start all five AppHosts concurrently as if that were the production design. The current Rockpedia Codespaces guide explicitly says to stop one project's stack before starting another unless a documented integration test requires the dependency. A unified multi-project AppHost is still an integration deliverable, not an existing capability.
+- Only AI-Gateway currently has a production-oriented Compose file in the inspected branches. Other AppHosts are development scaffolds and several explicitly force Development mode. Production capacity estimates must therefore be revisited when each project supplies its accepted deployment artifacts and runtime requirements.
+
+### 5.2 Preliminary capacity envelope — hypothesis, not benchmark
+
+The repository inventory supports a more cautious initial comparison than the earlier blanket 4-vCPU/8-GB filter:
+
+| Resource | Budget-constrained pilot hypothesis | Safer combined-service starting hypothesis | Why this is not yet a sizing decision |
+|---|---:|---:|---|
+| CPU | 4 vCPU | 4–6 vCPU | Five APIs may be mostly idle, but concurrent catalog ingestion, AI requests and future marketplace scans can create bursts. VPS vCPU labels do not establish sustained CPU entitlement. |
+| RAM | 8 GB | 16 GB | Five .NET APIs, PostgreSQL, OS, proxy, monitoring and future Worker compete for memory. The 8-GB option is a test floor, not an approved capacity. |
+| Storage | 100 GB SSD/NVMe | 160–200 GB NVMe | Need actual PostgreSQL growth, container image sizes, logs and WAL measurements. Keep backups off-host; do not count provider snapshots as the only backup. |
+| Network | 1 public IPv4, TLS ingress, private service network | Same, with documented egress allowance | Provider integrations require outbound HTTPS; verify bandwidth, transfer limits, DDoS scope and actual latency from Brazil. |
+
+**Working hypothesis:** 4 vCPU / 8 GB RAM may support a low-traffic pilot after consolidating PostgreSQL and applying explicit per-container memory/CPU limits, but it is likely to leave little operational headroom. A 4–6 vCPU / 16 GB RAM class is a safer first combined-stack benchmark target. This is an engineering hypothesis derived from the number and type of services, not measured utilization and not a recommendation to buy a plan.
+
+A 4-vCPU/8-GB provider should not be rejected solely on this estimate; it should be tested under the same load as a 16-GB candidate. Conversely, do not assume that 16 GB guarantees production readiness: CPU contention, disk latency, database growth, backups and recovery can be the actual bottlenecks.
+
+### 5.3 Repeatable benchmark protocol
+
+When a disposable test host is explicitly authorized, run the same test package on each finalist:
+
+1. Pin each project to the exact repository SHA in the inventory (or a newer, recorded SHA after revalidation); build immutable images once and record their digests.
+2. Use the same PostgreSQL major version, logical database layout, schema migrations, synthetic seed data and container resource limits on every host. Keep build workloads on GitHub-hosted runners; do not compile SDK images on the production candidate.
+3. Start with health/readiness and migration checks, then execute isolated API smoke tests before the combined scenario.
+4. Exercise representative workloads: Rockpedia catalog reads/search/pagination; Auth-Gateway issuer discovery/token/session paths using test clients; AI-Gateway catalog reads and mocked upstream inference before any credentialed provider test; MusicHub discovery against deterministic mock adapters until real adapters exist; Sentinel scheduled scans against mock marketplace responses until the Worker/adapters exist.
+5. Run a 5-minute warm-up, 30-minute steady load and 10-minute burst; repeat each profile three times. Use the same external load generator and synthetic data for every provider. Initial concurrency levels: 5, 20 and 50 virtual users, stopping at the first sustained error or resource-saturation threshold.
+6. Record p50/p95/p99 latency, throughput, HTTP error/timeout rate, CPU utilization and steal time, per-container RSS, PostgreSQL active connections/cache hit ratio, disk latency/IOPS/throughput, network transfer and restart/OOM events.
+7. Run a separate database backup/restore and application rollback drill. Record backup duration/size, restore duration, data integrity and achieved RPO/RTO.
+8. Publish raw logs, metrics, load scripts, seed version, image digests, provider/plan/region and exact start/end times with the results. A result without these controls is not comparable.
+
+**Readiness exclusions:** real AI provider calls, OAuth callbacks, MusicHub live provider quotas and Sentinel marketplace access require their own approved credentials and provider-specific validation. Use mocks for the infrastructure benchmark; never expose production credentials or production data.
+
+### 5.4 Current execution boundary
+
+The next benchmark cannot honestly be completed by comparing GitHub Actions runner metrics with VPS metrics: the hosted runner is a build/test environment, not a substitute for the target server. GitHub Actions can build the pinned images, execute repeatable tests and act as an external load generator. Codespaces can provide interactive inspection, but it is not an always-on or provider-comparable benchmark host.
+
+The user has not authorized a purchase or infrastructure change. Therefore this research step can establish the inventory, benchmark scripts and acceptance protocol, but must not create a paid VPS, alter DNS, migrate data, or change a running environment. The first provider-side benchmark must wait for explicit authorization of a disposable test environment and its cost ceiling.
+
+
 ## 6. Updated evaluation gates
 
 No provider should be promoted to “selected” until the following evidence exists:
