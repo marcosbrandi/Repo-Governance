@@ -5,7 +5,7 @@ This directory contains the shared normative process definitions maintained by t
 ## Documents
 
 - [Principles](PRINCIPLES.md): scope, ownership, and boundaries.
-- [Normative process verification](PROCESS-VERIFICATION.md): verify existing shared and project-specific rules before claiming absence, proposing overlap, or taking governed action.
+- [Normative process verification](PROCESS-VERIFICATION.md): verify existing shared and project-specific rules before claiming absence, proposing overlap, or taking governed action; includes evidence requirements for GitHub workflow triggers and integration identity.
 - [Roadmap maintenance](ROADMAP-MAINTENANCE.md): the common procedure for maintaining project roadmaps, README summaries, and tracking issues.
 - [Roadmap-to-codebase reconciliation](ROADMAP-CODEBASE-RECONCILIATION.md): required evidence-based verification of roadmap claims against the authoritative source code, tests, configuration and workflows.
 - [Shared project documentation standard](PROJECT-DOCUMENTATION-STANDARD.md): common README, roadmap, project history, decision index and progress-calculation structure.
