@@ -89,3 +89,21 @@ Do not claim that something is absent merely because a search or tool call faile
 ## Relationship to other processes
 
 This document defines how to verify existing governance and project process before making claims or changes. It does not replace the specific process being verified. For example, branch deletion remains governed by [Branch Lifecycle](BRANCH-LIFECYCLE.md); this document requires checking and applying that process rather than redefining its deletion conditions.
+
+
+## GitHub workflow triggers and integration identity
+
+When investigating whether an integration can trigger a GitHub Actions workflow, or whether an event satisfies a workflow authorization condition, do not infer the result from the integration's product name or application metadata alone.
+
+The executor must:
+
+1. Inspect the actual workflow `on` triggers, job and step `if` expressions, permissions, reusable-workflow constraints, environment protections, and any other relevant conditions.
+2. Inspect the actual event and workflow-run evidence. For `issue_comment` events, verify at least `github.actor`, `github.event.comment.user.login`, the issue or pull-request number, and every other field referenced by the workflow condition.
+3. Treat `performed_via_github_app` and similar integration metadata as context only. It does not, by itself, establish the effective actor or the values evaluated by the workflow.
+4. Determine whether the integration-created event is attributed to the user's GitHub account or to an app/bot account. Never assume either outcome without inspecting the event.
+5. When explicitly authorized and safe, test the exact permitted path and inspect the resulting run's event name, actor, triggering actor, head SHA, conclusion, and relevant job/step outcomes.
+6. Correlate the run with the exact comment/event identifier and timestamps where possible. Do not attribute an earlier skipped or unrelated run to a later comment.
+7. Do not declare that an integration cannot trigger a workflow, recommend changing authorization conditions, or claim a security limitation until the configuration and event evidence have been checked. If the evidence is unavailable, state exactly what remains unverified.
+8. Preserve the intended security boundary: a successful trigger must still satisfy the workflow's actor, repository, issue/PR, command, permission, and other authorization checks. This procedure does not authorize weakening or bypassing those checks.
+
+See [Decision 0007 — Verify GitHub workflow event identity before declaring integration limits](../decisions/0007-github-workflow-event-identity.md) for the rationale and a verified ecosystem example.
