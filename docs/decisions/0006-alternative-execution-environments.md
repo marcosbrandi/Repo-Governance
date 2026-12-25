@@ -2,7 +2,7 @@
 
 **Status:** Proposed; not normative until merged into `master`.  
 **Date:** 2026-12-24  
-**Proposal:** This pull request.
+**Proposal:** [PR #22](https://github.com/marcosbrandi/Repo-Governance/pull/22).
 
 ## Context
 
