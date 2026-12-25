@@ -1,6 +1,6 @@
 # Decision 0007 — Verify GitHub workflow event identity before declaring integration limits
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-25
 - **Scope:** Shared operational guidance for active ecosystem repositories that use GitHub Actions or GitHub-integrated automation.
 
@@ -40,7 +40,7 @@ The event payload and workflow evaluation are the authoritative evidence for whe
 
 ## Adoption impact
 
-This decision extends the existing [Normative Process Verification](../governance/PROCESS-VERIFICATION.md) procedure. It is intended to be included in the next MINOR governance publication after merge and validation. Each active project must independently assess and adopt the published baseline through its own PR. Publication does not imply adoption.
+This decision extends the existing [Normative Process Verification](../governance/PROCESS-VERIFICATION.md) procedure. It is normative in `master` after merge through PR [#24](https://github.com/marcosbrandi/Repo-Governance/pull/24), merge commit `5791f09b7364327d3183648449b7a39eee4993df`. It is intended for the next MINOR governance publication (candidate v1.5.0), after exact-SHA validation and owner-authorized release publication. Each active project must independently assess and adopt the published baseline through its own PR. Publication does not imply adoption.
 
 ## Consequences
 
