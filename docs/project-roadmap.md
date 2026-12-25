@@ -1,7 +1,7 @@
 # Project Roadmap
 
 **Authoritative branch:** `master`  
-**Reconciled commit:** `6658389af2e8bab1068c8750d64e3de2bc73277e`  
+**Last reconciled master commit:** `cd82a1dd5c59710e1372134f4fff8245e5abf301`  
 **Current published baseline:** [v1.3.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.3.0)
 
 This roadmap covers Repo-Governance itself. It does not prioritize or manage work in adopter repositories.
@@ -12,9 +12,9 @@ This roadmap covers Repo-Governance itself. It does not prioritize or manage wor
 |---|---:|---:|
 | 1. Shared governance foundation | 4 / 4 | 100.0% |
 | 2. Operational governance lifecycle | 5 / 5 | 100.0% |
-| 3. Baseline publication and ecosystem adoption | 6 / 6 | 100.0% |
-| 4. Execution environment resilience | 0 / 1 | 0.0% |
-| **Overall** | **15 / 16** | **93.8%** |
+| 3. Baseline publication and ecosystem adoption | 6 / 7 | 85.7% |
+| 4. Execution environment resilience | 1 / 1 | 100.0% |
+| **Overall** | **16 / 17** | **94.1%** |
 
 Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked, deferred, cancelled, and exploratory work is excluded. Overall progress is calculated directly across all active criteria, not by averaging phase percentages.
 
@@ -51,20 +51,21 @@ Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked
 - [x] Align Repo-Governance's README, roadmap, history, decision index, and versioning records with the shared project documentation standard (PR #20; merge SHA `6658389af2e8bab1068c8750d64e3de2bc73277e`).
 - [x] Publish v1.3.0 as an immutable governance baseline after exact-SHA validation and explicit release authorization (workflow run #51426568574; exact target SHA `6658389af2e8bab1068c8750d64e3de2bc73277e`).
 - [x] Record all five independent v1.3.0 adoption decisions after merge and successful exact-SHA post-merge validation (Rockpedia #123, AI-Gateway #108, Auth-Gateway #74, MusicHub #20, Sentinel #18).
+- [ ] Publish the next MINOR governance baseline containing Decision 0006 after exact-SHA post-merge validation and owner-authorized release publication (candidate v1.4.0; publication not yet requested or completed).
 
-**Progress:** 6 / 6 = 100.0%.
+**Progress:** 6 / 7 = 85.7%.
 
 ## Phase 4 — Execution environment resilience
 
 **Goal:** Ensure missing local tools or dependencies do not prematurely stop otherwise feasible work, while preserving authorization and validation requirements.
 
-- [ ] Define a reusable process for assessing, provisioning, and validating work through authorized alternative execution environments when local capabilities are unavailable (proposed in [PR #22](https://github.com/marcosbrandi/Repo-Governance/pull/22); pending merge and validation).
+- [x] Define a reusable process for assessing, provisioning, and validating work through authorized alternative execution environments when local capabilities are unavailable (Decision 0006; merged in PR #22 at `cd82a1dd5c59710e1372134f4fff8245e5abf301`; post-merge documentation validation [run #51713346634](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51713346634) succeeded; validated source-branch cleanup [run #51713368792](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51713368792) succeeded).
 
-**Progress:** 0 / 1 = 0.0%.
+**Progress:** 1 / 1 = 100.0%.
 
 ## Dependencies and next actions
 
-The proposed Phase 4 process requires review, merge, exact-SHA post-merge validation, and publication through the existing governance release procedure. Adoption remains an independent decision for each project. Each project continues to own its roadmap, priorities, implementation, acceptance criteria, and adoption decisions.
+The remaining active roadmap item is publication of the v1.4.0 MINOR baseline after this documentation reconciliation is merged and validated. Publication requires the exact resulting `master` SHA and the owner-authorized release workflow. Each adopter must then independently decide whether and when to upgrade; no project is upgraded automatically.
 
 ## Parked and exploratory work
 
