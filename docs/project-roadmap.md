@@ -37,7 +37,8 @@ Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked
 - [x] Define normative-process verification before declaring gaps or conflicts.
 - [x] Define roadmap-to-codebase reconciliation against authoritative source and validation evidence.
 - [x] Publish immutable SemVer baselines and automate exact-SHA release publication.
-- [x] Maintain an ecosystem adoption registry with project-owned upgrade boundaries.\n- [x] Require evidence-based verification of GitHub workflow event identity and authorization conditions before declaring integration trigger limitations (Decision 0007; PR #24; merge commit `5791f09b7364327d3183648449b7a39eee4993df`).
+- [x] Maintain an ecosystem adoption registry with project-owned upgrade boundaries.
+- [x] Require evidence-based verification of GitHub workflow event identity and authorization conditions before declaring integration trigger limitations (Decision 0007; PR #24; merge commit `5791f09b7364327d3183648449b7a39eee4993df`).
 
 **Progress:** 6 / 6 = 100.0%.
 
@@ -51,7 +52,8 @@ Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked
 - [x] Align Repo-Governance's README, roadmap, history, decision index, and versioning records with the shared project documentation standard (PR #20; merge SHA `6658389af2e8bab1068c8750d64e3de2bc73277e`).
 - [x] Publish v1.3.0 as an immutable governance baseline after exact-SHA validation and explicit release authorization (workflow run #51426568574; exact target SHA `6658389af2e8bab1068c8750d64e3de2bc73277e`).
 - [x] Record all five independent v1.3.0 adoption decisions after merge and successful exact-SHA post-merge validation (Rockpedia #123, AI-Gateway #108, Auth-Gateway #74, MusicHub #20, Sentinel #18).
-- [x] Publish v1.4.0, including Decision 0006, after exact-SHA validation and owner-authorized release publication (target SHA `b928c4eeaee2aed1f0d4cf04510d7bfd9f1d945d`; workflow run #51714245117).\n- [ ] Publish the next MINOR governance baseline containing Decision 0007 after exact-SHA post-merge validation and owner-authorized release publication (candidate v1.5.0).
+- [x] Publish v1.4.0, including Decision 0006, after exact-SHA validation and owner-authorized release publication (target SHA `b928c4eeaee2aed1f0d4cf04510d7bfd9f1d945d`; workflow run #51714245117).
+- [ ] Publish the next MINOR governance baseline containing Decision 0007 after exact-SHA post-merge validation and owner-authorized release publication (candidate v1.5.0).
 
 **Progress:** 7 / 8 = 87.5%.
 
@@ -65,7 +67,7 @@ Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked
 
 ## Dependencies and next actions
 
-The remaining active roadmap item is publication of the v1.5.0 MINOR baseline containing Decision 0007, after exact-SHA validation and owner-authorized release publication. Each adopter must then independently decide whether and when to upgrade; no project is upgraded automatically. Each adopter must then independently decide whether and when to upgrade; no project is upgraded automatically.
+The remaining active roadmap item is publication of the v1.5.0 MINOR baseline containing Decision 0007, after exact-SHA validation and owner-authorized release publication. Each adopter must independently decide whether and when to upgrade; no project is upgraded automatically.
 
 ## Parked and exploratory work
 
