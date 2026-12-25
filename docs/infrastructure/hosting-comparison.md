@@ -815,8 +815,8 @@ A shared orchestration repository or a designated project workspace could clone 
 ### Published usage allowance and rates
 
 GitHub's current published personal-account allowance lists:
-- GitHub Free: **120 compute hours and 15 GB-month storage per month**.
-- GitHub Pro: **180 compute hours and 20 GB-month storage per month**.
+- GitHub Free: **120 core hours and 15 GB-month storage per month**.
+- GitHub Pro: **180 core hours and 20 GB-month storage per month**.
 
 These allowances apply to personal accounts, not organization/enterprise billing. GitHub's pricing page currently lists compute at **US$0.18/hour for 2-core**, **US$0.36/hour for 4-core**, **US$0.72/hour for 8-core**, and storage at **US$0.07 per GB-month**. The included allowance and billing multipliers are applied according to GitHub's billing rules; do not interpret the headline hours as unlimited free runtime. Confirm the account's actual allowance, billing owner and current rates in GitHub billing before use.
 
