@@ -12,8 +12,8 @@ This section is the current decision-oriented view. The dated material below rem
 
 - **Do not compare all hosting products in one ranking.** A root VPS/cloud VM, shared ASP.NET hosting, managed application platform, CI runner and interactive cloud IDE solve different problems.
 - **The previous Contabo price is stale.** Its current public pricing page advertises Cloud VPS 4 at €5.76/month on a 24-month term, not the October 2026 R$34.37 one-month checkout previously recorded. These are different billing bases and must not be conflated.
-- **Best current low-cost international leads:** Contabo Cloud VPS 4 and OVHcloud VPS-2. Both appear attractive on published headline price, but the displayed terms, region availability, taxes, renewal and support must be confirmed in checkout.
-- **Best current Brazil-located leads:** Nuvem Virtual BR-04 (hourly with a monthly ceiling) and FTX VPS Start (monthly with local support). Nuvits São Paulo offers a 4-vCPU/8-GB configuration but at a material premium over its Germany location.
+- **Best current low-cost international leads:** Contabo Cloud VPS 4 for the 8-GB floor; Contabo Cloud VPS 8 and OVHcloud VPS-4 are stronger 24-GB candidates. Hetzner Cloud Cost-Optimized remains a relevant cloud-only comparison, but current availability is unresolved. Do not include Hetzner shared/web hosting.
+- **Best current Brazil-located leads:** FTX VPS Pro (8 vCPU/24 GB), Nuvem Virtual BR-05 (6 vCPU/16 GB, hourly cap) and Nuvits São Paulo (6 vCPU/16 GB). For an 8-GB budget test, keep Nuvem BR-04 and FTX VPS Start.
 - **SmarterASP.NET is a legitimate Linux VPS candidate, not equivalent to its shared Windows ASP.NET hosting.** Its V61A Linux VPS is advertised at US$49.95/month with 4 cores and 8 GB RAM. Public product pages disagree on the storage quantity/type, so this must be resolved in writing before comparing it.
 - **GitHub Actions and Codespaces are complementary, not VPS substitutes.** Actions is the default for repeatable automated CI; Codespaces is useful for interactive, temporary homologation. Neither provides an always-on shared staging endpoint.
 - **Managed PaaS is operationally simpler but substantially more expensive at the resource level needed for this ecosystem.** Render and Fly.io are useful reference points, especially if managed PostgreSQL and reduced server administration become priorities.
@@ -24,7 +24,8 @@ This section is the current decision-oriented view. The dated material below rem
 | Role | Candidates to keep | Why they remain relevant | Main unresolved gate |
 |---|---|---|---|
 | Low-cost shared Linux VPS | Contabo Cloud VPS 4; OVHcloud VPS-2; netcup VPS 1000 G12.5 | Published 4-vCore/8-GB class configurations at competitive international prices | Checkout term, tax, region, CPU contention, storage and backup details |
-| Brazil-located VPS | Nuvem Virtual BR-04; FTX VPS Start; Nuvits VPS 8 GB São Paulo | Local region, BRL pricing and/or local support | Total monthly cost, disk capacity, backup, performance and managed scope |
+| Higher-capacity international VPS | Contabo Cloud VPS 8; OVHcloud VPS-4; Hetzner Cloud CX43 (availability unconfirmed) | 8 vCPU / 16–24 GB RAM class; more headroom for combined services | Current checkout price, region availability, CPU allocation and taxes |
+| Brazil-located VPS | FTX VPS Pro; Nuvem Virtual BR-05; Nuvits VPS 16 GB São Paulo | 6–8 vCPU and 16–24 GB RAM class in São Paulo | Total monthly cost, disk capacity, backup, performance and managed scope |
 | Higher-cost Linux VPS | SmarterASP.NET V61A | Root access, Docker advertised, multiple regions and 4-core/8-GB baseline | Conflicting storage details; US$49.95 price; renewal and CPU policy |
 | Managed application platform | Render; Fly.io; Railway | Less host administration; managed app/database building blocks | Full-stack monthly bill, regional latency, persistent storage and lock-in |
 | Homologation / CI | GitHub Actions; GitHub Codespaces; Oracle Cloud Always Free | Can reduce or eliminate an always-on test VM for intermittent work | Runtime quotas, ARM64 compatibility, reclaim/availability and repeatability |
@@ -1084,6 +1085,42 @@ When a disposable test host is explicitly authorized, run the same test package 
 The next benchmark cannot honestly be completed by comparing GitHub Actions runner metrics with VPS metrics: the hosted runner is a build/test environment, not a substitute for the target server. GitHub Actions can build the pinned images, execute repeatable tests and act as an external load generator. Codespaces can provide interactive inspection, but it is not an always-on or provider-comparable benchmark host.
 
 The user has not authorized a purchase or infrastructure change. Therefore this research step can establish the inventory, benchmark scripts and acceptance protocol, but must not create a paid VPS, alter DNS, migrate data, or change a running environment. The first provider-side benchmark must wait for explicit authorization of a disposable test environment and its cost ceiling.
+
+
+
+### 5.5 Provider comparison aligned to the 16-GB sizing hypothesis
+
+The repository-derived inventory makes the original 8-GB comparison incomplete. These plans are closer to the safer 16-GB benchmark envelope. Values are the provider's current published observations on 2026-12-25; they are not checkout quotes.
+
+| Provider / plan | CPU / RAM | Storage | Published price | Billing / location | Main qualification |
+|---|---:|---:|---:|---|---|
+| **Contabo Cloud VPS 8** | 8 vCPU / 24 GB | 300 GB SSD or 150 GB NVMe | €15.50/month on monthly term (net) or €13.18/month on 24-month term (net) in Contabo's pricing help; product page currently displays €12.70/month for the 24-month offer | 24-month offer shown; region at checkout | 3 snapshots and 600 Mbit/s port. Official product and help pages currently show different price bases; confirm the final country/tax/term quote. |
+| **OVHcloud VPS-4 (2027 range)** | 8 vCore / 24 GB | 200 GB NVMe | US$23.37/month before tax | Commitment options; current configurator reported no location available at lookup | Weekly backup included, 3 Gbit/s public bandwidth, DDoS protection and 1-click scaling. Region availability is an immediate blocker until confirmed. |
+| **Hetzner Cloud CX43 — Cost-Optimized** | 8 vCPU shared / 16 GB | 160 GB NVMe | Official page did not expose a current price in the retrieved view and marked the plan unavailable | EU regions shown; availability currently unresolved | Keep only Hetzner Cloud (not Hetzner Web Hosting). The official page identifies 20 TB included traffic and hourly/monthly capped billing. Do not rely on third-party price aggregators as a confirmed quote. |
+| **Nuvem Virtual BR-05** | 6 vCPU / 16 GB | 100 GB NVMe | R$0.308/hour, capped at R$184.99/month | São Paulo; hourly prepaid balance | Flexible for short benchmark windows; confirm current balance depletion/suspension policy and off-server backup options. |
+| **Nuvits VPS 16 GB São Paulo** | 6 vCPU / 16 GB | 200 GB SSD/NVMe (product page describes 200 GB storage; catalog labels NVMe) | R$189.90/month | São Paulo; monthly, no commitment | 8 TB traffic and public IPv4; no native backup slots included. Confirm disk type on the final order and arrange independent backup. |
+| **FTX VPS Pro** | 8 vCPU / 24 GB | 300 GB NVMe | R$199.90/month or R$1,999/year | Brazil support; annual option advertises two months free | Root access, managed setup and Portuguese support; backup optional. Obtain exact managed-support SLA and backup add-on price. |
+| **Contabo Cloud VPS Plus 8** | 8 vCPU AMD EPYC / 24 GB | 450 GB NVMe | €28.00/month on 24-month term (net) | 24-month term; region at checkout | Higher-performance tier and larger NVMe, but nearly double the standard Cloud VPS 8 price. Evaluate only if the standard VPS CPU/disk benchmark is insufficient. |
+
+#### What this changes
+
+- The 16-GB hypothesis does **not** force a high-cost Brazil plan. Contabo Cloud VPS 8 is an inexpensive 24-GB international candidate on a long commitment, but its 24-month cash commitment and regional latency must be considered. Its monthly contract price is materially higher than the 24-month effective price.
+- FTX VPS Pro is unusually close in price to Nuvits 16 GB São Paulo while advertising 8 vCPU, 24 GB RAM and 300 GB NVMe. Its value depends on whether the “managed” scope and optional backup are meaningful and contractually clear.
+- Nuvem Virtual BR-05 is slightly cheaper than Nuvits 16 GB and bills hourly, but offers 100 GB NVMe rather than 200 GB and has prepaid-balance operational caveats. It may be useful for a short-lived test host.
+- OVHcloud VPS-4 has an attractive feature set, but the current configurator's lack of available location means it is not a usable finalist until a region can actually be selected.
+- Hetzner Cloud remains in the study because it was previously requested as a cloud VPS alternative. Its Cost-Optimized CX43 page currently marks the product unavailable; no current official checkout price was verified. Hetzner Web Hosting remains excluded.
+- Contabo Cloud VPS Plus 8 is a distinct performance tier. Do not merge it with the standard shared-resource Cloud VPS line in rankings.
+
+### 5.6 Current shortlist after sizing review
+
+For the next identical-load benchmark, compare at least one lower-cost 8-GB host against two 16–24-GB candidates:
+
+1. **Budget floor:** Contabo Cloud VPS 4 or Nuvem Virtual BR-04.
+2. **Brazil 16–24 GB:** FTX VPS Pro, Nuvem Virtual BR-05 and/or Nuvits VPS 16 GB São Paulo.
+3. **International 16–24 GB:** Contabo Cloud VPS 8 and OVHcloud VPS-4 if a suitable region is available.
+4. **Cloud reference:** Hetzner Cloud CX43 only after official availability and checkout pricing are confirmed.
+
+This is a test matrix, not a provider ranking or purchase recommendation. Keep the same benchmark image digests, database seed, load generator, test duration and measurement set across every host.
 
 
 ## 6. Updated evaluation gates
