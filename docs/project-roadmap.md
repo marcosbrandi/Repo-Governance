@@ -1,8 +1,8 @@
 # Project Roadmap
 
 **Authoritative branch:** `master`  
-**Last reconciled master commit:** `a12ce341c99d3a2c320d058e42cab4e54ee73111`  
-**Current published baseline:** [v1.4.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.4.0)
+**Last reconciled master commit:** `40defd73fb4fbb11e5aa0f53969fd5989dab745b`  
+**Current published baseline:** [v1.5.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.5.0)
 
 This roadmap covers Repo-Governance itself. It does not prioritize or manage work in adopter repositories.
 
@@ -12,9 +12,9 @@ This roadmap covers Repo-Governance itself. It does not prioritize or manage wor
 |---|---:|---:|
 | 1. Shared governance foundation | 4 / 4 | 100.0% |
 | 2. Operational governance lifecycle | 6 / 6 | 100.0% |
-| 3. Baseline publication and ecosystem adoption | 7 / 8 | 87.5% |
+| 3. Baseline publication and ecosystem adoption | 8 / 8 | 100.0% |
 | 4. Execution environment resilience | 1 / 1 | 100.0% |
-| **Overall** | **17 / 18** | **94.4%** |
+| **Overall** | **18 / 18** | **100.0%** |
 
 Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked, deferred, cancelled, and exploratory work is excluded. Overall progress is calculated directly across all active criteria, not by averaging phase percentages.
 
@@ -53,9 +53,9 @@ Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked
 - [x] Publish v1.3.0 as an immutable governance baseline after exact-SHA validation and explicit release authorization (workflow run #51426568574; exact target SHA `6658389af2e8bab1068c8750d64e3de2bc73277e`).
 - [x] Record all five independent v1.3.0 adoption decisions after merge and successful exact-SHA post-merge validation (Rockpedia #123, AI-Gateway #108, Auth-Gateway #74, MusicHub #20, Sentinel #18).
 - [x] Publish v1.4.0, including Decision 0006, after exact-SHA validation and owner-authorized release publication (target SHA `b928c4eeaee2aed1f0d4cf04510d7bfd9f1d945d`; workflow run #51714245117).
-- [ ] Publish the next MINOR governance baseline containing Decision 0007 after exact-SHA post-merge validation and owner-authorized release publication (candidate v1.5.0).
+- [x] Publish the MINOR governance baseline containing Decision 0007 after exact-SHA validation and owner-authorized release publication: [v1.5.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.5.0), exact target SHA `40defd73fb4fbb11e5aa0f53969fd5989dab745b`; controlled publication [run #51716335722](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51716335722) succeeded and verified the annotated tag and Release.
 
-**Progress:** 7 / 8 = 87.5%.
+**Progress:** 8 / 8 = 100.0%.
 
 ## Phase 4 — Execution environment resilience
 
@@ -67,7 +67,7 @@ Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked
 
 ## Dependencies and next actions
 
-The remaining active roadmap item is publication of the v1.5.0 MINOR baseline containing Decision 0007, after exact-SHA validation and owner-authorized release publication. Each adopter must independently decide whether and when to upgrade; no project is upgraded automatically.
+The v1.5.0 publication milestone is complete. Each adopter must independently decide whether and when to upgrade; no project is upgraded automatically. The adoption registry is updated only after each project's own PR is merged and its required post-merge validation succeeds.
 
 ## Parked and exploratory work
 
