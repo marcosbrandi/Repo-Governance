@@ -14,7 +14,7 @@ This section is the current decision-oriented view. The dated material below rem
 - **The previous Contabo price is stale.** Its current public pricing page advertises Cloud VPS 4 at €5.76/month on a 24-month term, not the October 2026 R$34.37 one-month checkout previously recorded. These are different billing bases and must not be conflated.
 - **Best current low-cost international leads:** Contabo Cloud VPS 4 for the 8-GB floor; Contabo Cloud VPS 8 and OVHcloud VPS-4 are stronger 24-GB candidates. Hetzner Cloud Cost-Optimized remains a relevant cloud-only comparison, but current availability is unresolved. Do not include Hetzner shared/web hosting.
 - **Best current Brazil-located leads:** FTX VPS Pro (8 vCPU/24 GB), Nuvem Virtual BR-05 (6 vCPU/16 GB, hourly cap) and Nuvits São Paulo (6 vCPU/16 GB). For an 8-GB budget test, keep Nuvem BR-04 and FTX VPS Start.
-- **SmarterASP.NET is a legitimate Linux VPS candidate, not equivalent to its shared Windows ASP.NET hosting.** Its V61A Linux VPS is advertised at US$49.95/month with 4 cores and 8 GB RAM. Public product pages disagree on the storage quantity/type, so this must be resolved in writing before comparing it.
+- **SmarterASP.NET has two distinct candidates.** Its Linux VPS V61A is advertised at US$49.95/month (4 cores/8 GB), with storage details still conflicting. Its shared Windows ASP.NET Premium plan is much cheaper at US$7.95/month renewal-equivalent and advertises .NET 11, PostgreSQL 18, unlimited sites, WebSockets and a 3-GB application-pool allocation. The shared plan is promising for an individual low-traffic application, but it is not yet validated for long-lived SSE, always-on workers, or the combined ecosystem workload.
 - **GitHub Actions and Codespaces are complementary, not VPS substitutes.** Actions is the default for repeatable automated CI; Codespaces is useful for interactive, temporary homologation. Neither provides an always-on shared staging endpoint.
 - **Managed PaaS is operationally simpler but substantially more expensive at the resource level needed for this ecosystem.** Render and Fly.io are useful reference points, especially if managed PostgreSQL and reduced server administration become priorities.
 - **No production winner can be named yet.** There is no measured combined workload profile, repeatable performance benchmark, complete checkout/renewal quote, or recovery test for the current finalists.
@@ -27,6 +27,7 @@ This section is the current decision-oriented view. The dated material below rem
 | Higher-capacity international VPS | Contabo Cloud VPS 8; OVHcloud VPS-4; Hetzner Cloud CX43 (availability unconfirmed) | 8 vCPU / 16–24 GB RAM class; more headroom for combined services | Current checkout price, region availability, CPU allocation and taxes |
 | Brazil-located VPS | FTX VPS Pro; Nuvem Virtual BR-05; Nuvits VPS 16 GB São Paulo | 6–8 vCPU and 16–24 GB RAM class in São Paulo | Total monthly cost, disk capacity, backup, performance and managed scope |
 | Higher-cost Linux VPS | SmarterASP.NET V61A | Root access, Docker advertised, multiple regions and 4-core/8-GB baseline | Conflicting storage details; US$49.95 price; renewal and CPU policy |
+| Shared ASP.NET application hosting | SmarterASP.NET .NET Premium (W1050) | .NET 11, PostgreSQL 18, unlimited site entries, 3-GB app-pool allocation, WebSockets; US$7.95/month renewal-equivalent | SSE lifetime/idle timeout, worker lifecycle, CPU policy, PostgreSQL database count and aggregate resource limits |
 | Managed application platform | Render; Fly.io; Railway | Less host administration; managed app/database building blocks | Full-stack monthly bill, regional latency, persistent storage and lock-in |
 | Homologation / CI | GitHub Actions; GitHub Codespaces; Oracle Cloud Always Free | Can reduce or eliminate an always-on test VM for intermittent work | Runtime quotas, ARM64 compatibility, reclaim/availability and repeatability |
 
@@ -1376,6 +1377,43 @@ The public bundle for 16 GB is US$84/month with 4 vCPU, 320 GB SSD and 6 TB tran
 Sources: [Lightsail pricing](https://aws.amazon.com/pt/lightsail/pricing/), [bundles](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html), [billing](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-frequently-asked-questions-faq-billing-and-account-management.html), [snapshots](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-faq-snapshots.html).
 
 ## 4. Managed platforms are not VPS price comparators
+
+### SmarterASP.NET shared ASP.NET hosting — promising app-host candidate, not a VPS
+
+This is a separate product from SmarterASP.NET's Linux VPS and must be evaluated on its own merits. The current Windows shared-hosting catalogue advertises .NET 11 and PostgreSQL 18, with remote database connectivity and provider-managed backup/restore features. The published renewal-equivalent prices and resource allocations are:
+
+| Shared plan | Renewal-equivalent price | Dedicated application-pool allocation | PostgreSQL storage | Site/IIS entries | Scheduled tasks |
+|---|---:|---:|---:|---:|---|
+| .NET Basic (W500) | US$2.95/month | 256 MB | 1 GB | 1 | Not included |
+| .NET Advance (W1000) | US$4.95/month | 512 MB | 3 GB | 6 | Not included |
+| .NET Premium (W1050) | US$7.95/month | 3 GB | 10 GB | Unlimited | Included |
+
+The page also lists multiple application pools only on Premium, WebSockets on all three paid tiers, GitHub deployment, free Let's Encrypt SSL and 200 concurrent connections on Basic/Advance versus "unlimited" on Premium. The provider's FAQ says shared hosting is paid quarterly or annually, even though the comparison table expresses a monthly equivalent. Promotional prices are lower but should not be used as the renewal baseline. The official site currently advertises a 60-day trial; a trial is an evaluation opportunity, not proof of production suitability.
+
+**Why it is attractive:** at roughly US$7.95/month before foreign-exchange costs and applicable taxes, Premium could be materially cheaper than a VPS for a single low-traffic .NET application. It includes managed PostgreSQL and Windows/IIS operations, so the customer does not administer an operating system, Docker host, database server or reverse proxy. The plan advertises unlimited site entries and multiple app pools, making it worth testing whether more than one ecosystem application can be hosted under one account.
+
+**Constraints that matter to this ecosystem:**
+
+- The published Premium limits are 3 GB for the application-pool allocation and 10 GB of PostgreSQL storage. It is not a published 3-GB-per-service guarantee; obtain written clarification on whether memory is shared across pools/account, how many PostgreSQL databases and users are allowed, and whether the storage quota is aggregate.
+- The provider lists WebSockets, but that does not prove that the Rockpedia SSE endpoint can hold connections open indefinitely. The published material reviewed here does not state SSE/HTTP streaming maximum duration, idle timeout, concurrent-stream limits, or whether intermediaries buffer streamed responses. Those must be tested with the actual Blazor/API application and confirmed by support.
+- Scheduled tasks are available only on Premium and higher. The documented basic scheduler has a default quota of three tasks, a minimum 15-minute interval, and invokes a URL using HTTP GET. The provider's dedicated-task add-on also calls a URL; neither is equivalent to a continuously running .NET Worker Service. The lifecycle and restart behavior of an always-on `BackgroundService` hosted inside the web process are not documented sufficiently for our ingestion/worker workloads.
+- The Terms of Service prohibit excessive CPU use and allow resource restrictions when usage regularly reaches stated capacity limits. "Unlimited" disk/bandwidth must not be interpreted as unrestricted use. The provider's policy specifically excludes using shared hosting as general file storage/backups and may restrict large numbers of uploaded media files. Rockpedia's cover/artwork storage therefore needs written acceptance and a tested storage/backup plan.
+- Daily backups are advertised for shared hosting, but the Terms say shared/semi-dedicated daily backups are not guaranteed and the customer remains responsible for backups. Maintain independent database exports and a tested restore path.
+- The published regions are US, Europe, Asia, UK and Australia; no Brazil region is listed. Measure latency from Brazilian users, especially for database-backed APIs and persistent live-update connections.
+- The shared plan is not advertised as a root-controlled Docker host. It cannot be assumed to run the proposed Docker Compose + Caddy + PostgreSQL + separate worker topology. That topology remains a VPS design.
+
+**Assessment:** keep SmarterASP.NET Premium on the shortlist as a low-cost managed-hosting experiment, particularly for a standalone Rockpedia Web/API deployment if it passes the live-stream, image-storage and background-processing gates. Do not yet treat it as a proven host for the whole ecosystem or as a direct replacement for the one-VPS topology. A realistic trial should deploy the real .NET 11 API and Blazor Web assets, connect to PostgreSQL, hold several SSE clients open through the provider's front end, exercise reconnect after app-pool recycle, test any required worker pattern, upload representative catalog images, and export/restore the database. No paid plan or trial account has been created.
+
+**Questions for SmarterASP support before relying on the plan:**
+
+1. Is the 3-GB Premium memory allocation per application pool, per site, or shared by the account? What CPU quota, sustained CPU policy, process count and request/connection limits apply?
+2. How many PostgreSQL 18 databases and scoped users are included, and is the 10-GB quota aggregate across them? What are connection limits, backup retention and restore guarantees?
+3. Are ASP.NET Core SSE responses supported end-to-end through IIS/proxies without buffering? What are maximum response duration, idle timeout, concurrent long-lived HTTP streams and disconnect policies?
+4. Can a .NET 11 `BackgroundService` remain continuously active, or is the web process subject to idle shutdown/recycling? What supported mechanism is available for a persistent queue worker?
+5. Are Rockpedia-style user-uploaded cover images and other catalog artwork permitted under the shared-hosting acceptable-use policy? What are file-count and per-file limits?
+6. Which region would host the account, and can the trial be provisioned in that same region so latency and stream behavior are representative?
+
+Sources: [ASP.NET hosting plans and resource table](https://www.smarterasp.net/hosting_plans), [.NET 11 hosting](https://www.smarterasp.net/asp.net_core_hosting), [PostgreSQL hosting](https://www.smarterasp.net/postgresql_hosting), [scheduled-task limits](https://www.smarterasp.net/support/kb/a2385/how-to-schedule-a-task.aspx), [FAQ/payment terms](https://www.smarterasp.net/faq), [Terms of Service](https://www.smarterasp.net/tos), [unlimited-use policy](https://www.smarterasp.net/unlimited_policy).
 
 Render, Fly.io and Railway should remain separate from VPS rankings. For example, Fly.io currently lists a 24-GB performance machine at about US$396/month before persistent volumes and South America egress; Render's managed PostgreSQL alone lists 16 GB at US$160/month (2 CPU) or US$200/month (4 CPU), before the application services. These services may reduce operations work, but their resource-level bill is far above a single Contabo VPS. Compare them only as a full managed-stack cost, including each app, database, storage, egress, backups and environments.
 
