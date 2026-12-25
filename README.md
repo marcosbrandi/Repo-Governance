@@ -55,6 +55,7 @@ Start with [Governance Principles](docs/governance/PRINCIPLES.md), then consult 
 - [Shared project documentation standard](docs/governance/PROJECT-DOCUMENTATION-STANDARD.md)
 - [Versioning and publication](docs/governance/VERSIONING.md)
 - [Automated release publication](docs/governance/RELEASE-PUBLICATION-AUTOMATION.md)
+- [Shared infrastructure hosting comparison](docs/infrastructure/hosting-comparison.md) — cross-project research, not a purchase decision.
 - [Ecosystem adoption registry](#ecosystem-adoption-status)
 - [Tracking issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1)
 - [Release-control issue #15](https://github.com/marcosbrandi/Repo-Governance/issues/15)
