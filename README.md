@@ -35,7 +35,7 @@ This is a documentation- and GitHub-workflow-based governance repository. GitHub
 | Phase | Progress |
 |---|---:|
 | Shared governance foundation | 100.0% (4 / 4) |
-| Operational governance lifecycle | 100.0% (5 / 5) |
+| Operational governance lifecycle | 100.0% (6 / 6) |
 | Baseline publication and ecosystem adoption | 87.5% (7 / 8) |
 | Execution environment resilience | 100.0% (1 / 1) |
 | **Overall** | **94.4% (17 / 18)** |
