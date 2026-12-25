@@ -779,3 +779,87 @@ The supplied link is shared Windows ASP.NET hosting, not a like-for-like VPS. Th
 | V61D | 12 | 48 GB | 800 GB | US$129.95 |
 
 Linux page advertises root, snapshots, static IP and selectable SSD/NVMe; verify NVMe surcharge, billing term, renewal, region, CPU allocation, backup retention and actual checkout. Windows VPS is also offered, but is not the preferred Linux container baseline. Shared hosting advertises .NET and PostgreSQL with application-pool and database limits; assess separately only if the deployment architecture changes. The Linux VPS is materially more expensive at displayed prices than the low-cost shortlist; no final ranking until normalized checkout and performance evidence.
+
+
+---
+
+## GitHub Codespaces — ephemeral development and homologation
+
+**Assessment date:** 2026-12-25  
+**Category:** cloud development environment / temporary test host — **not a VPS or persistent hosting service**.  
+**Official documentation:** [What are Codespaces?](https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces), [billing](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces), [lifecycle](https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle), [port forwarding](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace).
+
+### What it can provide
+
+A Codespace is a cloud-hosted Linux development environment running in a container on a GitHub-managed VM. Machine types range from 2 cores / 8 GB RAM / 32 GB storage upwards. A repository can define a repeatable environment through `.devcontainer/devcontainer.json` and related configuration.
+
+For our stack, this makes it a plausible on-demand environment to:
+- build and run .NET services and Blazor applications;
+- start a temporary PostgreSQL instance and other dependencies using Docker Compose, subject to validating the selected dev-container configuration;
+- run migrations, integration tests, smoke tests and manual acceptance checks;
+- expose selected HTTP ports through Codespaces port forwarding for browser-based verification;
+- reproduce a known development/test environment without requiring the operator's Windows machine to have the full local toolchain installed.
+
+A shared orchestration repository or a designated project workspace could clone the required repositories and launch an integrated test stack. That would be a separately engineered setup: repository checkout, branch/SHA pinning, secrets, Docker Compose, service discovery, data seeding and test orchestration must be explicit. Codespaces does not automatically combine multiple repositories into one deployment.
+
+### Important constraints
+
+- **Not persistent hosting:** stopping a Codespace stops its running processes. It is not a continuously available staging server, and it has a maximum lifetime of 12 hours for a running session.
+- **Storage continues to cost:** stopped Codespaces still incur storage charges while retained. By default, stopped inactive Codespaces are deleted after 30 days; retention can be shortened.
+- **Port forwarding is for testing:** forwarded ports can be private, organization-visible or public depending on settings and policy. Public exposure must be deliberate; this is not equivalent to a stable production ingress, custom-domain deployment or managed TLS endpoint.
+- **Network boundaries:** Codespaces have public-internet access by default, but do not automatically have access to private networks. Reaching a separately hosted database or private service requires a deliberate network path such as VPN.
+- **Secrets and data:** use disposable test credentials and synthetic data. Do not place production secrets, production databases, signing keys or customer data in a temporary Codespace.
+- **Resource and runtime limits:** machine size, session lifetime, available disk and billing quota constrain long-running or resource-heavy integrated tests. Benchmark the complete stack rather than assuming a VPS-equivalent performance profile.
+- **Billing ownership matters:** usage is charged to the account that owns the Codespace or to the configured organization payer. Personal-account allowances do not automatically apply to organization-owned Codespaces.
+
+### Published usage allowance and rates
+
+GitHub's current published personal-account allowance lists:
+- GitHub Free: **120 compute hours and 15 GB-month storage per month**.
+- GitHub Pro: **180 compute hours and 20 GB-month storage per month**.
+
+These allowances apply to personal accounts, not organization/enterprise billing. GitHub's pricing page currently lists compute at **US$0.18/hour for 2-core**, **US$0.36/hour for 4-core**, **US$0.72/hour for 8-core**, and storage at **US$0.07 per GB-month**. The included allowance and billing multipliers are applied according to GitHub's billing rules; do not interpret the headline hours as unlimited free runtime. Confirm the account's actual allowance, billing owner and current rates in GitHub billing before use.
+
+For a rough illustration, a 4-core Codespace used for 20 active hours in a month has a published list compute value of US$7.20 before any included allowance; a 40-hour month has a list compute value of US$14.40. Storage is additional and continues while the Codespace is stopped. These are list-price illustrations, not a quote or prediction of the amount billed to a particular account.
+
+Set a spending limit / budget controls before enabling paid usage. Configure a short idle timeout, stop sessions after each test, and delete Codespaces and persistent volumes that are no longer required.
+
+### Fit for the shared Rockpedia ecosystem
+
+| Use case | Assessment | Reason |
+|---|---|---|
+| Developer workstation / cloud IDE | **Good fit** | Reproducible Linux toolchain without local SDK/database installation |
+| Short-lived integration and acceptance testing | **Good fit, subject to validation** | Can run a composed test stack and expose test UI/API endpoints |
+| Pull-request smoke tests | **Possible, but Actions is usually better** | CI is repeatable and event-driven; Codespaces is interactive and manually operated |
+| Temporary manual homologation | **Good fit** | Start on demand, validate a candidate SHA, then stop/delete |
+| Always-on shared homologation URL | **Poor fit** | Session lifetime, stop behavior, changing forwarded URLs and no persistent ingress |
+| Production hosting / shared database | **Not suitable** | Not designed as a persistent production service or database host |
+
+### Recommended operating model
+
+Treat Codespaces as an **optional, on-demand homologation workstation**, not as the shared infrastructure provider:
+
+1. Keep the canonical test environment in version-controlled Dev Container and Docker Compose configuration, with pinned toolchain and service versions.
+2. Use a dedicated integration workspace to check out the exact candidate branch/commit for each participating repository. Record every repository SHA in the test report.
+3. Start PostgreSQL and supporting dependencies with disposable test volumes and synthetic/seeded data. Do not rely on Codespaces storage as a durable database or backup.
+4. Run build, migration, integration and smoke tests; expose only the UI/API ports needed for the manual test and keep them private unless public access is explicitly required.
+5. Capture test results and logs as durable CI artifacts or repository evidence, not only in the Codespace filesystem.
+6. Stop the Codespace after the session and delete it when no longer needed. Monitor both compute and retained storage.
+7. Keep continuous integration and deployment validation in GitHub Actions; use a VPS or another persistent service if the team later needs a stable, always-available homologation endpoint.
+
+### Recommendation
+
+**Include GitHub Codespaces as a conditional option for temporary homologation and cloud-based engineering. Do not rank it against VPS plans as a direct replacement, and do not make it the permanent shared homologation environment.**
+
+A small pilot should validate the complete .NET 11 / Docker Compose / PostgreSQL / Blazor stack, multi-repository orchestration, port access from the intended devices, session duration, and actual account billing. The pilot should use a 2- or 4-core machine, synthetic data and no production secrets. If interactive homologation is occasional, this may avoid paying for an always-on VPS solely for that purpose; if tests need to remain accessible continuously, a low-cost VPS or another persistent test host is the better architecture.
+
+### Sources
+
+- [Codespaces overview and machine types](https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces)
+- [Codespaces billing, personal allowances and rates](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)
+- [Included usage by GitHub plan](https://docs.github.com/en/billing/reference/product-usage-included)
+- [Codespace lifecycle and 12-hour maximum lifetime](https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle)
+- [Stopping and starting a Codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/stopping-and-starting-a-codespace)
+- [Automatic deletion and retention](https://docs.github.com/en/codespaces/setting-your-user-preferences/configuring-automatic-deletion-of-your-codespaces)
+- [Port forwarding and visibility](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace)
+- [Private network connectivity](https://docs.github.com/en/codespaces/developing-in-a-codespace/connecting-to-a-private-network)
