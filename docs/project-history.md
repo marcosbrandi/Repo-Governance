@@ -9,8 +9,8 @@ Significant completed milestones and one-off actions for Repo-Governance. Routin
 - **Outcome:** PR [#24](https://github.com/marcosbrandi/Repo-Governance/pull/24) integrated Decision 0007 and evidence-based verification requirements for GitHub workflow triggers and integration identity.
 - **Merge commit:** `5791f09b7364327d3183648449b7a39eee4993df`.
 - **Normative status:** Decision 0007 and its corresponding section in Normative Process Verification are present in `master`.
-- **Validation:** The available workflow-run lookup returned no post-merge `push` run for this exact SHA. A local clone attempt could not resolve github.com in the execution environment. Therefore post-merge documentation validation is pending and is not claimed as successful.
-- **Branch cleanup:** not claimed; the source branch remains subject to the normal validated cleanup lifecycle.
+- **Validation:** Post-merge documentation validation [run #51715374482](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51715374482) succeeded on this exact merge SHA. The run completed the local Markdown-link validation step successfully.
+- **Branch cleanup:** not yet verified; cleanup remains governed by the validated branch lifecycle and is not claimed.
 - **Publication:** not yet published; Decision 0007 is planned for v1.5.0 after exact-SHA validation and owner-authorized publication.
 - **Adoption:** each active adopter remains responsible for an independent PR after v1.5.0 is published.
 
