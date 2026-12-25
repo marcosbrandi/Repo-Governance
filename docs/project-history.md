@@ -4,13 +4,23 @@ Significant completed milestones and one-off actions for Repo-Governance. Routin
 
 ## 2026-12-25
 
+### GitHub workflow event identity verification integrated
+
+- **Outcome:** PR [#24](https://github.com/marcosbrandi/Repo-Governance/pull/24) integrated Decision 0007 and evidence-based verification requirements for GitHub workflow triggers and integration identity.
+- **Merge commit:** `5791f09b7364327d3183648449b7a39eee4993df`.
+- **Normative status:** Decision 0007 and its corresponding section in Normative Process Verification are present in `master`.
+- **Validation:** The available workflow-run lookup returned no post-merge `push` run for this exact SHA. A local clone attempt could not resolve github.com in the execution environment. Therefore post-merge documentation validation is pending and is not claimed as successful.
+- **Branch cleanup:** not claimed; the source branch remains subject to the normal validated cleanup lifecycle.
+- **Publication:** not yet published; Decision 0007 is planned for v1.5.0 after exact-SHA validation and owner-authorized publication.
+- **Adoption:** each active adopter remains responsible for an independent PR after v1.5.0 is published.
+
 ### Alternative execution environment process integrated
 
 - **Outcome:** PR [#22](https://github.com/marcosbrandi/Repo-Governance/pull/22) integrated Decision 0006 and the local-environment/tool-availability requirement into Normative Process Verification.
 - **Merge commit:** `cd82a1dd5c59710e1372134f4fff8245e5abf301`.
 - **Post-merge validation:** [run #51713346634](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51713346634) succeeded on the exact merge commit.
 - **Source-branch cleanup:** [run #51713368792](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51713368792) succeeded; the merged source branch was removed by the repository automation.
-- **Publication:** not yet published. The change is normative in `master`; v1.4.0 is the intended next MINOR baseline, pending documentation reconciliation, exact-SHA validation, and owner-authorized release publication.
+- **Publication:** not yet published. The change is normative in `master` and was included in v1.4.0, published against exact target `b928c4eeaee2aed1f0d4cf04510d7bfd9f1d945d` through workflow run #51714245117.
 - **Adoption:** all five active adopter projects remain pinned to v1.3.0 until each independently approves and validates its own upgrade PR.
 
 ## 2026-12-23
