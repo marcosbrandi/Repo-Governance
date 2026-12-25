@@ -56,6 +56,15 @@ Evaluate the combined resource requirements, total cost, billing term and renewa
 
 The following preserves the original study, including dated comparisons and sources.
 
+
+### Deep-dive update — 2026-12-25
+
+The provider-by-provider review strengthens **Contabo Cloud VPS 8 (Core)** as the current price/capacity leader: 8 shared vCPU, 24 GB fixed RAM and 300 GB SSD (or 150 GB NVMe option), with a published one-month net price of €15.50. The 24-month price is discounted, but official Contabo pages currently disagree (€13.18 in its pricing help versus €12.70 on the product page); the checkout is authoritative. The higher-performance **Cloud VPS Plus 8** offers AMD EPYC, 450 GB PCIe Gen 4 NVMe and a 1 Gbit/s port, but costs €35 monthly or €28/month on the 24-month offer. Do not pay the premium without comparative benchmarks.
+
+The strongest Brazil-located alternatives are FTX VPS Pro (8 vCPU/24 GB/300 GB NVMe, R$199.90/month), Nuvits São Paulo (6 vCPU/16 GB/200 GB NVMe, R$189.90/month; 8 vCPU/24 GB/260 GB NVMe at R$279.90), and Nuvem Virtual BR-05 (6 vCPU/16 GB/100 GB NVMe, R$184.99 monthly cap). Their advantages are domestic location and BRL billing; they do not match Contabo's advertised resource-per-real ratio. FTX still needs contractual and operational due diligence; Nuvem Virtual's prepaid suspension policy is a material operational risk; Nuvits does not include off-server backups.
+
+Contabo is **not yet a production winner**. Its vCPUs are shared, CPU generations vary across Core hosts, its 99.9% contractual commitment concerns physical connectivity rather than end-to-end application availability, and it has no Brazil region. The selection must be based on measured CPU steal/throughput, PostgreSQL I/O, latency from the target users, and a tested off-server restore.
+
 ---
 
 # VPS Hosting Comparison — 2026-10-01
@@ -1196,3 +1205,177 @@ Do not publish a single winner yet. Prioritize evidence collection in this order
 
 **Review date:** 2026-12-25  
 **Status:** research only; no provider selected, no account created, no infrastructure provisioned and no purchase authorized.
+
+
+---
+
+# Provider due diligence — 2026-12-25
+
+> This section is the current detailed comparison. Provider prices are public observations, not binding checkout quotes. Currency conversions use BCB PTAX selling rates on 2026-12-24: EUR/BRL 6.0765 and USD/BRL 5.6779. Converted BRL values are arithmetic reference only and exclude card FX spread, IOF, taxes not already included, and payment fees. For Contabo, net prices exclude VAT and final tax treatment depends on the billing country/customer type. The checkout amount is binding.
+
+## 1. Contabo — strongest price/capacity proposition, with a benchmark gate
+
+Contabo's current portfolio separates low-cost **Core VPS** from **Performance VPS**. Both use KVM and shared vCPU resources; the Core line spans multiple CPU generations, while Performance uses newer AMD EPYC CPUs and PCIe Gen 4 NVMe. RAM is a fixed allocation. The advertised vCPU count must not be interpreted as dedicated physical cores.
+
+| Plan | CPU / RAM | Storage | Port | Published price basis | BRL illustration |
+|---|---:|---:|---:|---:|---:|
+| Cloud VPS 6 (Core) | 6 vCPU / 12 GB | 200 GB SSD or 100 GB NVMe | 300 Mbit/s | €8.30 monthly; €7.06 on 24 months (net pricing help) | R$50.43 monthly |
+| **Cloud VPS 8 (Core)** | **8 vCPU / 24 GB** | **300 GB SSD or 150 GB NVMe** | **600 Mbit/s** | **€15.50 monthly; €13.18 on 24 months (net pricing help)** | **R$94.19 monthly; R$80.08 24-month equivalent** |
+| Cloud VPS Plus 8 (Performance) | 8 vCPU / 24 GB AMD EPYC | 450 GB PCIe Gen 4 NVMe | 1 Gbit/s | €35 monthly; €28 on 24 months | R$212.68 monthly; R$170.14 24-month equivalent |
+
+**Pricing discrepancy:** the public product page currently shows Cloud VPS 8 at €12.70/month for the 24-month offer, while the official pricing help lists €13.18 net for that term. Do not silently reconcile these values. Confirm the exact billing currency, tax basis, term, renewal price and amount due at checkout. The €12.70 page figure converts to about R$77.17 before any unlisted payment costs; the €13.18 help-center net figure converts to about R$80.08.
+
+**Snapshots and backups**
+- Core VPS 8 includes three snapshot slots; Performance VPS includes five. Contabo says snapshots are disk images retained for 30 days.
+- Optional Auto Backup is separate from snapshots: one daily off-server backup, up to 10 retained backups, each no older than 10 days. Its price must be captured at checkout.
+- A snapshot or provider backup is not a substitute for PostgreSQL-native backups copied to an independently controlled storage account.
+
+**Network and locations**
+- The published port speed is a port ceiling, not guaranteed sustained throughput. Contabo's terms promise 99.9% annual average physical connectivity, subject to exclusions; they do not promise application uptime or a specific throughput for each VPS.
+- There is no Brazil region in the current documented footprint. The US East site is Carlstadt, New Jersey; US Central is St. Louis; US West is Seattle/Tukwila. The control panel shows expected latency per region. Test each available US/EU option from the actual user networks before selecting.
+- Contabo's traffic is subject to its fair-use/location terms. Do not interpret “unlimited” as an unconditional bandwidth guarantee.
+
+**Operational evidence and risk**
+- The official product documentation exposes API, CLI, cloud-init, SSH-key injection, firewall, rescue console, snapshots and region migration. These are useful for infrastructure-as-code and GitHub Actions deployment.
+- The official terms' 99.9% figure is for physical connectivity. Network throughput can be limited by shared network components.
+- Trustpilot currently shows a large review sample and a high aggregate score, but also a visible minority of one-star reviews. Recent complaints include CPU steal, network instability and delayed support. These are anecdotal/self-selected reports, not a benchmark; they justify measuring CPU steal and network stability rather than assuming either poor or excellent performance.
+
+**Assessment:** Cloud VPS 8 Core is the best current cost/capacity candidate for our consolidated low-to-medium traffic stack. Its 24 GB RAM gives useful headroom at a low price. The 150 GB NVMe option is materially smaller than the 300 GB SSD option, so confirm the exact storage selection. Cloud VPS Plus 8 is a possible performance upgrade, not the default choice: compare it against Core with the same PostgreSQL and .NET workload before paying over twice as much.
+
+Primary sources: [Contabo pricing help](https://help.contabo.com/en/support/solutions/articles/103000428079-contabo-cloud-server-pricing-overview), [Contabo public pricing](https://contabo.com/pt/pricing/), [VPS technical documentation](https://docs.contabo.com/docs/servers-hosting/vps/), [Auto Backup documentation](https://docs.contabo.com/docs/servers-hosting/vps-auto-backup/), [terms](https://contabo.com/pt/legal/terms-and-conditions), [US locations](https://contabo.com/pt/locations/united-states), [Trustpilot review profile](https://www.trustpilot.com/review/contabo.com).
+
+## 2. Brazil-located VPS candidates
+
+| Provider / plan | Resources | Price | Backup / support | Main qualification |
+|---|---|---:|---|---|
+| **FTX VPS Pro** | 8 vCPU, 24 GB, 300 GB NVMe, dedicated IP | **R$199.90/month**; R$1,999/year | Backup optional; Portuguese support; managed setup; Pro advertises priority support | Exact datacenter, SLA, backup price/retention and meaning of “managed” need written confirmation |
+| **Nuvits VPS 16 GB São Paulo** | 6 vCPU, 16 GB, 200 GB NVMe, 8 TB traffic | **R$189.90/month** | Snapshots/firewall/alerts advertised for SP hardware; no automatic off-server backup | Good local-latency candidate; run independent backup and restore |
+| **Nuvits VPS 24 GB São Paulo** | 8 vCPU, 24 GB, 260 GB NVMe | **R$279.90/month** | Same local VPS product family; verify exact included snapshot/alert policy at checkout | More expensive than FTX Pro; useful only if measured local performance/support justifies premium |
+| **Nuvem Virtual BR-05** | 6 vCPU, 16 GB, 100 GB NVMe, up to 500 Mbps | **R$0.308/hour, capped at R$184.99/month** | Optional daily off-server backup: seven latest copies, 20% of monthly plan price (about R$37/month at cap; minimum R$5); unmanaged | Prepaid balance model: zero balance suspends VPS; after five days suspended, VPS may be permanently terminated and data deleted |
+
+### FTX — attractive specification, incomplete due diligence
+
+FTX's public plan page advertises VPS Start (4/8/100 NVMe) at R$79.90, Plus (6/12/200 NVMe) at R$119.90 and Pro (8/24/300 NVMe) at R$199.90. The site advertises root access, a panel, setup assistance, support in Portuguese and optional backup. The service description also markets a separate managed IT offering; do not assume that “managed setup” means continuous OS patching, monitoring, incident response or database administration.
+
+The brand's public VPS material does not yet establish a detailed VPS SLA, exact datacenter operator/location, backup retention/restore terms, CPU model/virtualization policy, traffic allowance, or scope/response time for managed support. The corporate entity found in public business records was registered in November 2025; this is a due-diligence signal to request references and service history, not proof of poor service.
+
+**Assessment:** FTX Pro is the closest domestic 24-GB alternative to Contabo's Core VPS 8. It costs more in BRL but may win on latency, local support and operational assistance. Keep it on the shortlist pending written answers and a short benchmark.
+
+Sources: [FTX VPS plans](https://cloud.ftxbrasil.com/), [FTX services](https://ftxbrasil.com/servicos.html), [public company registration data](https://casadosdados.com.br/solucao/cnpj/ftx-solucoes-brasil-ltda-63627168000141).
+
+### Nuvits — improved São Paulo offer
+
+The current São Paulo catalogue now lists hardware located in São Paulo, monthly BRL billing without a minimum commitment, IPv4, firewall, snapshots and alerts. The 16-GB plan is listed as 6 vCPU / 16 GB / 200 GB NVMe for R$189.90; the 24-GB plan is 8 vCPU / 24 GB / 260 GB NVMe for R$279.90. This supersedes the older product description that called the 16-GB disk SSD. Nuvits' separate backup policy says current plans do not include automatic backups; snapshots should not be mistaken for independent backups. It offers a seven-day consumer withdrawal period.
+
+**Assessment:** the 16-GB plan is a credible domestic comparison to the earlier 16-GB benchmark hypothesis. The 24-GB plan is a domestic capacity alternative but is materially more expensive than FTX Pro. Its São Paulo region may materially reduce round-trip latency for Brazilian users; measure it rather than assume.
+
+Sources: [Nuvits São Paulo VPS catalogue](https://nuvits.net/vps), [Nuvits backup policy](https://nuvits.net/backups), [terms](https://nuvits.net/termos).
+
+### Nuvem Virtual — good hourly control, prepaid-account risk
+
+BR-05 offers 6 vCPU / 16 GB / 100 GB NVMe in São Paulo at R$0.308/hour, capped at R$184.99 per month. Optional daily backup retains the seven latest copies and costs 20% of the plan's monthly price (approximately R$37/month at the cap). The provider's FAQ states a 99.9% network-availability target, up to 500 Mbps per VPS, and a shared 1-Gbps physical-node link. It is unmanaged: the customer owns OS, software and application operations.
+
+Nuvem Virtual is a brand of Vitt Host. Its terms identify the infrastructure used for new Brazil VPS orders since 2026-09-27 as Ascenty/SERVLA. The terms also state that if prepaid balance reaches zero, VPSs are suspended; if not recharged, the VPS may be permanently terminated five days after suspension. Backup also stops when the account has no balance.
+
+**Assessment:** useful for temporary benchmark runs because of hourly billing and a monthly cap. For production, automatic balance monitoring/recharge and independent backups would be mandatory. The low storage capacity (100 GB) is another constraint.
+
+Sources: [plans](https://nuvemvirtual.com.br/planos), [FAQ](https://nuvemvirtual.com.br/faq), [terms](https://nuvemvirtual.com.br/termos), [privacy/company identity](https://nuvemvirtual.com.br/privacidade).
+
+## 3. International alternatives
+
+| Provider / plan | Resources | Published price | Backup / location | Assessment |
+|---|---|---:|---|---|
+| **netcup VPS 2000 G12.5** | 8 vCore, 16 GB ECC RAM, 256 GB SSD | €22.89/month on 24-month term (about R$139.07); €30.96/month for one-month special configuration | Daily backup optional €7/month; seven backups; Europe default, US location may cost extra; 2.5-Gbit/s port | Strong 16-GB alternative, but long commitment and backup increase total cost |
+| **OVHcloud VPS-4 2027** | 8 vCore, 24 GB, 200 GB NVMe, 3 Gbit/s | €19.96/month excluding tax (about R$121.28 before tax) | Weekly backup included; current configurator location availability varies and may show none | Excellent specification on paper; do not shortlist as purchasable until target region is selectable at checkout |
+| **Hetzner Cloud CX43 Cost-Optimized** | 8 vCPU, 16 GB, 160 GB NVMe, 20 TB traffic in EU | Current price not exposed while unavailable | EU locations; currently marked unavailable | Keep as a watchlist option only; not a current purchasable comparison |
+| **SmarterASP.NET Linux VPS V61C** | 8 cores, 24 GB; storage descriptions conflict (600 GB SSD on plan page vs 400 GB NVMe / 800 GB SSD in KB) | US$89.95/month (about R$510.73) | Root, snapshots, multiple regions and support advertised; exact VPS SLA requires confirmation | Poor price/capacity versus Contabo; resolve storage contradiction and SLA scope before considering |
+| **Amazon Lightsail 16 GB** | 4 vCPU, 16 GB, 320 GB SSD, 6 TB transfer | US$84/month (about R$477) | AWS regions, hourly billing capped monthly; snapshots US$0.05/GB-month | Predictable AWS product but far more expensive for equivalent capacity |
+
+### netcup
+
+The 24-month VPS 2000 G12.5 configuration lists 8 vCore, 16 GB ECC RAM, 256 GB SSD and traffic flat rate at €22.89/month including the selected German VAT display. The one-month special configuration is €30.96/month. A daily backup add-on costs €7/month and retains the last seven backups. The provider states that if average traffic over the last 24 hours exceeds 2 TB, temporary throttling to 200 Mbps applies. VPS plans do not include the dedicated CPU cores and satisfaction/availability guarantees offered on some root-server products.
+
+**Assessment:** technically credible and more storage-efficient than Contabo Core's NVMe option, but it costs more while providing 8 GB less RAM and requires a 24-month term for the lower price. Add backup and optional US-region surcharge before comparison.
+
+Sources: [VPS catalogue](https://www.netcup.com/en/server/vps), [VPS 2000 G12.5 24-month configuration](https://www.netcup.com/en/server/vps/vps-2000-g12.5-iv-24m-eu), [automatic backup](https://www.netcup.com/en/helpcenter/documentation/server/automatic-backup).
+
+### OVHcloud
+
+The VPS-4 2027 product lists 8 vCore, 24 GB RAM, 200 GB NVMe, unlimited traffic at 3 Gbit/s and weekly backup. The displayed starting price is €19.96/month excluding tax in the Portuguese configurator (another locale displays US$23.37). However, the region selector is inconsistent across public sessions and has shown no location available for the selected configuration; another session exposed only limited locations.
+
+**Assessment:** do not treat the headline price as an available offer for Brazil until a real target region and checkout are confirmed. If a suitable North American or European location becomes available, it is a serious alternative to Contabo Core 8.
+
+Sources: [OVHcloud Portuguese configurator](https://www.ovhcloud.com/pt/vps/configurator/?planCode=vps-2025-model4), [worldwide configurator](https://www.ovhcloud.com/en/vps/configurator/?planCode=vps-2025-model4).
+
+### Hetzner
+
+The CX43 Cost-Optimized configuration is listed as 8 vCPU / 16 GB / 160 GB NVMe, with 20 TB included EU traffic, but the product page currently marks it unavailable. The current page does not expose a reliable purchasable price. Keep it on a watchlist and re-check availability; do not reuse old aggregator prices or old CX33/CX43 quotes.
+
+Source: [Hetzner Cost-Optimized Cloud](https://www.hetzner.com/cloud/cost-optimized/).
+
+### SmarterASP.NET Linux VPS
+
+The current Linux VPS page lists V61A (4 cores/8 GB) at US$49.95, V61B (6/12) at US$69.95, V61C (8/24) at US$89.95 and V61D (12/48) at US$129.95 per month. It advertises root, NVMe/SSD choices, snapshots, unlimited bandwidth, DDoS protection and multiple global regions. However, its own VPS page and knowledge-base article disagree about the disk capacity/type for some plans. The general SmarterASP SLA states that its 99.9% credit arrangement applies to Shared/Semi Hosting only; it must not be assumed to cover VPS. Its terms also say VPS/Cloud/Dedicated data may be destroyed five days after account expiration.
+
+**Assessment:** the Linux VPS is a separate product from the attractive shared Windows ASP.NET hosting. At the listed price, V61C is roughly R$511/month, so it does not compete with Contabo on price/capacity. The shared Windows hosting remains a separate non-VPS candidate and must be evaluated against IIS/process/database constraints.
+
+Sources: [Linux VPS plans](https://www.smarterasp.net/vps_linux/), [VPS support article](https://www.smarterasp.net/support/kb/a2323/why-choose-linux-vps-over-nextcloud-hosting.aspx), [SLA](https://www.smarterasp.net/sla/), [terms](https://www.smarterasp.net/tos).
+
+### Amazon Lightsail
+
+The public bundle for 16 GB is US$84/month with 4 vCPU, 320 GB SSD and 6 TB transfer; 32 GB is US$164/month with 8 vCPU, 640 GB SSD and 7 TB transfer. Plans bill hourly up to the monthly cap, but instances continue to accrue charges while stopped until deleted. Snapshots cost US$0.05/GB-month; seven automatic snapshots are retained.
+
+**Assessment:** a simple, predictable AWS VPS with mature tooling, but the 16-GB configuration is approximately R$477/month before payment costs. It is not price-competitive with Contabo, FTX or local providers for this workload. It may still make sense if AWS integration, region choice or managed surrounding services become more important than raw VPS cost.
+
+Sources: [Lightsail pricing](https://aws.amazon.com/pt/lightsail/pricing/), [bundles](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html), [billing](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-frequently-asked-questions-faq-billing-and-account-management.html), [snapshots](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-faq-snapshots.html).
+
+## 4. Managed platforms are not VPS price comparators
+
+Render, Fly.io and Railway should remain separate from VPS rankings. For example, Fly.io currently lists a 24-GB performance machine at about US$396/month before persistent volumes and South America egress; Render's managed PostgreSQL alone lists 16 GB at US$160/month (2 CPU) or US$200/month (4 CPU), before the application services. These services may reduce operations work, but their resource-level bill is far above a single Contabo VPS. Compare them only as a full managed-stack cost, including each app, database, storage, egress, backups and environments.
+
+Sources: [Fly.io pricing](https://fly.io/pricing/), [Render pricing](https://render.com/pricing).
+
+## 5. Updated shortlist and decision
+
+1. **Price/capacity leader — Contabo Cloud VPS 8 Core:** 8 shared vCPU / 24 GB RAM / 300 GB SSD (or 150 GB NVMe), at €15.50 monthly net according to the pricing help. It is the strongest initial candidate for a consolidated low-to-medium traffic workload. Verify final checkout price, exact storage variant and available region.
+2. **Brazil 24-GB alternative — FTX VPS Pro:** 8 vCPU / 24 GB / 300 GB NVMe at R$199.90. Keep conditional on written SLA, location, backup and managed-support answers.
+3. **Brazil 16-GB alternative — Nuvits São Paulo:** 6 vCPU / 16 GB / 200 GB NVMe at R$189.90, with local region and snapshots; provide independent backups.
+4. **Hourly domestic benchmark option — Nuvem Virtual BR-05:** 6 vCPU / 16 GB / 100 GB NVMe up to R$184.99/month, plus optional backup. Its prepaid suspension/termination rules make balance automation and off-provider backups essential.
+5. **International 16-GB alternative — netcup VPS 2000 G12.5:** €22.89/month on 24 months, plus optional backup and possible location surcharge.
+6. **Conditional watchlist — OVH VPS-4 and Hetzner CX43:** excellent paper specifications, but availability/region or current price is not sufficiently confirmed.
+7. **Not price-competitive as VPS — SmarterASP Linux VPS and Lightsail:** keep only if support, region or ecosystem integration provides a measured benefit.
+
+### Core vs Performance decision
+
+Do not confuse the cheapest plan with the fastest plan. The first benchmark should compare:
+- Contabo Cloud VPS 8 Core, using the exact SSD/NVMe variant available at checkout;
+- Contabo Cloud VPS Plus 8 Performance, using AMD EPYC and NVMe;
+- one Brazil-located 16–24 GB alternative (FTX Pro or Nuvits 16 GB).
+
+Run identical pinned container images, PostgreSQL version and seeded dataset. Record CPU model, steal time, sustained CPU throughput, disk read/write latency and IOPS, PostgreSQL query latency, p95/p99 API latency, memory pressure, network RTT/jitter/loss, restart/OOM behavior and backup restore time. Repeat at different times of day. A short synthetic benchmark is not sufficient; use the repository's combined-workload protocol.
+
+### Questions to close before any purchase
+
+**Contabo**
+- Exact checkout amount and tax treatment for Brazil; monthly versus 24-month prepayment and post-term renewal price.
+- Exact region available and measured RTT from Aguaí/São Paulo user networks.
+- Whether Cloud VPS 8 storage selection is 300 GB SSD or 150 GB NVMe for the exact offer.
+- Auto Backup add-on price, backup location, retention and restore process.
+- CPU model/family for the allocated host and whether a test period/refund applies to this VPS product.
+
+**FTX**
+- Contracting legal entity and exact datacenter operator/address/region.
+- Written SLA and service credits, incident response channel and support hours.
+- CPU model/virtualization and resource allocation; bandwidth/traffic allowance.
+- Backup price, retention, restore objectives and whether PostgreSQL-consistent backups are supported.
+- What is included in managed setup versus ongoing management, patching, monitoring and recovery.
+- Company references and operating history for VPS hosting.
+
+**Nuvits / Nuvem Virtual**
+- Confirm CPU model, storage performance, snapshot retention and actual backup restoration process.
+- Nuvem: configure prepaid-balance alerts/automatic recharge and confirm recovery window before any production use.
+- Nuvits: confirm the São Paulo 16-GB disk is NVMe on the actual order summary and keep an off-provider backup.
+
+## 6. Research status
+
+This is a provider research update only. No provider has been selected, no account created, no paid resource provisioned, no production configuration changed, no DNS changed, and no data migrated. The next evidence-gathering step is an authorized, time-bounded benchmark; any paid test still requires explicit user approval and a cost ceiling.
