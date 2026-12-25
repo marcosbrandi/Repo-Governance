@@ -69,13 +69,13 @@ The registry records the latest governance baseline explicitly adopted by each a
 
 | Repository | Adopted baseline | Exact governance SHA | Status | Adoption PR |
 |---|---|---|---|---|
-| [Rockpedia](https://github.com/marcosbrandi/Rockpedia) | v1.3.0 | `6658389af2e8bab1068c8750d64e3de2bc73277e` | Adopted; validated | [#123](https://github.com/marcosbrandi/Rockpedia/pull/123) |
-| [AI-Gateway](https://github.com/marcosbrandi/AI-Gateway) | v1.3.0 | `6658389af2e8bab1068c8750d64e3de2bc73277e` | Adopted; validated | [#108](https://github.com/marcosbrandi/AI-Gateway/pull/108) |
-| [Auth-Gateway](https://github.com/marcosbrandi/Auth-Gateway) | v1.3.0 | `6658389af2e8bab1068c8750d64e3de2bc73277e` | Adopted; validated | [#74](https://github.com/marcosbrandi/Auth-Gateway/pull/74) |
-| [MusicHub](https://github.com/marcosbrandi/MusicHub) | v1.3.0 | `6658389af2e8bab1068c8750d64e3de2bc73277e` | Adopted; validated | [#20](https://github.com/marcosbrandi/MusicHub/pull/20) |
-| [Sentinel](https://github.com/marcosbrandi/Sentinel) | v1.3.0 | `6658389af2e8bab1068c8750d64e3de2bc73277e` | Adopted; validated | [#18](https://github.com/marcosbrandi/Sentinel/pull/18) |
+| [Rockpedia](https://github.com/marcosbrandi/Rockpedia) | v1.5.0 | `40defd73fb4fbb11e5aa0f53969fd5989dab745b` | Adopted; validated | [#131](https://github.com/marcosbrandi/Rockpedia/pull/131) |
+| [AI-Gateway](https://github.com/marcosbrandi/AI-Gateway) | v1.5.0 | `40defd73fb4fbb11e5aa0f53969fd5989dab745b` | Adopted; validated | [#110](https://github.com/marcosbrandi/AI-Gateway/pull/110) |
+| [Auth-Gateway](https://github.com/marcosbrandi/Auth-Gateway) | v1.5.0 | `40defd73fb4fbb11e5aa0f53969fd5989dab745b` | Adopted; validated | [#76](https://github.com/marcosbrandi/Auth-Gateway/pull/76) |
+| [MusicHub](https://github.com/marcosbrandi/MusicHub) | v1.5.0 | `40defd73fb4fbb11e5aa0f53969fd5989dab745b` | Adopted; validated | [#27](https://github.com/marcosbrandi/MusicHub/pull/27) |
+| [Sentinel](https://github.com/marcosbrandi/Sentinel) | v1.5.0 | `40defd73fb4fbb11e5aa0f53969fd5989dab745b` | Adopted; validated | [#20](https://github.com/marcosbrandi/Sentinel/pull/20) |
 
-All five adoption PRs were merged into their respective `master` branches. Post-merge validation succeeded on each exact merge SHA, the configured cleanup workflows succeeded, and subsequent branch lookups confirmed that all five source branches are absent. Detailed evidence is recorded in [project history](docs/project-history.md) and [tracking issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
+All five v1.5.0 adoption PRs were merged into their respective `master` branches. Post-merge validation succeeded on each exact merge SHA, the configured cleanup workflows succeeded, and subsequent branch lookups confirmed that all five adoption source branches are absent. Detailed evidence is recorded in [project history](docs/project-history.md) and [tracking issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
 
 Update a row only after the project's adoption PR is merged and its required post-merge validation succeeds. A published release never implies automatic adoption. Repo-Governance publishes baselines and does not adopt its own releases.
 
