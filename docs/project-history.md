@@ -4,6 +4,16 @@ Significant completed milestones and one-off actions for Repo-Governance. Routin
 
 ## 2026-12-25
 
+### Decision 0007 documentation reconciliation completed
+
+- **Outcome:** PR [#25](https://github.com/marcosbrandi/Repo-Governance/pull/25) reconciled the decision status, README, roadmap, history, and versioning records with the accepted Decision 0007 and published v1.4.0 baseline.
+- **PR head validation:** [run #51715859910](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51715859910) succeeded on exact head SHA `a6c3901cff30dab49a487586106e50f37bd852af`.
+- **Merge commit:** `a12ce341c99d3a2c320d058e42cab4e54ee73111`.
+- **Post-merge validation:** [run #51716018351](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51716018351) succeeded on this exact merge SHA.
+- **Source-branch cleanup:** [run #51716044344](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51716044344) succeeded; a subsequent branch search confirmed that `docs/reconcile-workflow-identity-decision` is absent.
+- **Publication:** v1.4.0 remains the latest published baseline. Decision 0007 is normative in master and is planned for v1.5.0, subject to exact-SHA validation and explicit owner authorization.
+- **Adoption:** the five active adopter projects remain on their recorded v1.3.0 baseline until each independently approves and validates its own upgrade PR.
+
 ### GitHub workflow event identity verification integrated
 
 - **Outcome:** PR [#24](https://github.com/marcosbrandi/Repo-Governance/pull/24) integrated Decision 0007 and evidence-based verification requirements for GitHub workflow triggers and integration identity.
