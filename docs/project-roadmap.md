@@ -13,7 +13,8 @@ This roadmap covers Repo-Governance itself. It does not prioritize or manage wor
 | 1. Shared governance foundation | 4 / 4 | 100.0% |
 | 2. Operational governance lifecycle | 5 / 5 | 100.0% |
 | 3. Baseline publication and ecosystem adoption | 6 / 6 | 100.0% |
-| **Overall** | **15 / 15** | **100.0%** |
+| 4. Execution environment resilience | 0 / 1 | 0.0% |
+| **Overall** | **15 / 16** | **93.8%** |
 
 Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked, deferred, cancelled, and exploratory work is excluded. Overall progress is calculated directly across all active criteria, not by averaging phase percentages.
 
@@ -53,9 +54,17 @@ Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked
 
 **Progress:** 6 / 6 = 100.0%.
 
+## Phase 4 — Execution environment resilience
+
+**Goal:** Ensure missing local tools or dependencies do not prematurely stop otherwise feasible work, while preserving authorization and validation requirements.
+
+- [ ] Define a reusable process for assessing, provisioning, and validating work through authorized alternative execution environments when local capabilities are unavailable (proposed in this PR; pending merge and validation).
+
+**Progress:** 0 / 1 = 0.0%.
+
 ## Dependencies and next actions
 
-No active cross-project governance process change is currently justified. Future candidates remain exploratory until real work demonstrates a recurring, genuinely shareable process gap. Each project continues to own its roadmap, priorities, implementation, acceptance criteria, and adoption decisions.
+The proposed Phase 4 process requires review, merge, exact-SHA post-merge validation, and publication through the existing governance release procedure. Adoption remains an independent decision for each project. Each project continues to own its roadmap, priorities, implementation, acceptance criteria, and adoption decisions.
 
 ## Parked and exploratory work
 
