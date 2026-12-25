@@ -1,8 +1,8 @@
 # Decision 0006 — Assess and Use Authorized Alternative Execution Environments
 
-**Status:** Proposed; not normative until merged into `master`.  
-**Date:** 2026-12-24  
-**Proposal:** [PR #22](https://github.com/marcosbrandi/Repo-Governance/pull/22).
+**Status:** Accepted; normative in `master` from 2026-12-25.  
+**Proposal:** [PR #22](https://github.com/marcosbrandi/Repo-Governance/pull/22).  
+**Normative commit:** `cd82a1dd5c59710e1372134f4fff8245e5abf301`.
 
 ## Context
 
