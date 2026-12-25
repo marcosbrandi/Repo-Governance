@@ -24,7 +24,7 @@ Active ecosystem repositories are Repo-Governance, Rockpedia, Auth-Gateway, AI-G
 
 ## Planned direction
 
-No additional shared process is currently active. Future governance work will be admitted only when real work demonstrates a recurring cross-project need that is genuinely shareable. Each project remains responsible for its own implementation, priorities, roadmap, and future adoption decisions.
+A proposed extension to normative-process verification would require assessing and attempting authorized alternative execution environments before declaring work blocked solely because local tools or dependencies are unavailable. It is under review in [PR #22](https://github.com/marcosbrandi/Repo-Governance/pull/22) and is not yet normative. Each project remains responsible for its own implementation, priorities, roadmap, and future adoption decisions.
 
 ## Architecture and integrations
 
@@ -37,7 +37,8 @@ This is a documentation- and GitHub-workflow-based governance repository. GitHub
 | Shared governance foundation | 100.0% (4 / 4) |
 | Operational governance lifecycle | 100.0% (5 / 5) |
 | Baseline publication and ecosystem adoption | 100.0% (6 / 6) |
-| **Overall** | **100.0% (15 / 15)** |
+| Execution environment resilience | 0.0% (0 / 1) |
+| **Overall** | **93.8% (15 / 16)** |
 
 Progress uses equal-weight active acceptance criteria: Completed = 1, Partial = 0.5, Pending = 0. Parked, deferred, cancelled, and exploratory work is excluded. See the [detailed roadmap](docs/project-roadmap.md) and [shared documentation standard](docs/governance/PROJECT-DOCUMENTATION-STANDARD.md) for the calculation rules.
 
