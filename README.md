@@ -17,14 +17,14 @@ Active ecosystem repositories are Repo-Governance, Rockpedia, Auth-Gateway, AI-G
 ## Current capabilities
 
 - Defines shared roadmap maintenance and roadmap-to-codebase reconciliation.
-- Defines normative-process verification, alternative execution environment assessment, and validated branch lifecycle practices.
+- Defines normative-process verification, GitHub workflow event-identity verification, alternative execution environment assessment, and validated branch lifecycle practices.
 - Provides documentation validation and controlled, exact-SHA governance release publication.
 - Tracks the governance baseline explicitly adopted by each active project.
 - Defines a common documentation structure and equal-weight roadmap progress calculation.
 
 ## Planned direction
 
-The alternative execution environment process is now normative in `master` through Decision 0006 and the updated Normative Process Verification procedure. Its next MINOR governance publication is pending; project adoption remains a separate, project-owned decision. Each project remains responsible for its own implementation, priorities, and roadmap.
+Decision 0006 is included in the published v1.4.0 baseline. Decision 0007 is now normative in `master` and is planned for the next MINOR baseline (v1.5.0), pending exact-SHA validation and owner-authorized publication. Project adoption remains separate and project-owned.
 
 ## Architecture and integrations
 
@@ -35,10 +35,10 @@ This is a documentation- and GitHub-workflow-based governance repository. GitHub
 | Phase | Progress |
 |---|---:|
 | Shared governance foundation | 100.0% (4 / 4) |
-| Operational governance lifecycle | 100.0% (5 / 5) |
-| Baseline publication and ecosystem adoption | 85.7% (6 / 7) |
+| Operational governance lifecycle | 100.0% (6 / 6) |
+| Baseline publication and ecosystem adoption | 87.5% (7 / 8) |
 | Execution environment resilience | 100.0% (1 / 1) |
-| **Overall** | **94.1% (16 / 17)** |
+| **Overall** | **94.4% (17 / 18)** |
 
 Progress uses equal-weight active acceptance criteria: Completed = 1, Partial = 0.5, Pending = 0. Parked, deferred, cancelled, and exploratory work is excluded. See the [detailed roadmap](docs/project-roadmap.md) and [shared documentation standard](docs/governance/PROJECT-DOCUMENTATION-STANDARD.md) for the calculation rules.
 
@@ -61,7 +61,7 @@ Start with [Governance Principles](docs/governance/PRINCIPLES.md), then consult 
 
 ## Current published baseline
 
-The latest published normative baseline remains [v1.3.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.3.0), targeting exact commit `6658389af2e8bab1068c8750d64e3de2bc73277e`. The controlled publication workflow [run #51426568574](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51426568574) completed successfully. The additional process merged afterward is normative in `master` but is not yet included in a published release.
+The latest published normative baseline is [v1.4.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.4.0), targeting exact commit `b928c4eeaee2aed1f0d4cf04510d7bfd9f1d945d`. The controlled publication workflow [run #51714245117](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51714245117) completed successfully. Decision 0007 was merged afterward and is normative in `master`, but is not yet included in a published release.
 
 ### Ecosystem adoption status
 

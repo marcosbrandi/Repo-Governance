@@ -1,8 +1,8 @@
 # Project Roadmap
 
 **Authoritative branch:** `master`  
-**Last reconciled master commit:** `cd82a1dd5c59710e1372134f4fff8245e5abf301`  
-**Current published baseline:** [v1.3.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.3.0)
+**Last reconciled master commit:** `5791f09b7364327d3183648449b7a39eee4993df`  
+**Current published baseline:** [v1.4.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.4.0)
 
 This roadmap covers Repo-Governance itself. It does not prioritize or manage work in adopter repositories.
 
@@ -11,10 +11,10 @@ This roadmap covers Repo-Governance itself. It does not prioritize or manage wor
 | Phase | Completed points / active criteria | Progress |
 |---|---:|---:|
 | 1. Shared governance foundation | 4 / 4 | 100.0% |
-| 2. Operational governance lifecycle | 5 / 5 | 100.0% |
-| 3. Baseline publication and ecosystem adoption | 6 / 7 | 85.7% |
+| 2. Operational governance lifecycle | 6 / 6 | 100.0% |
+| 3. Baseline publication and ecosystem adoption | 7 / 8 | 87.5% |
 | 4. Execution environment resilience | 1 / 1 | 100.0% |
-| **Overall** | **16 / 17** | **94.1%** |
+| **Overall** | **17 / 18** | **94.4%** |
 
 Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked, deferred, cancelled, and exploratory work is excluded. Overall progress is calculated directly across all active criteria, not by averaging phase percentages.
 
@@ -38,8 +38,9 @@ Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked
 - [x] Define roadmap-to-codebase reconciliation against authoritative source and validation evidence.
 - [x] Publish immutable SemVer baselines and automate exact-SHA release publication.
 - [x] Maintain an ecosystem adoption registry with project-owned upgrade boundaries.
+- [x] Require evidence-based verification of GitHub workflow event identity and authorization conditions before declaring integration trigger limitations (Decision 0007; PR #24; merge commit `5791f09b7364327d3183648449b7a39eee4993df`).
 
-**Progress:** 5 / 5 = 100.0%.
+**Progress:** 6 / 6 = 100.0%.
 
 ## Phase 3 — Baseline publication and ecosystem adoption
 
@@ -51,9 +52,10 @@ Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked
 - [x] Align Repo-Governance's README, roadmap, history, decision index, and versioning records with the shared project documentation standard (PR #20; merge SHA `6658389af2e8bab1068c8750d64e3de2bc73277e`).
 - [x] Publish v1.3.0 as an immutable governance baseline after exact-SHA validation and explicit release authorization (workflow run #51426568574; exact target SHA `6658389af2e8bab1068c8750d64e3de2bc73277e`).
 - [x] Record all five independent v1.3.0 adoption decisions after merge and successful exact-SHA post-merge validation (Rockpedia #123, AI-Gateway #108, Auth-Gateway #74, MusicHub #20, Sentinel #18).
-- [ ] Publish the next MINOR governance baseline containing Decision 0006 after exact-SHA post-merge validation and owner-authorized release publication (candidate v1.4.0; publication not yet requested or completed).
+- [x] Publish v1.4.0, including Decision 0006, after exact-SHA validation and owner-authorized release publication (target SHA `b928c4eeaee2aed1f0d4cf04510d7bfd9f1d945d`; workflow run #51714245117).
+- [ ] Publish the next MINOR governance baseline containing Decision 0007 after exact-SHA post-merge validation and owner-authorized release publication (candidate v1.5.0).
 
-**Progress:** 6 / 7 = 85.7%.
+**Progress:** 7 / 8 = 87.5%.
 
 ## Phase 4 — Execution environment resilience
 
@@ -65,7 +67,7 @@ Criteria are equally weighted. Completed = 1, Partial = 0.5, Pending = 0. Parked
 
 ## Dependencies and next actions
 
-The remaining active roadmap item is publication of the v1.4.0 MINOR baseline after this documentation reconciliation is merged and validated. Publication requires the exact resulting `master` SHA and the owner-authorized release workflow. Each adopter must then independently decide whether and when to upgrade; no project is upgraded automatically.
+The remaining active roadmap item is publication of the v1.5.0 MINOR baseline containing Decision 0007, after exact-SHA validation and owner-authorized release publication. Each adopter must independently decide whether and when to upgrade; no project is upgraded automatically.
 
 ## Parked and exploratory work
 
