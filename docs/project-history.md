@@ -2,6 +2,17 @@
 
 Significant completed milestones and one-off actions for Repo-Governance. Routine commits and minor maintenance remain in Git history.
 
+## 2026-12-25
+
+### Alternative execution environment process integrated
+
+- **Outcome:** PR [#22](https://github.com/marcosbrandi/Repo-Governance/pull/22) integrated Decision 0006 and the local-environment/tool-availability requirement into Normative Process Verification.
+- **Merge commit:** `cd82a1dd5c59710e1372134f4fff8245e5abf301`.
+- **Post-merge validation:** [run #51713346634](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51713346634) succeeded on the exact merge commit.
+- **Source-branch cleanup:** [run #51713368792](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51713368792) succeeded; the merged source branch was removed by the repository automation.
+- **Publication:** not yet published. The change is normative in `master`; v1.4.0 is the intended next MINOR baseline, pending documentation reconciliation, exact-SHA validation, and owner-authorized release publication.
+- **Adoption:** all five active adopter projects remain pinned to v1.3.0 until each independently approves and validates its own upgrade PR.
+
 ## 2026-12-23
 
 ### v1.3.0 publication and ecosystem adoption
@@ -12,7 +23,7 @@ Significant completed milestones and one-off actions for Repo-Governance. Routin
 - **Rockpedia:** [PR #123](https://github.com/marcosbrandi/Rockpedia/pull/123), merge `42ba4cef0248fdd322583f187ad417a5c9960d55`; validation [run #51427949526](https://github.com/marcosbrandi/Rockpedia/actions/runs/51427949526); cleanup [run #51428357984](https://github.com/marcosbrandi/Rockpedia/actions/runs/51428357984).
 - **AI-Gateway:** [PR #108](https://github.com/marcosbrandi/AI-Gateway/pull/108), merge `c7a679a506eb78fd438c91d009632b22b94ceaf7`; validation [run #51427974280](https://github.com/marcosbrandi/AI-Gateway/actions/runs/51427974280); cleanup [run #51428100497](https://github.com/marcosbrandi/AI-Gateway/actions/runs/51428100497).
 - **Auth-Gateway:** [PR #74](https://github.com/marcosbrandi/Auth-Gateway/pull/74), merge `fa011d32b4abd60791da25848913cfadc6cb6250`; validation [run #51427962196](https://github.com/marcosbrandi/Auth-Gateway/actions/runs/51427962196); cleanup [run #51428344671](https://github.com/marcosbrandi/Auth-Gateway/actions/runs/51428344671).
-- **MusicHub:** [PR #20](https://github.com/marcosbrandi/MusicHub/pull/20), merge `7cf13e32b21326cb6a4e6ee517c3d6883d767f85`; validation [run #51427985482](https://github.com/marcosbrandi/MusicHub/actions/runs/51427985482); cleanup [run #51428161488](https://github.com/marcosbrandi/MusicHub/actions/runs/51428161488).
+- **MusicHub:** [PR #20](https://github.com/marcosbrandi/MusicHub/pull/20), merge `7cf13e32b21326cb6a4e6ee517c3d6883d767f85`; validation [run #51427985482](https://github.com/marcosbrandi/MusicHub/actions/runs/51427985482); cleanup [run #51428161488](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51428161488).
 - **Sentinel:** [PR #18](https://github.com/marcosbrandi/Sentinel/pull/18), merge `34fe53519d8b350a3433b96739365fd6894e12fa`; validation [run #51427997099](https://github.com/marcosbrandi/Sentinel/actions/runs/51427997099); cleanup [run #51428224297](https://github.com/marcosbrandi/Sentinel/actions/runs/51428224297).
 
 ### Shared project documentation standard integrated and published
@@ -65,7 +76,7 @@ Significant completed milestones and one-off actions for Repo-Governance. Routin
 
 ### Initial baseline and adoption
 
-- The initial governance baseline was published as [v1.0.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0) at `e12aed26b352e46977479e3fa96b1832076bc7b1`.
+- The initial published baseline was published as [v1.0.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.0.0) at `e12aed26b352e46977479e3fa96b1832076bc7b1`.
 - The compatible v1.1.0 baseline was published as [v1.1.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.1.0) at `3dcc570dfa5246ad89012a9c9aef9328044b0fbe` and adopted through individual PRs: Rockpedia #117, AI-Gateway #106, Auth-Gateway #72, MusicHub #18, and Sentinel #16.
 - Exact adoption merge SHAs, validation runs, and branch-cleanup evidence are retained in [tracking issue #1](https://github.com/marcosbrandi/Repo-Governance/issues/1).
 
