@@ -24,7 +24,7 @@ Active ecosystem repositories are Repo-Governance, Rockpedia, Auth-Gateway, AI-G
 
 ## Planned direction
 
-Decision 0006 is included in the published v1.4.0 baseline. Decision 0007 is now normative in `master` and is planned for the next MINOR baseline (v1.5.0), pending exact-SHA validation and owner-authorized publication. Project adoption remains separate and project-owned.
+Decision 0006 is included in v1.4.0. Decision 0007 is included in the published v1.5.0 baseline. Each project retains independent control over whether and when to adopt the new baseline.
 
 ## Architecture and integrations
 
@@ -36,9 +36,9 @@ This is a documentation- and GitHub-workflow-based governance repository. GitHub
 |---|---:|
 | Shared governance foundation | 100.0% (4 / 4) |
 | Operational governance lifecycle | 100.0% (6 / 6) |
-| Baseline publication and ecosystem adoption | 87.5% (7 / 8) |
+| Baseline publication and ecosystem adoption | 100.0% (8 / 8) |
 | Execution environment resilience | 100.0% (1 / 1) |
-| **Overall** | **94.4% (17 / 18)** |
+| **Overall** | **100.0% (18 / 18)** |
 
 Progress uses equal-weight active acceptance criteria: Completed = 1, Partial = 0.5, Pending = 0. Parked, deferred, cancelled, and exploratory work is excluded. See the [detailed roadmap](docs/project-roadmap.md) and [shared documentation standard](docs/governance/PROJECT-DOCUMENTATION-STANDARD.md) for the calculation rules.
 
@@ -61,7 +61,7 @@ Start with [Governance Principles](docs/governance/PRINCIPLES.md), then consult 
 
 ## Current published baseline
 
-The latest published normative baseline is [v1.4.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.4.0), targeting exact commit `b928c4eeaee2aed1f0d4cf04510d7bfd9f1d945d`. The controlled publication workflow [run #51714245117](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51714245117) completed successfully. Decision 0007 was merged afterward and is normative in `master`, but is not yet included in a published release.
+The latest published normative baseline is [v1.5.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.5.0), targeting exact commit `40defd73fb4fbb11e5aa0f53969fd5989dab745b`. The controlled publication workflow [run #51716335722](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51716335722) completed successfully and verified the annotated tag and GitHub Release. Decision 0007 is included in this baseline.
 
 ### Ecosystem adoption status
 

@@ -1,5 +1,17 @@
 # Project History
 
+## 2026-12-25
+
+### v1.5.0 governance baseline published
+
+- **Outcome:** Published [v1.5.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.5.0), including accepted Decision 0007.
+- **Target commit:** `40defd73fb4fbb11e5aa0f53969fd5989dab745b`.
+- **Authorization:** release-control comment [#8054545221](https://github.com/marcosbrandi/Repo-Governance/issues/15#issuecomment-8054545221) on issue #15 contained the exact authorized command.
+- **Workflow:** [run #51716335722](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51716335722) completed successfully for the `issue_comment` event; actor and triggering actor were both `marcosbrandi`.
+- **Tag verification:** annotated tag object `9254ba7fcadc0098cf410cd0ff8074d58c81cb0f` resolves directly to the exact target commit above.
+- **Release:** GitHub Release [v1.5.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.5.0) was published at 2026-12-25T03:22:12Z.
+- **Adoption:** publication does not imply adoption. The five adopter repositories remain pinned to their previously recorded baseline until each independently approves and validates its own upgrade PR.
+
 Significant completed milestones and one-off actions for Repo-Governance. Routine commits and minor maintenance remain in Git history.
 
 ## 2026-12-25
