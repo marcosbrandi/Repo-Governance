@@ -1,0 +1,300 @@
+name: Reusable branch cleanup
+
+on:
+  workflow_call:
+    inputs:
+      mode:
+        description: "Cleanup mode: merged, abandoned, or both"
+        required: false
+        type: string
+        default: merged
+      default_branch:
+        description: "Repository default branch"
+        required: true
+        type: string
+      validation_workflow_path:
+        description: "Path of the required post-merge validation workflow"
+        required: true
+        type: string
+      validation_workflow_name:
+        description: "Display name of the required post-merge validation workflow"
+        required: true
+        type: string
+      contract_test:
+        description: "Resolve the latest prior successful push validation for a dry-run contract test"
+        required: false
+        type: boolean
+        default: false
+      validation_run_id:
+        description: "Optional exact validation run to inspect"
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        description: "When true, report candidates without deleting"
+        required: false
+        type: boolean
+        default: true
+      backfill_enabled:
+        description: "Whether a scheduled invocation may inspect bounded historical validation runs"
+        required: false
+        type: boolean
+        default: false
+      backfill_max_runs:
+        description: "Maximum successful validation runs inspected per invocation"
+        required: false
+        type: number
+        default: 25
+      backfill_lookback_days:
+        description: "Maximum age of validation runs inspected by backfill"
+        required: false
+        type: number
+        default: 30
+      retained_branches_json:
+        description: "JSON array of exact branch names or prefix patterns ending in /*"
+        required: false
+        type: string
+        default: '["master","main","develop","development","production","staging","integration","consolidated","release/*","support/*","maintenance/*"]'
+      abandoned_allowlist_path:
+        description: "Repository-relative path to the owner-approved abandoned branch allowlist"
+        required: false
+        type: string
+        default: ".github/branch-cleanup/abandoned-branches.json"
+    secrets: {}
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: branch-cleanup-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Verify and clean eligible branches
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository configuration
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.default_branch }}
+
+      - name: Verify evidence and clean eligible branches
+        uses: actions/github-script@v7
+        env:
+          MODE: ${{ inputs.mode }}
+          DEFAULT_BRANCH: ${{ inputs.default_branch }}
+          VALIDATION_WORKFLOW_PATH: ${{ inputs.validation_workflow_path }}
+          VALIDATION_WORKFLOW_NAME: ${{ inputs.validation_workflow_name }}
+          VALIDATION_RUN_ID: ${{ inputs.validation_run_id }}
+          CONTRACT_TEST: ${{ inputs.contract_test }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          BACKFILL_ENABLED: ${{ inputs.backfill_enabled }}
+          BACKFILL_MAX_RUNS: ${{ inputs.backfill_max_runs }}
+          BACKFILL_LOOKBACK_DAYS: ${{ inputs.backfill_lookback_days }}
+          RETAINED_BRANCHES_JSON: ${{ inputs.retained_branches_json }}
+          ABANDONED_ALLOWLIST_PATH: ${{ inputs.abandoned_allowlist_path }}
+        with:
+          script: |
+            const fs = require("fs");
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const fullName = `${owner}/${repo}`;
+            const mode = process.env.MODE || "merged";
+            const defaultBranch = process.env.DEFAULT_BRANCH;
+            const dryRun = process.env.DRY_RUN !== "false";
+            if (context.eventName === "workflow_dispatch" && !dryRun && context.actor !== owner) {
+              throw new Error("Manual live cleanup is restricted to the repository owner.");
+            }
+            const backfillEnabled = process.env.BACKFILL_ENABLED === "true";
+            const maxRuns = Math.min(100, Math.max(1, Number(process.env.BACKFILL_MAX_RUNS) || 25));
+            const lookbackDays = Math.min(90, Math.max(1, Number(process.env.BACKFILL_LOOKBACK_DAYS) || 30));
+            const validationPath = process.env.VALIDATION_WORKFLOW_PATH;
+            const allowedModes = ["merged", "abandoned", "both"];
+
+            if (!allowedModes.includes(mode)) throw new Error(`Unsupported cleanup mode: ${mode}`);
+            if (context.eventName === "workflow_dispatch" && (mode === "merged" || mode === "both") && !process.env.VALIDATION_RUN_ID?.trim()) {
+              throw new Error("Manual merged cleanup requires a specific validation_run_id.");
+            }
+            if (!defaultBranch || !validationPath?.startsWith(".github/workflows/")) {
+              throw new Error("A default branch and repository-relative validation workflow path are required.");
+            }
+            const repoInfo = (await github.rest.repos.get({ owner, repo })).data;
+            if (repoInfo.default_branch !== defaultBranch) {
+              throw new Error(`Configured default branch '${defaultBranch}' does not match repository default '${repoInfo.default_branch}'.`);
+            }
+            const validationWorkflow = (await github.rest.actions.getWorkflow({ owner, repo, workflow_id: validationPath })).data;
+            if (validationWorkflow.path !== validationPath || validationWorkflow.name !== process.env.VALIDATION_WORKFLOW_NAME || validationWorkflow.state !== "active") {
+              throw new Error("The configured validation workflow path, name, or active state did not match.");
+            }
+
+            let retained;
+            try { retained = JSON.parse(process.env.RETAINED_BRANCHES_JSON); }
+            catch { throw new Error("retained_branches_json must be a valid JSON array."); }
+            if (!Array.isArray(retained) || retained.some(x => typeof x !== "string" || !x)) {
+              throw new Error("retained_branches_json must contain only non-empty strings.");
+            }
+            const isRetained = branch => branch === defaultBranch || retained.some(pattern =>
+              pattern.endsWith("/*") ? branch.startsWith(pattern.slice(0, -1)) : branch === pattern
+            );
+
+            // Resolve the complete open-PR set before any deletion. Pagination errors abort the run.
+            const openPRs = await github.paginate(github.rest.pulls.list, { owner, repo, state: "open", per_page: 100 });
+            core.info(`Loaded ${openPRs.length} open PR(s); head and base refs are both protected.`);
+            const hasOpenReference = branch => openPRs.some(pr =>
+              (pr.head?.repo?.full_name === fullName && pr.head?.ref === branch) ||
+              pr.base?.ref === branch
+            );
+
+            const workflowRuns = [];
+            const suppliedRunId = process.env.VALIDATION_RUN_ID?.trim();
+            const contractTest = process.env.CONTRACT_TEST === "true";
+            if (contractTest && !dryRun) throw new Error("contract_test is permitted only in dry-run mode.");
+            if (suppliedRunId) {
+              if (!/^\d+$/.test(suppliedRunId)) throw new Error("validation_run_id must be a positive numeric run ID.");
+              workflowRuns.push((await github.rest.actions.getWorkflowRun({ owner, repo, run_id: Number(suppliedRunId) })).data);
+            } else if (contractTest) {
+              const priorRuns = await github.rest.actions.listWorkflowRuns({
+                owner, repo, workflow_id: validationWorkflow.id, branch: defaultBranch,
+                event: "push", status: "completed", per_page: 100
+              });
+              const priorSuccess = priorRuns.data.workflow_runs.find(run =>
+                run.conclusion === "success" && run.id !== context.runId
+              );
+              if (!priorSuccess) throw new Error("No prior successful push validation run is available for the dry-run contract test.");
+              workflowRuns.push(priorSuccess);
+              core.info(`Contract test selected prior successful validation run ${priorSuccess.id} at ${priorSuccess.head_sha}.`);
+            } else if (context.eventName === "workflow_run" && context.payload.workflow_run) {
+              workflowRuns.push(context.payload.workflow_run);
+            } else if (context.eventName === "schedule" && backfillEnabled && (mode === "merged" || mode === "both")) {
+              const cutoff = Date.now() - lookbackDays * 24 * 60 * 60 * 1000;
+              const result = await github.rest.actions.listWorkflowRuns({
+                owner, repo, workflow_id: validationWorkflow.id, branch: defaultBranch,
+                event: "push", status: "completed", per_page: 100
+              });
+              for (const run of result.data.workflow_runs) {
+                if (new Date(run.created_at).getTime() < cutoff) continue;
+                if (run.conclusion !== "success") continue;
+                workflowRuns.push(run);
+                if (workflowRuns.length >= maxRuns) break;
+              }
+              core.info(`Bounded backfill selected ${workflowRuns.length} successful validation run(s), max ${maxRuns}, lookback ${lookbackDays} days.`);
+            }
+
+            async function verifyValidationRun(run) {
+              return run &&
+                run.status === "completed" && run.conclusion === "success" &&
+                run.event === "push" && run.head_branch === defaultBranch &&
+                run.head_repository?.full_name === fullName &&
+                run.workflow_id === validationWorkflow.id &&
+                /^[0-9a-f]{40}$/.test(run.head_sha || "");
+            }
+
+            async function deleteCandidate(branch, expectedSha, details) {
+              if (!branch || !expectedSha || !/^[0-9a-f]{40}$/.test(expectedSha)) {
+                core.warning(`Candidate omitted: branch or exact expected SHA is invalid (${details}).`);
+                return;
+              }
+              if (isRetained(branch)) {
+                core.info(`Preserved retained branch '${branch}'.`);
+                return;
+              }
+              if (hasOpenReference(branch)) {
+                core.info(`Preserved '${branch}': referenced by an open PR as head or base.`);
+                return;
+              }
+              const current = await github.rest.repos.getBranch({ owner, repo, branch }).catch(error => {
+                if (error.status === 404) return null;
+                throw error;
+              });
+              if (!current) {
+                core.info(`Branch '${branch}' is already absent; no deletion required.`);
+                return;
+              }
+              if (current.data.protected) {
+                core.info(`Preserved protected branch '${branch}'.`);
+                return;
+              }
+              if (current.data.commit.sha !== expectedSha) {
+                core.warning(`Preserved '${branch}': current tip differs from approved/merged SHA.`);
+                return;
+              }
+              if (dryRun) {
+                core.notice(`DRY RUN: eligible branch '${branch}' would be deleted. Evidence: ${details}; expected head ${expectedSha}.`);
+                return;
+              }
+              await github.rest.git.deleteRef({ owner, repo, ref: `heads/${branch}` });
+              core.notice(`Deleted '${branch}'. Evidence: ${details}; expected head ${expectedSha}.`);
+            }
+
+            if (mode === "merged" || mode === "both") {
+              const seen = new Set();
+              for (const run of workflowRuns) {
+                if (!await verifyValidationRun(run)) {
+                  core.info(`Skipped validation run ${run?.id}: not a successful push validation of the configured default branch and exact workflow.`);
+                  continue;
+                }
+                if (seen.has(run.head_sha)) continue;
+                seen.add(run.head_sha);
+                const associated = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+                  owner, repo, commit_sha: run.head_sha
+                });
+                const matches = associated.data.filter(pr =>
+                  pr.merged_at && pr.merge_commit_sha === run.head_sha &&
+                  pr.base?.ref === defaultBranch && pr.head?.repo?.full_name === fullName && pr.head?.ref
+                );
+                if (matches.length !== 1) {
+                  core.info(`Run ${run.id}: expected exactly one merged same-repository PR for SHA ${run.head_sha}; found ${matches.length}.`);
+                  continue;
+                }
+                const pr = matches[0];
+                await deleteCandidate(pr.head.ref, pr.head.sha,
+                  `merged PR #${pr.number} (${pr.html_url}), merge SHA ${run.head_sha}, validation run ${run.id}`);
+              }
+            }
+
+            if (mode === "abandoned" || mode === "both") {
+              if (context.eventName !== "schedule" && context.eventName !== "workflow_dispatch") {
+                core.info("Abandoned candidates are evaluated only by schedule or an owner-initiated manual dispatch.");
+              } else {
+                if (context.eventName === "workflow_dispatch" && context.actor !== owner) {
+                  throw new Error("Manual abandoned-branch cleanup is restricted to the repository owner.");
+                }
+                const allowlistPath = process.env.ABANDONED_ALLOWLIST_PATH;
+                if (!fs.existsSync(allowlistPath)) throw new Error(`Abandoned allowlist not found: ${allowlistPath}`);
+                const allowlist = JSON.parse(fs.readFileSync(allowlistPath, "utf8"));
+                if (allowlist.version !== 1 || !Array.isArray(allowlist.candidates)) {
+                  throw new Error("Abandoned allowlist must use schema version 1 and contain a candidates array.");
+                }
+                for (const candidate of allowlist.candidates) {
+                  const required = ["branch", "expected_head_sha", "closed_pr_number", "replacement_pr_number", "replacement_merge_sha", "validation_run_id", "reason"];
+                  if (required.some(key => !candidate[key])) {
+                    core.warning(`Skipped malformed abandoned candidate: ${candidate.branch || "unnamed"}.`);
+                    continue;
+                  }
+                  const oldPR = (await github.rest.pulls.get({ owner, repo, pull_number: Number(candidate.closed_pr_number) })).data;
+                  if (oldPR.state !== "closed" || oldPR.merged_at || oldPR.head?.ref !== candidate.branch ||
+                      oldPR.head?.sha !== candidate.expected_head_sha || oldPR.head?.repo?.full_name !== fullName) {
+                    core.warning(`Preserved '${candidate.branch}': closed-unmerged PR evidence does not match allowlist.`);
+                    continue;
+                  }
+                  const replacement = (await github.rest.pulls.get({ owner, repo, pull_number: Number(candidate.replacement_pr_number) })).data;
+                  if (!replacement.merged_at || replacement.merge_commit_sha !== candidate.replacement_merge_sha ||
+                      replacement.base?.ref !== defaultBranch || replacement.head?.repo?.full_name !== fullName) {
+                    core.warning(`Preserved '${candidate.branch}': replacement PR evidence does not match allowlist.`);
+                    continue;
+                  }
+                  const validation = (await github.rest.actions.getWorkflowRun({
+                    owner, repo, run_id: Number(candidate.validation_run_id)
+                  })).data;
+                  if (!await verifyValidationRun(validation) || validation.head_sha !== candidate.replacement_merge_sha) {
+                    core.warning(`Preserved '${candidate.branch}': replacement validation evidence is not successful for the exact replacement merge SHA.`);
+                    continue;
+                  }
+                  await deleteCandidate(candidate.branch, candidate.expected_head_sha,
+                    `owner-approved abandoned allowlist; closed PR #${candidate.closed_pr_number}; replacement PR #${candidate.replacement_pr_number}; replacement merge SHA ${candidate.replacement_merge_sha}; validation run ${candidate.validation_run_id}; reason: ${candidate.reason}`);
+                }
+              }
+            }

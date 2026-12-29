@@ -1,48 +1,55 @@
 # Repo-Governance Local Branch Cleanup
 
-This document records how this repository implements the shared [Branch Lifecycle](BRANCH-LIFECYCLE.md) process. It is a repository-specific configuration record, not a replacement for the shared normative requirements.
+This document records how Repo-Governance invokes the shared [Branch Lifecycle](BRANCH-LIFECYCLE.md) process. It is a repository-specific configuration record, not a replacement for the shared normative requirements.
 
-## Workflow
+## Workflow architecture
 
-- **Workflow:** `.github/workflows/cleanup-merged-branches.yml`
-- **Name:** `Cleanup merged source branches`
-- **Required validation workflow:** `Documentation validation` at `.github/workflows/docs-validation.yml`
-- **Automatic trigger:** `workflow_run` after the required validation workflow completes. The cleanup job proceeds only when that validation succeeded and was triggered by a `push` to `master`.
-- **No scheduled sweep or backfill:** the workflow has no `schedule` trigger and does not enumerate historical validation runs. A validation completion is handled as a single event; earlier merges are not replayed automatically.
-- **Controlled manual trigger:** `workflow_dispatch` requires a `validation_run_id` and exposes `dry_run`, defaulting to `true`. The workflow retrieves the specified run and applies the same exact-SHA and branch eligibility checks. This implementation accepts only successful `push`-originated validation runs for manual selection because `Documentation validation` has no `workflow_dispatch` trigger. Manual dispatch is restricted to the repository owner; a live deletion requires the owner to explicitly dispatch with `dry_run: false`.
-- **Evidence location:** GitHub Actions run logs identify the validation run, exact merge SHA, merged pull request, open-PR references examined, source branch, and deletion/skip outcome.
+- **Local caller:** `.github/workflows/cleanup-merged-branches.yml`
+- **Shared engine:** `.github/workflows/reusable-branch-cleanup.yml`
+- **Validation workflow:** `Documentation validation` at `.github/workflows/docs-validation.yml`
+- **Default branch:** `master`
+- **Abandoned candidate allowlist:** `.github/branch-cleanup/abandoned-branches.json`
+- **Consumer pinning:** ecosystem consumers must call the reusable workflow by immutable release tag or full commit SHA. This repository uses a relative path while validating the central implementation.
+
+The local caller contains only event selection and configuration. All eligibility checks, branch-reference protection, and deletion logic live in the reusable engine.
+
+## Triggers and modes
+
+- **Post-merge:** `workflow_run` after Documentation validation completes. Only successful runs originating from `push` are passed to the engine.
+- **Historical backfill:** daily schedule, bounded to at most 25 successful validation runs and 30 days per invocation. Each run must independently prove an exact merged PR SHA. No unbounded history scan is permitted.
+- **Manual:** `workflow_dispatch` supports `merged`, `abandoned`, and `both`; a validation run ID may be supplied for merged cleanup. `dry_run` defaults to true. Manual live cleanup is restricted to the repository owner.
+- **Abandoned branches:** the scheduled `both` mode reevaluates only the finite allowlist. The allowlist is empty by default and requires an explicit reviewed change to add a candidate.
 
 ## Permissions
 
-The workflow declares only these repository token permissions:
+The caller grants only:
 
-- `actions: read` — inspect a supplied validation run and its workflow.
-- `pull-requests: read` — resolve the pull request associated with the exact validated commit and inspect all open PR references.
-- `contents: write` — delete the verified source branch ref.
+- `actions: read` — inspect validation runs and workflow identity.
+- `pull-requests: read` — resolve merged PRs and inspect open PR references.
+- `contents: write` — delete only a verified source ref.
 
-No force-push or target-branch write operation is used.
+The reusable engine serializes runs and fails closed if the complete open-PR set cannot be retrieved.
 
-## Eligibility and safety checks
+## Safety and eligibility
 
-Before deleting a branch, the workflow verifies:
+The shared engine verifies:
 
-- The repository default branch is `master` and the configured validation workflow resolves to `.github/workflows/docs-validation.yml`.
-- The validation run is completed and successful, belongs to this repository and workflow, targets `master`, and was triggered by `push`.
-- The validation SHA is a full commit SHA and matches the merge commit SHA of exactly one merged same-repository PR targeting `master`.
-- The PR head repository is this repository and the source branch is identified from the merged PR.
-- The source branch is not the default branch or a configured retained branch (`main`, `develop`, `development`, `production`, `staging`, `release/*`, `support/*`, `maintenance/*`).
-- The complete set of open PRs is retrieved before deletion. A branch referenced as the head of an open PR in this repository or as the base of any open PR is preserved. If the query fails, the step fails before any deletion.
-- GitHub reports the source branch as unprotected.
-- The source branch still exists and its current tip equals the PR head SHA recorded at merge.
+- Configured default branch and exact active validation workflow identity.
+- Successful completed validation run from `push`, on the default branch, in the same repository, with a full SHA.
+- Exactly one merged same-repository PR targeting the default branch whose merge SHA equals the validation SHA.
+- Source branch is not default, protected, retained, or referenced as an open PR head/base.
+- Source branch exists and its current tip equals the PR's recorded head SHA.
+- For abandoned candidates, closed-unmerged source PR evidence, exact branch/head SHA, merged replacement PR, exact replacement merge SHA, and successful validation of that exact replacement SHA.
+- Manual live deletion is owner-only; all manual dispatches default to dry-run behavior.
 
-A concurrency group serializes cleanup runs. If any condition cannot be established, the branch is preserved and the reason is logged.
+## Backfill policy
 
-## Historical branches and manual review
+The daily schedule inspects no more than 25 successful validation runs within the previous 30 days. The reusable engine enforces hard upper bounds of 100 runs and 90 days. Runs are deduplicated by tested SHA and every candidate is checked against current repository state immediately before deletion. No arbitrary branch enumeration is performed.
 
-There is no automatic scheduled backfill. For a previously merged branch whose exact post-merge validation run is known, an authorized maintainer may dispatch the workflow with that run ID. The default dry-run must be reviewed first. A live manual run requires explicit authorization and still applies every eligibility check; it cannot sweep arbitrary historical runs.
+## Evidence
 
-Branches from closed-unmerged PRs and unmatched historical refs are outside this workflow and require a separate, explicitly authorized assessment. They are never deleted based on age or naming alone.
+GitHub Actions logs record validation run IDs, exact SHAs, merged PR identity, open-PR references examined, candidate branch, and deletion/skip outcome. A branch is reported as deleted only after the deletion operation succeeds.
 
 ## Maintenance
 
-When the required validation workflow, default branch, retained-branch policy, permissions, manual inputs, or safety checks change, update this record and the workflow together through a pull request. Keep the shared safety conditions in [Branch Lifecycle](BRANCH-LIFECYCLE.md); do not weaken them in local configuration.
+Update the caller, allowlist schema, and this record together through a pull request whenever the validation workflow, default branch, retained-branch policy, schedule, permissions, or shared engine contract changes. Do not duplicate or weaken shared safety logic in the caller.
