@@ -9,7 +9,7 @@ This document records how this repository implements the shared [Branch Lifecycl
 - **Required validation workflow:** `Documentation validation` at `.github/workflows/docs-validation.yml`
 - **Automatic trigger:** `workflow_run` after the required validation workflow completes. The cleanup job proceeds only when that validation succeeded and was triggered by a `push` to `master`.
 - **No scheduled sweep or backfill:** the workflow has no `schedule` trigger and does not enumerate historical validation runs. A validation completion is handled as a single event; earlier merges are not replayed automatically.
-- **Controlled manual trigger:** `workflow_dispatch` requires a `validation_run_id` and exposes `dry_run`, defaulting to `true`. The workflow retrieves the specified run and applies the same exact-SHA and branch eligibility checks. A live manual deletion requires explicit owner/maintainer authorization before dispatch with `dry_run: false`.
+- **Controlled manual trigger:** `workflow_dispatch` requires a `validation_run_id` and exposes `dry_run`, defaulting to `true`. The workflow retrieves the specified run and applies the same exact-SHA and branch eligibility checks. This implementation accepts only successful `push`-originated validation runs for manual selection because `Documentation validation` has no `workflow_dispatch` trigger. A live manual deletion requires explicit owner/maintainer authorization before dispatch with `dry_run: false`.
 - **Evidence location:** GitHub Actions run logs identify the validation run, exact merge SHA, merged pull request, open-PR references examined, source branch, and deletion/skip outcome.
 
 ## Permissions
