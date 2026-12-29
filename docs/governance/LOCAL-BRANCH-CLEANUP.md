@@ -7,37 +7,42 @@ This document records how this repository implements the shared [Branch Lifecycl
 - **Workflow:** `.github/workflows/cleanup-merged-branches.yml`
 - **Name:** `Cleanup merged source branches`
 - **Required validation workflow:** `Documentation validation` at `.github/workflows/docs-validation.yml`
-- **Automatic triggers:** `workflow_run`, immediately after the required validation workflow completes, plus an hourly scheduled backfill for recent successful validation runs.
-- **Automatic eligibility:** successful validation, triggered by a `push` to the `master` default branch, with the run's repository and exact commit SHA verified.
-- **Controlled manual trigger:** `workflow_dispatch` with a `validation_run_id`; the workflow retrieves that run from GitHub and applies the same evidence checks. Manual dispatch does not bypass validation or PR verification.
-- **Backfill scope:** the scheduled run inspects up to the 100 most recent successful `push` runs of the required validation workflow on `master`, so eligible branches merged before this automation was installed can still be cleaned.
-- **Evidence location:** GitHub Actions run logs for the cleanup workflow, linked to the validation run, merged pull request, merge SHA, and source branch.
+- **Automatic trigger:** `workflow_run` after the required validation workflow completes. The cleanup job proceeds only when that validation succeeded and was triggered by a `push` to `master`.
+- **No scheduled sweep or backfill:** the workflow has no `schedule` trigger and does not enumerate historical validation runs. A validation completion is handled as a single event; earlier merges are not replayed automatically.
+- **Controlled manual trigger:** `workflow_dispatch` requires a `validation_run_id` and exposes `dry_run`, defaulting to `true`. The workflow retrieves the specified run and applies the same exact-SHA and branch eligibility checks. A live manual deletion requires explicit owner/maintainer authorization before dispatch with `dry_run: false`.
+- **Evidence location:** GitHub Actions run logs identify the validation run, exact merge SHA, merged pull request, open-PR references examined, source branch, and deletion/skip outcome.
 
 ## Permissions
 
 The workflow declares only these repository token permissions:
 
 - `actions: read` — inspect a supplied validation run and its workflow.
-- `pull-requests: read` — resolve the pull request associated with the exact validated commit.
+- `pull-requests: read` — resolve the pull request associated with the exact validated commit and inspect all open PR references.
 - `contents: write` — delete the verified source branch ref.
 
 No force-push or target-branch write operation is used.
 
-## Retained branches and additional guards
+## Eligibility and safety checks
 
-The workflow always excludes the repository default branch and the following configured names/patterns:
+Before deleting a branch, the workflow verifies:
 
-- `master`, `main`, `develop`, `development`, `production`, `staging`
-- `release/*`, `support/*`, `maintenance/*`
+- The repository default branch is `master` and the configured validation workflow resolves to `.github/workflows/docs-validation.yml`.
+- The validation run is completed and successful, belongs to this repository and workflow, targets `master`, and was triggered by `push`.
+- The validation SHA is a full commit SHA and matches the merge commit SHA of exactly one merged same-repository PR targeting `master`.
+- The PR head repository is this repository and the source branch is identified from the merged PR.
+- The source branch is not the default branch or a configured retained branch (`main`, `develop`, `development`, `production`, `staging`, `release/*`, `support/*`, `maintenance/*`).
+- The complete set of open PRs is retrieved before deletion. A branch referenced as the head of an open PR in this repository or as the base of any open PR is preserved. If the query fails, the step fails before any deletion.
+- GitHub reports the source branch as unprotected.
+- The source branch still exists and its current tip equals the PR head SHA recorded at merge.
 
-It also skips deletion if GitHub reports the source branch as protected, if the source branch belongs to another repository, if the PR is not merged into the default branch, if the exact merge SHA does not match the validation SHA, or if the source branch tip has moved since the PR head recorded at merge.
+A concurrency group serializes cleanup runs. If any condition cannot be established, the branch is preserved and the reason is logged.
 
-If the workflow cannot establish every required condition, it leaves the branch intact and records the reason in the run log.
+## Historical branches and manual review
 
-## Existing branches when automation is enabled
+There is no automatic scheduled backfill. For a previously merged branch whose exact post-merge validation run is known, an authorized maintainer may dispatch the workflow with that run ID. The default dry-run must be reviewed first. A live manual run requires explicit authorization and still applies every eligibility check; it cannot sweep arbitrary historical runs.
 
-The `workflow_run` trigger applies to validation runs completed after this workflow is present on the default branch. It does not retroactively replay earlier workflow completions. For an earlier merge, an authorized maintainer may manually dispatch the cleanup workflow with the ID of its already-successful post-merge validation run. The same checks remain mandatory.
+Branches from closed-unmerged PRs and unmatched historical refs are outside this workflow and require a separate, explicitly authorized assessment. They are never deleted based on age or naming alone.
 
 ## Maintenance
 
-When the required validation workflow, default branch, retained-branch policy, or permissions change, update this record and the workflow together through a pull request. Keep the shared safety conditions in [Branch Lifecycle](BRANCH-LIFECYCLE.md); do not weaken them in local configuration.
+When the required validation workflow, default branch, retained-branch policy, permissions, manual inputs, or safety checks change, update this record and the workflow together through a pull request. Keep the shared safety conditions in [Branch Lifecycle](BRANCH-LIFECYCLE.md); do not weaken them in local configuration.
