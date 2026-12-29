@@ -10,8 +10,11 @@ on:
         description: "Successful post-merge Documentation validation run ID to verify"
         required: true
         type: string
-  schedule:
-    - cron: "17 * * * *"
+      dry_run:
+        description: "Log eligible deletions without deleting branches (manual runs default to safe mode)"
+        required: true
+        default: true
+        type: boolean
 
 permissions:
   actions: read
@@ -25,7 +28,7 @@ concurrency:
 jobs:
   cleanup:
     name: Delete only validated merged source branches
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     steps:
       - name: Verify validation evidence and clean up source branches
@@ -51,6 +54,9 @@ jobs:
               return;
             }
 
+            const dryRun = context.eventName === "workflow_dispatch" && context.payload.inputs.dry_run === "true";
+            core.info(`Cleanup mode: ${dryRun ? "DRY RUN (no branch deletion)" : "LIVE (eligible branches may be deleted)"}.`);
+
             let validationRuns = [];
             if (context.eventName === "workflow_run") {
               validationRuns = [context.payload.workflow_run];
@@ -64,13 +70,6 @@ jobs:
                 owner, repo, run_id: runId
               });
               validationRuns = [response.data];
-            } else {
-              const response = await github.rest.actions.listWorkflowRuns({
-                owner, repo, workflow_id: validationWorkflow.data.id,
-                branch: defaultBranch, event: "push", status: "success", per_page: 100
-              });
-              validationRuns = response.data.workflow_runs;
-              core.info(`Scheduled backfill: inspecting ${validationRuns.length} recent successful validation runs.`);
             }
 
             const retainedPatterns = [
@@ -83,6 +82,18 @@ jobs:
               return value === pattern;
             };
 
+            // Resolve every open PR before considering any deletion. If this
+            // query fails, the step fails closed and no branch can be deleted.
+            const openPullRequests = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: "open", per_page: 100
+            });
+            core.info(`Loaded ${openPullRequests.length} open pull request(s) for branch-reference protection.`);
+
+            const getActivePullRequestReferences = (branchName) => openPullRequests.filter(pr =>
+              (pr.head?.repo?.full_name === fullName && pr.head?.ref === branchName) ||
+              pr.base?.ref === branchName
+            );
+
             async function processValidationRun(validationRun) {
               if (validationRun.status !== "completed" ||
                   validationRun.conclusion !== "success" ||
@@ -91,11 +102,16 @@ jobs:
                   validationRun.head_repository?.full_name !== fullName ||
                   !validationRun.head_sha ||
                   validationRun.workflow_id !== validationWorkflow.data.id) {
-                core.info(`Skipping run ${validationRun.id}: it is not successful validation of a push to the default branch.`);
+                core.info(`Skipping run ${validationRun.id}: it is not a successful push validation of the default branch.`);
                 return;
               }
 
-              core.info(`Checking validation run ${validationRun.id}, SHA ${validationRun.head_sha}.`);
+              if (!/^[0-9a-f]{40}$/.test(validationRun.head_sha)) {
+                core.info(`Skipping run ${validationRun.id}: no valid full tested commit SHA was recorded.`);
+                return;
+              }
+
+              core.info(`Checking validation run ${validationRun.id}, exact SHA ${validationRun.head_sha}.`);
               const associated = await github.rest.repos.listPullRequestsAssociatedWithCommit({
                 owner, repo, commit_sha: validationRun.head_sha
               });
@@ -122,6 +138,12 @@ jobs:
                 return;
               }
 
+              const activeReferences = getActivePullRequestReferences(branchName);
+              if (activeReferences.length > 0) {
+                core.info(`PR #${pullRequest.number}: branch '${branchName}' is referenced by ${activeReferences.length} open PR(s) as a head or base; preserved.`);
+                return;
+              }
+
               const branchResponse = await github.rest.repos.getBranch({
                 owner, repo, branch: branchName
               }).catch(error => {
@@ -145,6 +167,11 @@ jobs:
               }
 
               core.info(`Eligible source branch '${branchName}' for merged PR #${pullRequest.number}; merge SHA ${pullRequest.merge_commit_sha}.`);
+              if (dryRun) {
+                core.notice(`DRY RUN: would delete validated source branch '${branchName}' for merged PR #${pullRequest.number}; validation run ${validationRun.id}, SHA ${validationRun.head_sha}.`);
+                return;
+              }
+
               await github.rest.git.deleteRef({
                 owner, repo, ref: `heads/${branchName}`
               });
