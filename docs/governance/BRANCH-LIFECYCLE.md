@@ -66,6 +66,8 @@ A repository may use another implementation, but it must preserve the same order
 
 Branches belonging to pull requests that were closed without merging are not covered by the automatic post-merge cleanup path. They must be assessed separately. Delete them only after confirming that their work is no longer needed, checking for other references or active work, and obtaining the authorization required by the repository's local policy.
 
+A repository may implement a separate reviewed-abandoned cleanup workflow using a versioned, exact-ref allowlist. Authorization must identify only the listed branch names and expected head SHAs (and, where applicable, the closed source PR, replacement PR, exact replacement merge SHA, and successful validation run). Each candidate must be checked independently for open-PR head/base references, branch protection, unchanged current head, and the required replacement/validation evidence. A schedule may re-evaluate only this finite owner-approved allowlist; it must not enumerate arbitrary historical branches or infer eligibility from age or naming. This separate process does not weaken or replace the merged-branch lifecycle above.
+
 Age or naming alone is never sufficient reason to delete a branch.
 
 ## Authorization and protection
