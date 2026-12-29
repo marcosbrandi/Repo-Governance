@@ -20,6 +20,11 @@ on:
         description: "Display name of the required post-merge validation workflow"
         required: true
         type: string
+      contract_test:
+        description: "Resolve the latest prior successful push validation for a dry-run contract test"
+        required: false
+        type: boolean
+        default: false
       validation_run_id:
         description: "Optional exact validation run to inspect"
         required: false
@@ -84,6 +89,7 @@ jobs:
           VALIDATION_WORKFLOW_PATH: ${{ inputs.validation_workflow_path }}
           VALIDATION_WORKFLOW_NAME: ${{ inputs.validation_workflow_name }}
           VALIDATION_RUN_ID: ${{ inputs.validation_run_id }}
+          CONTRACT_TEST: ${{ inputs.contract_test }}
           DRY_RUN: ${{ inputs.dry_run }}
           BACKFILL_ENABLED: ${{ inputs.backfill_enabled }}
           BACKFILL_MAX_RUNS: ${{ inputs.backfill_max_runs }}
@@ -144,9 +150,22 @@ jobs:
 
             const workflowRuns = [];
             const suppliedRunId = process.env.VALIDATION_RUN_ID?.trim();
+            const contractTest = process.env.CONTRACT_TEST === "true";
+            if (contractTest && !dryRun) throw new Error("contract_test is permitted only in dry-run mode.");
             if (suppliedRunId) {
               if (!/^\d+$/.test(suppliedRunId)) throw new Error("validation_run_id must be a positive numeric run ID.");
               workflowRuns.push((await github.rest.actions.getWorkflowRun({ owner, repo, run_id: Number(suppliedRunId) })).data);
+            } else if (contractTest) {
+              const priorRuns = await github.rest.actions.listWorkflowRuns({
+                owner, repo, workflow_id: validationWorkflow.id, branch: defaultBranch,
+                event: "push", status: "completed", per_page: 100
+              });
+              const priorSuccess = priorRuns.data.workflow_runs.find(run =>
+                run.conclusion === "success" && run.id !== context.runId
+              );
+              if (!priorSuccess) throw new Error("No prior successful push validation run is available for the dry-run contract test.");
+              workflowRuns.push(priorSuccess);
+              core.info(`Contract test selected prior successful validation run ${priorSuccess.id} at ${priorSuccess.head_sha}.`);
             } else if (context.eventName === "workflow_run" && context.payload.workflow_run) {
               workflowRuns.push(context.payload.workflow_run);
             } else if (context.eventName === "schedule" && backfillEnabled && (mode === "merged" || mode === "both")) {
