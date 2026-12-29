@@ -23,5 +23,4 @@ Use a focused Markdown file with a stable identifier, for example `0001-process-
 - [Decision 0005 — Shared Project Documentation Standard](0005-project-documentation-standard.md): accepted; establishes common document responsibilities and equal-weight roadmap progress calculation. Publication and project adoption remain separate steps.
 - [Decision 0006 — Alternative execution environments](0006-alternative-execution-environments.md): accepted and included in the published v1.4.0 baseline; assess and attempt authorized alternatives before treating missing local tools or dependencies as a blocker.
 - [Decision 0007 — GitHub workflow event identity](0007-github-workflow-event-identity.md): accepted in `master` through PR #24; inspect effective event actor and payload fields, not integration metadata alone, and verify the exact run before declaring trigger limitations.
-
-There are no proposed decisions at this time.
+- [Proposed Decision 0008 — Optional engineering recommendations](0008-recommended-engineering-guidance.md): proposes a narrowly scoped, non-binding engineering recommendation layer while preserving project ownership of technical decisions.
