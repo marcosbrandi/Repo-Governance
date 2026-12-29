@@ -24,7 +24,7 @@ Automated deletion of a merged working branch is permitted only when all of the 
 - The target-branch commit produced by the merge is identified by its full commit SHA.
 - The repository's designated post-merge validation workflow has completed successfully for that exact SHA. A pending, failed, cancelled, skipped, unavailable, or mismatched validation result is not sufficient.
 - The validation run belongs to the same repository and is the expected validation workflow on the default branch.
-- For automatic cleanup, the validation run was triggered by a `push` to the default branch. A validation run triggered by `workflow_dispatch`, `schedule`, `pull_request`, or another event must not invoke automatic deletion.
+- For automatic cleanup, the validation run was triggered by a `push` to the default branch. A validation run triggered by `workflow_dispatch`, `schedule`, `pull_request`, or another event must not invoke automatic deletion. A manually selected `workflow_dispatch` validation run may be considered only by a separately authorized manual cleanup invocation and only when its full tested SHA is independently verifiable from the run identity.
 - The source branch is positively identified as the merged pull request's head branch in the same repository.
 - The source branch is not the default branch, a protected branch, a long-lived integration/release branch, or another branch explicitly configured to be retained.
 - The source branch still exists and its current tip matches the pull request's recorded head SHA. If the branch has moved, preserve it for review.
@@ -54,7 +54,8 @@ Do not trigger destructive cleanup merely on pull-request closure or merge. Do n
 A repository may expose a manual `workflow_dispatch` path to inspect a specific previously successful post-merge validation run. It must:
 
 - Require an explicit validation run identifier.
-- Apply the same repository, workflow, event, exact-SHA, merged-PR, open-PR-reference, protection, retained-branch, and unchanged-head checks as automatic cleanup.
+- Apply the same repository, workflow identity, exact-SHA, merged-PR, open-PR-reference, protection, retained-branch, and unchanged-head checks as automatic cleanup.
+- Accept only a successful validation run originating from `push`, or a manually dispatched validation run whose full tested SHA is explicitly and unambiguously encoded in the run identity. Never accept `pull_request`, `schedule`, or an unverified manual run.
 - Default to `dry_run: true`, so the first execution reports eligible branches without deleting them.
 - Require explicit authorization from the repository owner or an authorized maintainer before a live manual deletion (`dry_run: false`).
 - Never turn a manual request into an unrestricted historical sweep or backfill.
