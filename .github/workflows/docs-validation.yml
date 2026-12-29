@@ -6,13 +6,12 @@ on:
   push:
     branches: [master]
 
-permissions:
-  contents: read
-
 jobs:
   local-markdown-links:
     name: Validate local Markdown links
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -22,3 +21,19 @@ jobs:
 
       - name: Validate GitHub Actions workflows
         run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+
+  reusable-cleanup-contract:
+    name: Exercise reusable cleanup engine (dry run)
+    uses: ./.github/workflows/reusable-branch-cleanup.yml
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: read
+    with:
+      mode: merged
+      default_branch: master
+      validation_workflow_path: .github/workflows/docs-validation.yml
+      validation_workflow_name: Documentation validation
+      validation_run_id: "52623517724"
+      dry_run: true
+      backfill_enabled: false
