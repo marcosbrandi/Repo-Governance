@@ -34,6 +34,6 @@ jobs:
       default_branch: master
       validation_workflow_path: .github/workflows/docs-validation.yml
       validation_workflow_name: Documentation validation
-      validation_run_id: "52623517724"
+      contract_test: true
       dry_run: true
       backfill_enabled: false
