@@ -99,6 +99,9 @@ jobs:
             const mode = process.env.MODE || "merged";
             const defaultBranch = process.env.DEFAULT_BRANCH;
             const dryRun = process.env.DRY_RUN !== "false";
+            if (context.eventName === "workflow_dispatch" && !dryRun && context.actor !== owner) {
+              throw new Error("Manual live cleanup is restricted to the repository owner.");
+            }
             const backfillEnabled = process.env.BACKFILL_ENABLED === "true";
             const maxRuns = Math.min(100, Math.max(1, Number(process.env.BACKFILL_MAX_RUNS) || 25));
             const lookbackDays = Math.min(90, Math.max(1, Number(process.env.BACKFILL_LOOKBACK_DAYS) || 30));
