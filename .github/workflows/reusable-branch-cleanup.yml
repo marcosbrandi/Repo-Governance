@@ -74,7 +74,7 @@ jobs:
       - name: Checkout repository configuration
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch || github.ref_name }}
+          ref: ${{ inputs.default_branch }}
 
       - name: Verify evidence and clean eligible branches
         uses: actions/github-script@v7
@@ -109,6 +109,9 @@ jobs:
             const allowedModes = ["merged", "abandoned", "both"];
 
             if (!allowedModes.includes(mode)) throw new Error(`Unsupported cleanup mode: ${mode}`);
+            if (context.eventName === "workflow_dispatch" && (mode === "merged" || mode === "both") && !process.env.VALIDATION_RUN_ID?.trim()) {
+              throw new Error("Manual merged cleanup requires a specific validation_run_id.");
+            }
             if (!defaultBranch || !validationPath?.startsWith(".github/workflows/")) {
               throw new Error("A default branch and repository-relative validation workflow path are required.");
             }
