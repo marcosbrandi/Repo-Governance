@@ -1,16 +1,16 @@
 # Repo-Governance
 
-Shared, process-only governance for the active repositories in the Rockpedia ecosystem.
+Shared governance for the active repositories in the Rockpedia ecosystem.
 
 ## Purpose
 
-Repo-Governance identifies, defines, versions, and maintains processes that are genuinely reusable across ecosystem projects. It provides common process references without centralizing project management or replacing project-level decisions.
+Repo-Governance identifies, defines, versions, and maintains processes that are genuinely reusable across ecosystem projects. This proposal adds a carefully bounded catalogue of optional, non-binding engineering recommendations for recurring cross-project concerns, without centralizing project management or replacing project-level technical decisions.
 
 ## Scope and ownership
 
-This repository owns shared governance processes, their rationale, versioned publication, and adoption tracking.
+This repository owns shared governance processes and, if the proposed scope amendment is accepted, optional engineering recommendations that projects may choose to adopt.
 
-Each project retains ownership of its product and technical scope, architecture, priorities, implementation, acceptance criteria, roadmap, and release decisions. Repo-Governance does not define project technology stacks or manage project backlogs.
+Each project retains ownership of its product and technical scope, architecture, priorities, implementation, acceptance criteria, roadmap, and release decisions. An engineering recommendation is guidance, not a mandatory requirement; a project may adopt, adapt, defer, or reject it based on its own architecture and documented decisions.
 
 Active ecosystem repositories are Repo-Governance, Rockpedia, Auth-Gateway, AI-Gateway, MusicHub, and Sentinel. Historical reference repositories and Forge are outside the active adoption registry.
 
@@ -21,10 +21,13 @@ Active ecosystem repositories are Repo-Governance, Rockpedia, Auth-Gateway, AI-G
 - Provides documentation validation and controlled, exact-SHA governance release publication.
 - Tracks the governance baseline explicitly adopted by each active project.
 - Defines a common documentation structure and equal-weight roadmap progress calculation.
+- **Proposed:** publishes optional engineering recommendations for recurring cross-project concerns, beginning with avoiding N+1 I/O patterns.
 
 ## Planned direction
 
-Decision 0006 is included in v1.4.0. Decision 0007 is included in the published v1.5.0 baseline. Each project retains independent control over whether and when to adopt the new baseline.
+Decision 0006 is included in v1.4.0. Decision 0007 is included in the published v1.5.0 baseline.
+
+[Proposed Decision 0008](docs/decisions/0008-recommended-engineering-guidance.md) asks whether the repository's scope should include optional, non-binding engineering recommendations. The initial recommendation is [Avoiding N+1 I/O](docs/engineering/RECOMMENDED-NPLUS1-AVOIDANCE.md). These documents are proposed until the change is reviewed and merged; they do not alter the currently published v1.5.0 baseline.
 
 ## Architecture and integrations
 
@@ -52,6 +55,7 @@ Start with [Governance Principles](docs/governance/PRINCIPLES.md), then consult 
 - [Project history](docs/project-history.md)
 - [Decision index](docs/decisions/README.md)
 - [Governance process index](docs/governance/README.md)
+- [Proposed engineering recommendations](docs/engineering/README.md)
 - [Shared project documentation standard](docs/governance/PROJECT-DOCUMENTATION-STANDARD.md)
 - [Versioning and publication](docs/governance/VERSIONING.md)
 - [Automated release publication](docs/governance/RELEASE-PUBLICATION-AUTOMATION.md)
@@ -61,7 +65,7 @@ Start with [Governance Principles](docs/governance/PRINCIPLES.md), then consult 
 
 ## Current published baseline
 
-The latest published normative baseline is [v1.5.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.5.0), targeting exact commit `40defd73fb4fbb11e5aa0f53969fd5989dab745b`. The controlled publication workflow [run #51716335722](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51716335722) completed successfully and verified the annotated tag and GitHub Release. Decision 0007 is included in this baseline.
+The latest published normative baseline is [v1.5.0](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.5.0), targeting exact commit `40defd73fb4fbb11e5aa0f53969fd5989dab745b`. The controlled publication workflow [run #51716335722](https://github.com/marcosbrandi/Repo-Governance/actions/runs/51716335722) completed successfully and verified the annotated tag and GitHub Release. Decision 0007 is included in this baseline. The proposed Decision 0008 and engineering recommendation are not part of v1.5.0.
 
 ### Ecosystem adoption status
 

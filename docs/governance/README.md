@@ -16,6 +16,10 @@ This directory contains the shared normative process definitions maintained by t
 - [Branch lifecycle](BRANCH-LIFECYCLE.md): merge, exact-SHA validation, cleanup eligibility, authorization, and evidence.
 - [Pull requests](PULL-REQUESTS.md): proposal, validation, and integration expectations.
 
+## Proposed engineering guidance
+
+- [Avoiding N+1 I/O](../engineering/RECOMMENDED-NPLUS1-AVOIDANCE.md): proposed, optional engineering recommendation; see [Decision 0008](../decisions/0008-recommended-engineering-guidance.md). It is not part of the v1.5.0 baseline.
+
 ## Local implementation records
 
 - [Repo-Governance branch cleanup configuration](LOCAL-BRANCH-CLEANUP.md): workflow triggers, validation source, permissions, retained branches, safety guards, and evidence location.
