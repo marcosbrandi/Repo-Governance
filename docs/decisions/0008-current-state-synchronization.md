@@ -8,3 +8,5 @@ Status: Proposed 2026-12-31, from Rockpedia alignment.
 5. Recorded downgrade: divergent Completed becomes Partial with named divergence.
 6. Undecided approved scope counts as Pending decision criterion; exploratory stays out.
 7. Scheduled drift report: branches/PRs/issues + status-roadmap divergence.
+8. Baseline is a dated snapshot, never the live master tip; recovery fetches live SHA separately.
+9. Consistency check covers project memory; volatile inventory is dated observation, rechecked live.
